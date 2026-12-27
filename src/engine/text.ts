@@ -120,7 +120,8 @@ const SUFFIXES: Record<Lang, string[]> = {
 export function stem(word: string, lang: Lang): string {
   if (word.length < 4 || /\d/.test(word)) return word;
   for (const s of SUFFIXES[lang]) {
-    if (word.length - s.length >= 3 && word.endsWith(s)) return word.slice(0, -s.length);
+    // Three letters are enough before a verb ending ("pag-ar"), not before a long one ("cas-ado", "case").
+    if (word.length - s.length >= (s.length > 2 ? 4 : 3) && word.endsWith(s)) return word.slice(0, -s.length);
   }
   return word;
 }

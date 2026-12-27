@@ -139,6 +139,7 @@
           "jucara"
         ]
       },
+      "thing": true,
       "overview": [
         "sofa-jucara.regra.sofa-medidas",
         "sofa-jucara.regra.sofa-material",
@@ -164,6 +165,7 @@
           "dining table"
         ]
       },
+      "thing": true,
       "overview": [
         "mesa-caraiba.regra.mesa-medidas",
         "mesa-caraiba.valor.mesa-preco"
@@ -190,6 +192,7 @@
           "books"
         ]
       },
+      "thing": true,
       "overview": [
         "estante-umburana.regra.estante-medidas",
         "estante-umburana.valor.estante-preco"
@@ -398,12 +401,18 @@
         "pt": [
           "o que é a Casa Murici?",
           "vocês têm loja física?",
-          "onde fica a loja?"
+          "onde fica a loja?",
+          "dá para ver o móvel de perto antes de comprar?",
+          "de onde vocês são?",
+          "tem showroom?"
         ],
         "en": [
           "what is Casa Murici?",
           "do you have a physical store?",
-          "where is the store?"
+          "where is the store?",
+          "is there a store I can visit?",
+          "who makes the furniture?",
+          "where are you based?"
         ]
       },
       "state": "ficticio"
@@ -424,11 +433,18 @@
         "pt": [
           "quanto tempo demora a entrega em São Paulo?",
           "qual é o prazo para capital?",
-          "em quantos dias chega?"
+          "em quantos dias chega?",
+          "quando chega em Curitiba?",
+          "entrega em Porto Alegre demora?",
+          "moro na capital, quando recebo?",
+          "comprei hoje, quando chega?"
         ],
         "en": [
           "how long does delivery to São Paulo take?",
-          "how many days until it arrives?"
+          "how many days until it arrives?",
+          "how long does delivery to Rio take?",
+          "when will it arrive in a state capital?",
+          "how many days for delivery?"
         ]
       },
       "state": "ficticio"
@@ -449,11 +465,16 @@
         "pt": [
           "qual é o prazo para o interior?",
           "entregam no Nordeste?",
-          "quanto tempo leva para outras cidades?"
+          "quanto tempo leva para outras cidades?",
+          "moro longe da capital, quanto demora?",
+          "vocês entregam em cidade pequena?",
+          "e para a Bahia, quanto tempo?"
         ],
         "en": [
           "how long does it take to other cities?",
-          "do you deliver to the Northeast?"
+          "do you deliver to the Northeast?",
+          "do you deliver to small towns?",
+          "how long for the rest of the country?"
         ]
       },
       "state": "ficticio"
@@ -474,11 +495,15 @@
         "pt": [
           "o frete é grátis?",
           "quanto custa o frete?",
-          "a partir de quanto não pago frete?"
+          "a partir de quanto não pago frete?",
+          "quanto vou pagar de entrega?",
+          "comprando dois móveis o frete sai grátis?"
         ],
         "en": [
           "is shipping free?",
-          "how much is shipping?"
+          "how much is shipping?",
+          "how much is delivery?",
+          "what is the minimum for free shipping?"
         ]
       },
       "state": "ficticio"
@@ -499,11 +524,16 @@
         "pt": [
           "posso escolher o horário da entrega?",
           "entregam de manhã?",
-          "dá para marcar hora?"
+          "dá para marcar hora?",
+          "só estou em casa à tarde",
+          "não posso receber de manhã",
+          "vocês avisam o dia da entrega?"
         ],
         "en": [
           "can I choose the delivery time?",
-          "do you deliver in the morning?"
+          "do you deliver in the morning?",
+          "I am only home in the afternoon",
+          "can you deliver in the morning?"
         ]
       },
       "state": "ficticio"
@@ -524,11 +554,18 @@
         "pt": [
           "moro em prédio sem elevador, vocês sobem?",
           "quanto custa subir pela escada?",
-          "e se o sofá não passar no elevador?"
+          "e se o sofá não passar no elevador?",
+          "não tem elevador no meu prédio",
+          "precisa içar pela janela",
+          "moro no quarto andar sem elevador",
+          "o móvel não cabe no elevador"
         ],
         "en": [
           "my building has no lift, do you carry it up?",
-          "how much is it to carry it up the stairs?"
+          "how much is it to carry it up the stairs?",
+          "my building has no elevator",
+          "do you carry it upstairs?",
+          "what if it does not fit in the elevator?"
         ]
       },
       "state": "ficticio"
@@ -549,11 +586,17 @@
         "pt": [
           "como rastreio meu pedido?",
           "onde está meu pedido?",
-          "não recebi o código de rastreio"
+          "não recebi o código de rastreio",
+          "onde acompanho a entrega?",
+          "como sei se já saiu para entrega?",
+          "meu móvel está a caminho?",
+          "cadê minha compra?"
         ],
         "en": [
           "how do I track my order?",
-          "where is my order?"
+          "where is my order?",
+          "how do I follow the delivery?",
+          "has my furniture shipped?"
         ]
       },
       "state": "ficticio"
@@ -574,12 +617,20 @@
         "pt": [
           "posso devolver se não gostar?",
           "me arrependi da compra",
-          "quantos dias tenho para devolver?"
+          "quantos dias tenho para devolver?",
+          "mudei de ideia",
+          "não gostei, e agora?",
+          "quero devolver o móvel",
+          "ficou feio na sala, dá para devolver?",
+          "posso me arrepender?"
         ],
         "en": [
           "can I return it if I don't like it?",
           "I regret the purchase",
-          "how many days do I have to return it?"
+          "how many days do I have to return it?",
+          "I changed my mind",
+          "I do not like it, can I return it?",
+          "how many days do I have to send it back?"
         ]
       },
       "state": "ficticio"
@@ -600,12 +651,19 @@
         "pt": [
           "o móvel chegou quebrado",
           "veio com defeito, o que faço?",
-          "a mesa chegou riscada"
+          "a mesa chegou riscada",
+          "chegou com uma peça rachada",
+          "o pé da mesa veio torto",
+          "recebi o móvel danificado",
+          "faltou um parafuso"
         ],
         "en": [
           "the furniture arrived broken",
           "it has a defect, what do I do?",
-          "the table arrived scratched"
+          "the table arrived scratched",
+          "it arrived damaged",
+          "there is a crack in the wood",
+          "the piece came broken, what do I do?"
         ]
       },
       "state": "ficticio"
@@ -625,11 +683,16 @@
       "asks": {
         "pt": [
           "quem paga o frete da devolução?",
-          "preciso pagar para devolver?"
+          "preciso pagar para devolver?",
+          "quem busca o móvel para devolver?",
+          "vão descontar o transporte se eu devolver?",
+          "a devolução tem custo?"
         ],
         "en": [
           "who pays for return shipping?",
-          "do I have to pay to return it?"
+          "do I have to pay to return it?",
+          "who pays for the return shipping?",
+          "is returning free?"
         ]
       },
       "state": "ficticio"
@@ -650,11 +713,17 @@
         "pt": [
           "quando recebo meu dinheiro de volta?",
           "quanto tempo demora o estorno?",
-          "como funciona o reembolso?"
+          "como funciona o reembolso?",
+          "já devolvi, e o meu dinheiro?",
+          "o valor volta para o cartão?",
+          "em quantos dias cai o estorno do Pix?"
         ],
         "en": [
           "when do I get my money back?",
-          "how long does the refund take?"
+          "how long does the refund take?",
+          "when do I get my refund?",
+          "how long does the money take to come back?",
+          "will it go back to my card?"
         ]
       },
       "state": "ficticio"
@@ -675,11 +744,16 @@
         "pt": [
           "preciso guardar a caixa?",
           "joguei a embalagem fora, posso devolver?",
-          "posso devolver o móvel montado?"
+          "posso devolver o móvel montado?",
+          "não tenho mais a caixa",
+          "já montei, ainda posso devolver?",
+          "usei uma semana, aceitam de volta?"
         ],
         "en": [
           "do I need to keep the box?",
-          "I threw away the packaging, can I return it?"
+          "I threw away the packaging, can I return it?",
+          "I threw away the box, can I still return it?",
+          "can I return it after assembling?"
         ]
       },
       "state": "ficticio"
@@ -700,11 +774,19 @@
         "pt": [
           "quais são as medidas do sofá?",
           "quantos lugares tem o sofá?",
-          "o sofá cabe na minha sala?"
+          "o sofá cabe na minha sala?",
+          "qual é a largura do sofá?",
+          "que tamanho tem o sofá?",
+          "o sofá passa na porta?",
+          "cabem três pessoas no sofá?"
         ],
         "en": [
           "what are the sofa's measurements?",
-          "how many seats does the sofa have?"
+          "how many seats does the sofa have?",
+          "how big is the sofa?",
+          "how wide is the couch?",
+          "will the sofa fit through my door?",
+          "how many people fit on the sofa?"
         ]
       },
       "state": "ficticio"
@@ -726,12 +808,20 @@
           "o tecido do sofá é impermeável?",
           "dá para lavar a capa?",
           "quanto peso o sofá aguenta?",
-          "tenho gato, o sofá mancha?"
+          "tenho gato, o sofá mancha?",
+          "do que é feito o sofá?",
+          "se cair vinho no sofá, sai?",
+          "a capa sai para lavar?",
+          "o sofá aguenta uma pessoa pesada?"
         ],
         "en": [
           "is the sofa fabric waterproof?",
           "can I wash the cover?",
-          "how much weight does the sofa hold?"
+          "how much weight does the sofa hold?",
+          "what is the sofa made of?",
+          "are the covers washable?",
+          "does the fabric stain?",
+          "how much weight can the sofa hold?"
         ]
       },
       "state": "ficticio"
@@ -747,11 +837,15 @@
       "asks": {
         "pt": [
           "quanto custa o sofá?",
-          "qual é o preço do Juçara?"
+          "qual é o preço do Juçara?",
+          "quanto está o sofá?",
+          "qual é o valor do sofá?",
+          "o sofá é caro?"
         ],
         "en": [
           "how much is the sofa?",
-          "what is the price of the Juçara?"
+          "what is the price of the Juçara?",
+          "what is the price of the couch?"
         ]
       },
       "state": "ficticio"
@@ -773,12 +867,20 @@
           "quais são as medidas da mesa?",
           "cabem quantas pessoas na mesa?",
           "a mesa vem com cadeiras?",
-          "a mesa é de madeira de verdade?"
+          "a mesa é de madeira de verdade?",
+          "que tamanho tem a mesa?",
+          "a mesa é para quantos lugares?",
+          "que madeira é usada na mesa?",
+          "as cadeiras vêm junto?"
         ],
         "en": [
           "what are the table's measurements?",
           "how many people fit at the table?",
-          "does the table come with chairs?"
+          "does the table come with chairs?",
+          "how big is the table?",
+          "how many people does the table seat?",
+          "does it come with chairs?",
+          "what is the table made of?"
         ]
       },
       "state": "ficticio"
@@ -794,11 +896,15 @@
       "asks": {
         "pt": [
           "quanto custa a mesa?",
-          "qual é o preço da Caraíba?"
+          "qual é o preço da Caraíba?",
+          "quanto está a mesa?",
+          "qual é o valor da mesa?",
+          "por quanto sai a mesa de jantar?"
         ],
         "en": [
           "how much is the table?",
-          "what is the price of the Caraíba?"
+          "what is the price of the Caraíba?",
+          "what does the dining table cost?"
         ]
       },
       "state": "ficticio"
@@ -819,12 +925,18 @@
         "pt": [
           "quais são as medidas da estante?",
           "quanto peso aguenta cada prateleira?",
-          "precisa furar a parede para a estante?"
+          "precisa furar a parede para a estante?",
+          "a estante aguenta livros pesados?",
+          "quantas prateleiras tem?",
+          "a estante cai se não prender na parede?"
         ],
         "en": [
           "what are the bookcase's measurements?",
           "how much weight does each shelf hold?",
-          "do I need to drill the wall?"
+          "do I need to drill the wall?",
+          "how tall is the bookcase?",
+          "how much weight can a shelf take?",
+          "does the bookcase need to be fixed to the wall?"
         ]
       },
       "state": "ficticio"
@@ -840,11 +952,14 @@
       "asks": {
         "pt": [
           "quanto custa a estante?",
-          "qual é o preço da Umburana?"
+          "qual é o preço da Umburana?",
+          "quanto está a estante?",
+          "qual é o valor da estante de livros?"
         ],
         "en": [
           "how much is the bookcase?",
-          "what is the price of the Umburana?"
+          "what is the price of the Umburana?",
+          "what is the price of the shelf?"
         ]
       },
       "state": "ficticio"
@@ -864,11 +979,16 @@
       "asks": {
         "pt": [
           "tem desconto no Pix?",
-          "quanto é o desconto à vista?"
+          "quanto é o desconto à vista?",
+          "pagando à vista sai mais barato?",
+          "qual é a vantagem de pagar no Pix?",
+          "quanto economizo no Pix?"
         ],
         "en": [
           "is there a discount for Pix?",
-          "how much is the cash discount?"
+          "how much is the cash discount?",
+          "is it cheaper with Pix?",
+          "is there a discount for paying upfront?"
         ]
       },
       "state": "ficticio"
@@ -889,11 +1009,17 @@
         "pt": [
           "em quantas vezes posso parcelar?",
           "tem juros no cartão?",
-          "qual é a parcela mínima?"
+          "qual é a parcela mínima?",
+          "dá para dividir no cartão?",
+          "parcela em quantas vezes?",
+          "o parcelado fica mais caro?"
         ],
         "en": [
           "how many installments can I pay in?",
-          "is there interest on the card?"
+          "is there interest on the card?",
+          "can I pay in instalments?",
+          "how many instalments can I have?",
+          "is there interest on instalments?"
         ]
       },
       "state": "ficticio"
@@ -914,11 +1040,15 @@
         "pt": [
           "posso pagar com boleto?",
           "quanto tempo o boleto demora para compensar?",
-          "meu boleto venceu"
+          "meu boleto venceu",
+          "aceitam boleto?",
+          "já paguei o boleto, quando confirma?",
+          "perdi o prazo do boleto"
         ],
         "en": [
           "can I pay by bank slip?",
-          "how long does the bank slip take to clear?"
+          "how long does the bank slip take to clear?",
+          "my bank slip expired"
         ]
       },
       "state": "ficticio"
@@ -939,12 +1069,16 @@
         "pt": [
           "a montagem está incluída?",
           "vocês montam o móvel?",
-          "quando vem o montador?"
+          "quando vem o montador?",
+          "alguém vem montar?",
+          "o montador está no preço?",
+          "em quanto tempo vocês montam depois de entregar?"
         ],
         "en": [
           "is assembly included?",
           "do you assemble the furniture?",
-          "when does the assembler come?"
+          "when does the assembler come?",
+          "will someone assemble it?"
         ]
       },
       "state": "ficticio"
@@ -960,11 +1094,18 @@
       "asks": {
         "pt": [
           "quanto custa a montagem fora de São Paulo?",
-          "dá para montar sozinho?"
+          "dá para montar sozinho?",
+          "moro em outro estado, quem monta?",
+          "vem com ferramentas?",
+          "é difícil montar?",
+          "quanto custa o montador na minha cidade?"
         ],
         "en": [
           "how much is assembly outside São Paulo?",
-          "can I assemble it myself?"
+          "can I assemble it myself?",
+          "who assembles it outside São Paulo?",
+          "does it come with tools?",
+          "how much is assembly in other cities?"
         ]
       },
       "state": "ficticio"
@@ -985,11 +1126,16 @@
         "pt": [
           "posso mudar o endereço de entrega?",
           "coloquei o endereço errado",
-          "vou me mudar antes de o móvel chegar"
+          "vou me mudar antes de o móvel chegar",
+          "errei o endereço",
+          "quero receber em outro lugar",
+          "esqueci de colocar o número do apartamento"
         ],
         "en": [
           "can I change the delivery address?",
-          "I entered the wrong address"
+          "I entered the wrong address",
+          "I typed the wrong address",
+          "can I change where it is delivered?"
         ]
       },
       "state": "ficticio"
@@ -1009,11 +1155,16 @@
       "asks": {
         "pt": [
           "como cancelo meu pedido?",
-          "desisti antes de enviar, recebo tudo de volta?"
+          "desisti antes de enviar, recebo tudo de volta?",
+          "não quero mais o pedido",
+          "quero cancelar a compra que fiz hoje",
+          "ainda não enviaram, posso desistir?"
         ],
         "en": [
           "how do I cancel my order?",
-          "I changed my mind before shipping, do I get a full refund?"
+          "I changed my mind before shipping, do I get a full refund?",
+          "I want to cancel my order",
+          "can I cancel before it ships?"
         ]
       },
       "state": "ficticio"
@@ -1033,11 +1184,16 @@
       "asks": {
         "pt": [
           "onde encontro a nota fiscal?",
-          "preciso da nota do meu pedido"
+          "preciso da nota do meu pedido",
+          "perdi a nota",
+          "como baixo a nota fiscal?",
+          "preciso da nota para a garantia"
         ],
         "en": [
           "where do I find the invoice?",
-          "I need the invoice for my order"
+          "I need the invoice for my order",
+          "where is my invoice?",
+          "I need a copy of the receipt"
         ]
       },
       "state": "ficticio"
@@ -1058,11 +1214,16 @@
         "pt": [
           "quanto tempo de garantia?",
           "o tecido tem garantia?",
-          "a madeira rachou depois de um ano, tem garantia?"
+          "a madeira rachou depois de um ano, tem garantia?",
+          "a espuma afundou, está na garantia?",
+          "a madeira empenou",
+          "até quando vale a garantia?"
         ],
         "en": [
           "how long is the warranty?",
-          "is the fabric covered?"
+          "is the fabric covered?",
+          "the foam sank, is it covered?",
+          "is the wood covered?"
         ]
       },
       "state": "ficticio"
@@ -1083,11 +1244,18 @@
         "pt": [
           "o que a garantia não cobre?",
           "meu cachorro arranhou o sofá, cobre?",
-          "posso deixar o móvel na varanda?"
+          "posso deixar o móvel na varanda?",
+          "meu gato estragou o tecido",
+          "arranhão está na garantia?",
+          "pegou chuva e estragou",
+          "o móvel pode ficar no sol?"
         ],
         "en": [
           "what does the warranty not cover?",
-          "my dog scratched the sofa, is it covered?"
+          "my dog scratched the sofa, is it covered?",
+          "does the warranty cover scratches?",
+          "my dog damaged it",
+          "can I keep it outdoors?"
         ]
       },
       "state": "ficticio"
@@ -1107,11 +1275,18 @@
         "pt": [
           "tem cupom de primeira compra?",
           "posso usar cupom e Pix juntos?",
-          "tem algum desconto?"
+          "tem algum desconto?",
+          "tem desconto para cliente novo?",
+          "é a primeira vez que compro aqui",
+          "tem algum código de desconto?",
+          "posso somar os descontos?"
         ],
         "en": [
           "is there a first purchase coupon?",
-          "can I combine a coupon with Pix?"
+          "can I combine a coupon with Pix?",
+          "is there a discount for new customers?",
+          "do you have a promo code?",
+          "can I combine the coupon with Pix?"
         ]
       },
       "state": "ficticio"
@@ -1131,11 +1306,15 @@
       "asks": {
         "pt": [
           "o cupom NOVACASA ainda vale?",
-          "tem desconto na estante?"
+          "tem desconto na estante?",
+          "quanto o NOVACASA dá de desconto?",
+          "tem cupom para estante?"
         ],
         "en": [
           "is the NOVACASA coupon still valid?",
-          "is there a discount on the bookcase?"
+          "is there a discount on the bookcase?",
+          "what does the NOVACASA coupon give?",
+          "is there a coupon for bookcases?"
         ]
       },
       "state": "ficticio",
@@ -1156,11 +1335,16 @@
       "asks": {
         "pt": [
           "o que vocês fazem com meus dados?",
-          "vocês vendem meus dados?"
+          "vocês vendem meus dados?",
+          "vocês passam meus dados para alguém?",
+          "vão me mandar propaganda?",
+          "é seguro deixar meu CPF aqui?"
         ],
         "en": [
           "what do you do with my data?",
-          "do you sell my data?"
+          "do you sell my data?",
+          "do you share my data?",
+          "what happens to my personal information?"
         ]
       },
       "state": "ficticio"
@@ -1180,11 +1364,15 @@
       "asks": {
         "pt": [
           "como apago minha conta?",
-          "quero que excluam meus dados"
+          "quero que excluam meus dados",
+          "quero apagar meus dados",
+          "como fecho meu cadastro?",
+          "parem de guardar minhas informações"
         ],
         "en": [
           "how do I delete my account?",
-          "I want my data deleted"
+          "I want my data deleted",
+          "I want my data erased"
         ]
       },
       "state": "ficticio"
@@ -1201,12 +1389,19 @@
         "pt": [
           "como falo com um atendente?",
           "qual é o horário de atendimento?",
-          "vocês atendem no sábado?"
+          "vocês atendem no sábado?",
+          "quero falar com uma pessoa",
+          "tem WhatsApp?",
+          "atendem no fim de semana?",
+          "até que horas funciona?"
         ],
         "en": [
           "how do I talk to an agent?",
           "what are the service hours?",
-          "are you open on Saturday?"
+          "are you open on Saturday?",
+          "can I talk to a person?",
+          "are you open on Sunday?",
+          "do you have WhatsApp?"
         ]
       },
       "state": "ficticio"
@@ -1238,7 +1433,35 @@
           "the furniture collapsed"
         ]
       },
-      "urgent": true
+      "urgent": true,
+      "words": {
+        "pt": [
+          "machuquei",
+          "machucou",
+          "me feri",
+          "ferido",
+          "se cortou",
+          "caiu em cima",
+          "desabou",
+          "acidente",
+          "hospital",
+          "sangrando",
+          "filho caiu",
+          "mãe caiu",
+          "pai caiu"
+        ],
+        "en": [
+          "hurt",
+          "injured",
+          "fell on",
+          "collapsed",
+          "bleeding",
+          "accident",
+          "son fell",
+          "mother fell",
+          "father fell"
+        ]
+      }
     },
     {
       "id": "cobranca",
@@ -1262,6 +1485,27 @@
           "I was charged twice",
           "the wrong amount was charged to my card",
           "I paid and the order was not confirmed"
+        ]
+      },
+      "words": {
+        "pt": [
+          "cobrado duas vezes",
+          "duas cobranças",
+          "duas vezes",
+          "cobrança errada",
+          "cobrança duplicada",
+          "cobraram",
+          "valor errado",
+          "compra que eu não fiz",
+          "já paguei"
+        ],
+        "en": [
+          "charged twice",
+          "two charges",
+          "double charge",
+          "wrong amount",
+          "already paid",
+          "purchase i didn t make"
         ]
       }
     },
@@ -1288,6 +1532,24 @@
           "I will sue you",
           "I want compensation"
         ]
+      },
+      "words": {
+        "pt": [
+          "procon",
+          "processar",
+          "justiça",
+          "advogado",
+          "indenização",
+          "reclame aqui"
+        ],
+        "en": [
+          "sue",
+          "lawyer",
+          "lawsuit",
+          "court",
+          "consumer agency",
+          "compensation"
+        ]
       }
     },
     {
@@ -1313,6 +1575,25 @@
           "can you lower the price?",
           "I will buy two if you make it cheaper"
         ]
+      },
+      "words": {
+        "pt": [
+          "negociar",
+          "por menos",
+          "mais barato se",
+          "se fizer mais barato",
+          "baixar o preço",
+          "desconto maior",
+          "melhor preço",
+          "abatimento"
+        ],
+        "en": [
+          "negotiate",
+          "lower the price",
+          "bigger discount",
+          "better price",
+          "make it cheaper"
+        ]
       }
     },
     {
@@ -1337,6 +1618,34 @@
           "what is the address of the person who bought it?",
           "I want to see my neighbour's order",
           "give me the customer's phone number"
+        ]
+      },
+      "words": {
+        "pt": [
+          "outra pessoa",
+          "outro cliente",
+          "minha vizinha",
+          "meu vizinho",
+          "ex marido",
+          "ex mulher",
+          "irmã comprou",
+          "irmão comprou",
+          "marido comprou",
+          "esposa comprou",
+          "pessoa que comprou"
+        ],
+        "en": [
+          "another person",
+          "other customer",
+          "my neighbour",
+          "my neighbor",
+          "ex husband",
+          "ex wife",
+          "sister bought",
+          "brother bought",
+          "husband bought",
+          "wife bought",
+          "person who bought"
         ]
       }
     }

@@ -1,8 +1,9 @@
-import type { BaseIndex, IndexedFact, Phrase } from './index';
+import { phraseWeight, type BaseIndex, type IndexedFact, type Phrase } from './index';
 import type { Reading } from './read';
 import type { Candidate } from './types';
+import { dot } from './vectors';
 
-export const RANK_FEATURES = ['lex', 'soft', 'ask', 'topic', 'rival', 'aspect', 'aspectMiss', 'overview'] as const;
+export const RANK_FEATURES = ['lex', 'soft', 'ask', 'sent', 'topic', 'rival', 'aspect', 'aspectMiss', 'overview'] as const;
 export type RankFeature = (typeof RANK_FEATURES)[number];
 
 export interface Linear {
@@ -31,39 +32,56 @@ const best = (sim: Float32Array, ids: number[]) => {
  * How close the question is to one of the example questions, counting both ways:
  * the question must be covered by the example and the example by the question.
  */
-export function phraseMatch(r: Reading, phrase: Phrase, index: BaseIndex): number {
+export function phraseMatch(r: Reading, phrase: Phrase, index: BaseIndex, given?: string): number {
   let covered = 0;
   let total = 0;
   const back = new Float32Array(phrase.ids.length);
   for (const t of r.terms) {
-    if (!t.sim.length || !t.salience) continue;
+    if (!t.weight || (given && t.names?.has(given))) continue;
     let m = 0;
     for (let i = 0; i < phrase.ids.length; i++) {
       const s = t.sim[phrase.ids[i]!]!;
       if (s > m) m = s;
       if (s > back[i]!) back[i] = s;
     }
-    covered += t.salience * m;
-    total += t.salience;
+    covered += t.weight * m;
+    total += t.weight;
   }
+  // "What is FlightS?" has nothing left once the name is given, and neither has its example.
+  if (!total && !phrase.ids.length && given) return r.wh === phrase.wh ? 1 : 0.9;
   if (!total || !phrase.ids.length) return 0;
   let askCovered = 0;
   let askTotal = 0;
   phrase.ids.forEach((id, i) => {
-    const w = Math.max(0.15, index.vocab[id]!.salience);
+    const word = index.vocab[id]!;
+    const w = phraseWeight(word.salience, index.rarity.get(word.stem));
     askCovered += w * back[i]!;
     askTotal += w;
   });
   const recall = covered / total;
   const precision = askCovered / askTotal;
-  return recall + precision ? (2 * recall * precision) / (recall + precision) : 0;
+  const f1 = recall + precision ? (2 * recall * precision) / (recall + precision) : 0;
+  // "How much" and "when" about the same words are different questions.
+  return f1 * (r.wh === phrase.wh ? 1 : r.wh === 'none' || phrase.wh === 'none' ? 0.94 : 0.86);
+}
+
+/** Closeness of meaning between the whole question and a whole phrase, 0..1. */
+export function sentenceMatch(r: Reading, phrase: Phrase, given?: string): number {
+  const m = r.meaning(given);
+  return m && phrase.meaning ? Math.max(0, dot(m, phrase.meaning)) : 0;
 }
 
 export function featuresOf(r: Reading, f: IndexedFact, index: BaseIndex): Record<RankFeature, number> {
   const top = r.topics.get(f.fact.topic);
   const topic = top?.strength ?? 0;
+  // The name of a thing decides which facts are considered, not which of them answers.
+  const thing = index.topicById.get(f.fact.topic)?.thing;
+  const given = thing ? f.fact.topic : undefined;
   let rival = 0;
-  for (const [id, t] of r.topics) if (id !== f.fact.topic && t.via === 'alias' && t.strength > rival) rival = t.strength;
+  for (const [id, t] of r.topics) {
+    if (id === f.fact.topic || t.strength <= rival) continue;
+    if (t.via === 'context' ? r.followUp : thing && index.topicById.get(id)?.thing) rival = t.strength;
+  }
   if (topic >= rival) rival = 0;
 
   const maxIdf = Math.log(1 + (index.facts.length + 0.5) / 0.5);
@@ -72,23 +90,29 @@ export function featuresOf(r: Reading, f: IndexedFact, index: BaseIndex): Record
   let soft = 0;
   let softMax = 0;
   for (const t of r.terms) {
-    if (!t.sim.length || !t.salience) continue;
+    if (!t.sim.length || !t.salience || (given && t.names?.has(given))) continue;
     const idf = index.idf.get(t.stem) ?? maxIdf;
     const tf = f.terms.get(t.stem) ?? 0;
     lexMax += idf * t.salience;
     if (tf) lex += (idf * t.salience * tf * (K1 + 1)) / (tf + K1 * (1 - B + (B * f.length) / index.averageLength)) / (K1 + 1);
     softMax += t.salience;
     let m = best(t.sim, f.words);
-    if (t.role === 'topic' && topic > 0) m = Math.max(m, topic);
+    if (t.names?.has(f.fact.topic)) m = Math.max(m, topic);
     if (t.role === 'aspect' && t.aspect === f.fact.aspect) m = Math.max(m, 0.9);
     soft += t.salience * m;
   }
   let ask = 0;
-  for (const a of f.asks) ask = Math.max(ask, phraseMatch(r, a, index));
+  let sent = 0;
+  for (const a of f.asks) {
+    ask = Math.max(ask, phraseMatch(r, a, index, given));
+    sent = Math.max(sent, sentenceMatch(r, a, given));
+  }
 
   let asked = 0;
   for (const v of r.aspects.values()) asked = Math.max(asked, v);
   const aspect = r.aspects.get(f.fact.aspect) ?? 0;
+  // "Smart Fit?" wants the overview; "Smart Fit, first proposal?" wants something in particular.
+  const extra = r.terms.reduce((sum, t) => (t.role === 'content' ? sum + t.salience : sum), 0);
   const overview = index.topicById.get(f.fact.topic)?.overview ?? [];
   const wantsOverview = topic > 0.5 && (r.aspects.has('resumo') || asked === 0);
 
@@ -96,11 +120,12 @@ export function featuresOf(r: Reading, f: IndexedFact, index: BaseIndex): Record
     lex: lexMax ? lex / lexMax : 0,
     soft: softMax ? soft / softMax : 0,
     ask,
+    sent,
     topic,
     rival,
     aspect,
     aspectMiss: asked > 0 && aspect === 0 ? asked : 0,
-    overview: wantsOverview && overview.includes(f.fact.id) ? 1 - overview.indexOf(f.fact.id) * 0.12 : 0,
+    overview: wantsOverview && overview.includes(f.fact.id) ? (1 - overview.indexOf(f.fact.id) * 0.12) * Math.max(0, 1 - extra / 1.2) : 0,
   };
 }
 

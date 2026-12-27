@@ -371,11 +371,16 @@
       "asks": {
         "pt": [
           "o que é a Tamarim?",
-          "como funciona a plataforma?"
+          "como funciona a plataforma?",
+          "para que serve a Tamarim?",
+          "me explica o que vocês fazem",
+          "isso aqui é um aplicativo de delivery?"
         ],
         "en": [
           "what is Tamarim?",
-          "how does the platform work?"
+          "how does the platform work?",
+          "what does Tamarim do?",
+          "how does this platform work?"
         ]
       },
       "state": "ficticio"
@@ -396,12 +401,20 @@
         "pt": [
           "quando cai o repasse?",
           "que dia eu recebo?",
-          "quando a Tamarim me paga?"
+          "quando a Tamarim me paga?",
+          "quando o dinheiro das vendas entra na conta?",
+          "qual é a data do pagamento?",
+          "de quanto em quanto tempo eu recebo?",
+          "as vendas do fim de semana são pagas quando?"
         ],
         "en": [
           "when does the payout arrive?",
           "what day do I get paid?",
-          "when does Tamarim pay me?"
+          "when does Tamarim pay me?",
+          "when do I get my money?",
+          "how often am I paid?",
+          "what is the payment schedule?",
+          "when are weekend sales paid?"
         ]
       },
       "state": "ficticio"
@@ -421,11 +434,15 @@
       "asks": {
         "pt": [
           "e se quarta for feriado?",
-          "o repasse cai em feriado?"
+          "o repasse cai em feriado?",
+          "vai ter pagamento na semana do feriado?",
+          "feriado muda o dia do repasse?",
+          "caiu feriado no dia de receber"
         ],
         "en": [
           "what if Wednesday is a holiday?",
-          "do I get paid on holidays?"
+          "do I get paid on holidays?",
+          "does a holiday delay the payout?"
         ]
       },
       "state": "ficticio"
@@ -446,11 +463,18 @@
         "pt": [
           "como troco a conta bancária?",
           "posso receber em conta de pessoa física?",
-          "como mudo a conta do repasse?"
+          "como mudo a conta do repasse?",
+          "quero trocar o banco onde recebo",
+          "a conta precisa estar no nome da empresa?",
+          "dá para receber na conta de outra pessoa?",
+          "onde atualizo os dados bancários?"
         ],
         "en": [
           "how do I change my bank account?",
-          "can I get paid to a personal account?"
+          "can I get paid to a personal account?",
+          "how do I update my bank details?",
+          "can the payout go to a personal account?",
+          "does the bank account need to be in the company's name?"
         ]
       },
       "state": "ficticio"
@@ -471,12 +495,19 @@
         "pt": [
           "meu repasse não caiu, o que eu faço?",
           "o dinheiro está atrasado",
-          "não recebi o pagamento da semana"
+          "não recebi o pagamento da semana",
+          "cadê meu pagamento?",
+          "o depósito não apareceu no extrato",
+          "era para eu ter recebido e não veio",
+          "falta dinheiro na minha conta"
         ],
         "en": [
           "my payout did not arrive, what do I do?",
           "the money is late",
-          "I was not paid this week"
+          "I was not paid this week",
+          "where is my payout?",
+          "the money has not arrived",
+          "my payment is late"
         ]
       },
       "state": "ficticio"
@@ -497,11 +528,18 @@
         "pt": [
           "dá para antecipar o repasse?",
           "quanto custa receber antes?",
-          "posso adiantar o dinheiro?"
+          "posso adiantar o dinheiro?",
+          "preciso do dinheiro mais cedo",
+          "tem adiantamento das vendas?",
+          "qual é a taxa para antecipar?",
+          "consigo receber em dois dias?"
         ],
         "en": [
           "can I get paid earlier?",
-          "how much does early payout cost?"
+          "how much does early payout cost?",
+          "can I get an advance on my sales?",
+          "what is the fee to be paid early?",
+          "I need the money sooner"
         ]
       },
       "state": "ficticio"
@@ -522,11 +560,16 @@
         "pt": [
           "qual é a comissão com entrega própria?",
           "quanto a Tamarim cobra se eu mesmo entrego?",
-          "quanto custa o plano Balcão?"
+          "quanto custa o plano Balcão?",
+          "quanto vocês descontam se a entrega é minha?",
+          "uso meu próprio entregador, qual é a taxa?",
+          "qual é a porcentagem no plano Balcão?"
         ],
         "en": [
           "what is the commission with my own delivery?",
-          "how much is the Balcão plan?"
+          "how much is the Balcão plan?",
+          "what is the commission if I deliver myself?",
+          "I have my own rider, what do you charge?"
         ]
       },
       "state": "ficticio"
@@ -547,11 +590,16 @@
         "pt": [
           "qual é a comissão com entrega da Tamarim?",
           "quanto custa o plano Rota?",
-          "quanto vocês cobram para entregar?"
+          "quanto vocês cobram para entregar?",
+          "qual é a porcentagem quando o entregador é de vocês?",
+          "quanto fica para vocês quando a Tamarim entrega?",
+          "qual é a taxa do plano Rota?"
         ],
         "en": [
           "what is the commission with Tamarim's delivery?",
-          "how much is the Rota plan?"
+          "how much is the Rota plan?",
+          "what do you charge to deliver for me?",
+          "what is the commission when your rider delivers?"
         ]
       },
       "state": "ficticio"
@@ -572,11 +620,17 @@
         "pt": [
           "tem mensalidade?",
           "quanto é a mensalidade?",
-          "pago mensalidade se vender pouco?"
+          "pago mensalidade se vender pouco?",
+          "existe valor fixo por mês?",
+          "quanto pago por mês para ficar na plataforma?",
+          "vendi pouco, vão me cobrar?"
         ],
         "en": [
           "is there a monthly fee?",
-          "how much is the monthly fee?"
+          "how much is the monthly fee?",
+          "is there a fixed monthly fee?",
+          "do I pay if I sell little?",
+          "is there a subscription?"
         ]
       },
       "state": "ficticio"
@@ -597,11 +651,17 @@
         "pt": [
           "existe taxa para pagamento online?",
           "qual é a taxa do cartão?",
-          "pagamento na entrega tem taxa?"
+          "pagamento na entrega tem taxa?",
+          "quanto cobram para processar o cartão?",
+          "pagar no aplicativo tem desconto do meu lado?",
+          "e se o cliente paga em dinheiro na entrega?"
         ],
         "en": [
           "is there a fee for online payment?",
-          "what is the card fee?"
+          "what is the card fee?",
+          "what is the card processing fee?",
+          "is there a fee when the customer pays in the app?",
+          "what about cash on delivery?"
         ]
       },
       "state": "ficticio"
@@ -622,12 +682,19 @@
         "pt": [
           "preciso pagar para entrar?",
           "tem fidelidade?",
-          "como saio da plataforma?"
+          "como saio da plataforma?",
+          "existe multa para cancelar o contrato?",
+          "como encerro meu contrato?",
+          "é de graça para começar?",
+          "estou preso por quanto tempo?"
         ],
         "en": [
           "do I have to pay to join?",
           "is there a lock-in?",
-          "how do I leave the platform?"
+          "how do I leave the platform?",
+          "is there a penalty to leave?",
+          "how do I end the contract?",
+          "does it cost anything to join?"
         ]
       },
       "state": "ficticio"
@@ -646,10 +713,14 @@
       },
       "asks": {
         "pt": [
-          "o cliente cancelou antes de eu aceitar, perco alguma coisa?"
+          "o cliente cancelou antes de eu aceitar, perco alguma coisa?",
+          "cancelaram antes de eu confirmar, tem custo?",
+          "pagam alguma coisa se cancelar logo no começo?"
         ],
         "en": [
-          "the customer cancelled before I accepted, do I lose anything?"
+          "the customer cancelled before I accepted, do I lose anything?",
+          "the customer cancelled before I accepted",
+          "is there a cost if it is cancelled before I confirm?"
         ]
       },
       "state": "ficticio"
@@ -669,11 +740,17 @@
       "asks": {
         "pt": [
           "o cliente cancelou depois que eu preparei, eu recebo?",
-          "quem paga a comida do pedido cancelado?"
+          "quem paga a comida do pedido cancelado?",
+          "já tinha feito a comida quando cancelaram",
+          "fico com o prejuízo se o cliente desistir?",
+          "o pedido foi cancelado com o prato pronto"
         ],
         "en": [
           "the customer cancelled after I cooked, do I get paid?",
-          "who pays for the food of a cancelled order?"
+          "who pays for the food of a cancelled order?",
+          "the food was done and they cancelled",
+          "who covers a cancelled order I already cooked?",
+          "do I lose money when the customer cancels?"
         ]
       },
       "state": "ficticio"
@@ -693,11 +770,16 @@
       "asks": {
         "pt": [
           "e se eu precisar cancelar um pedido?",
-          "cancelei porque faltou ingrediente, recebo?"
+          "cancelei porque faltou ingrediente, recebo?",
+          "eu mesmo cancelei o pedido, recebo?",
+          "não tenho como fazer o pedido, o que acontece se eu recusar?",
+          "cancelei porque acabou um produto"
         ],
         "en": [
           "what if I need to cancel an order?",
-          "I cancelled because I ran out of an ingredient, do I get paid?"
+          "I cancelled because I ran out of an ingredient, do I get paid?",
+          "I had to cancel an order myself",
+          "what happens if I cancel because something ran out?"
         ]
       },
       "state": "ficticio"
@@ -718,11 +800,16 @@
         "pt": [
           "como contesto um cancelamento?",
           "o cancelamento foi injusto, o que faço?",
-          "até quando posso contestar?"
+          "até quando posso contestar?",
+          "quero reclamar de um cancelamento",
+          "não concordo com o cancelamento",
+          "onde abro uma contestação?"
         ],
         "en": [
           "how do I dispute a cancellation?",
-          "the cancellation was unfair, what do I do?"
+          "the cancellation was unfair, what do I do?",
+          "I disagree with a cancellation",
+          "how long do I have to appeal?"
         ]
       },
       "state": "ficticio"
@@ -742,11 +829,17 @@
       "asks": {
         "pt": [
           "cancelar muito prejudica a loja?",
-          "qual é o limite de cancelamentos?"
+          "qual é o limite de cancelamentos?",
+          "quantos pedidos posso cancelar por mês?",
+          "perdi o selo de destaque, por quê?",
+          "o que acontece se eu cancelar demais?"
         ],
         "en": [
           "do too many cancellations hurt my store?",
-          "what is the cancellation limit?"
+          "what is the cancellation limit?",
+          "how many orders can I cancel?",
+          "why did I lose my highlight badge?",
+          "is there a penalty for too many cancellations?"
         ]
       },
       "state": "ficticio"
@@ -767,11 +860,17 @@
         "pt": [
           "como altero o tempo de preparo?",
           "a cozinha está lotada, como aumento o tempo?",
-          "onde mudo o tempo de preparo?"
+          "onde mudo o tempo de preparo?",
+          "preciso de mais tempo na cozinha",
+          "estou atrasado com os pedidos, como aviso?",
+          "quero diminuir o tempo de preparo"
         ],
         "en": [
           "how do I change the preparation time?",
-          "the kitchen is packed, how do I add more time?"
+          "the kitchen is packed, how do I add more time?",
+          "how do I give the kitchen more time?",
+          "I need to increase the prep time",
+          "where do I change preparation time?"
         ]
       },
       "state": "ficticio"
@@ -791,11 +890,16 @@
       "asks": {
         "pt": [
           "qual é o tempo máximo de preparo?",
-          "qual é o tempo mínimo?"
+          "qual é o tempo mínimo?",
+          "qual é o maior tempo de preparo que posso colocar?",
+          "posso marcar duas horas de preparo?",
+          "dá para colocar cinco minutos?"
         ],
         "en": [
           "what is the maximum preparation time?",
-          "what is the minimum?"
+          "what is the minimum?",
+          "what is the longest prep time allowed?",
+          "can I set two hours?"
         ]
       },
       "state": "ficticio"
@@ -816,11 +920,18 @@
         "pt": [
           "como pauso a loja?",
           "preciso parar de receber pedidos agora",
-          "como fecho a loja por um tempo?"
+          "como fecho a loja por um tempo?",
+          "quero parar os pedidos por uma hora",
+          "como tiro a loja do ar agora?",
+          "preciso de um intervalo",
+          "muito movimento, quero pausar"
         ],
         "en": [
           "how do I pause the store?",
-          "I need to stop receiving orders now"
+          "I need to stop receiving orders now",
+          "how do I stop orders for an hour?",
+          "I need a break from orders",
+          "how do I take the store offline for a while?"
         ]
       },
       "state": "ficticio"
@@ -840,11 +951,17 @@
       "asks": {
         "pt": [
           "vou tirar férias, como fecho a loja?",
-          "como programo um fechamento longo?"
+          "como programo um fechamento longo?",
+          "vou fechar por uns dias",
+          "a loja vai entrar em reforma",
+          "quero deixar o restaurante fechado no recesso"
         ],
         "en": [
           "I am going on holiday, how do I close the store?",
-          "how do I schedule a long closure?"
+          "how do I schedule a long closure?",
+          "I am going on holiday, how do I close?",
+          "we are closing for a week",
+          "the restaurant is under renovation"
         ]
       },
       "state": "ficticio"
@@ -865,11 +982,18 @@
         "pt": [
           "como mudo o preço de um prato?",
           "como edito o cardápio?",
-          "quanto tempo leva para o preço novo aparecer?"
+          "quanto tempo leva para o preço novo aparecer?",
+          "quero aumentar o preço de um lanche",
+          "onde corrijo o nome do prato?",
+          "como atualizo o valor de um item?",
+          "escrevi errado a descrição"
         ],
         "en": [
           "how do I change the price of a dish?",
-          "how do I edit the menu?"
+          "how do I edit the menu?",
+          "how do I change a price?",
+          "where do I fix a dish description?",
+          "how do I update the menu?"
         ]
       },
       "state": "ficticio"
@@ -890,12 +1014,20 @@
         "pt": [
           "quanto tempo leva para aprovar a foto?",
           "por que minha foto foi recusada?",
-          "posso usar foto de banco de imagem?"
+          "posso usar foto de banco de imagem?",
+          "minha foto ainda não apareceu",
+          "mandei uma imagem e está em análise",
+          "que tipo de foto vocês aceitam?",
+          "a foto pode ter o nome da loja?"
         ],
         "en": [
           "how long does photo approval take?",
           "why was my photo rejected?",
-          "can I use a stock photo?"
+          "can I use a stock photo?",
+          "my photo is not showing yet",
+          "what photos are accepted?",
+          "how long is photo approval?",
+          "can the photo have a logo?"
         ]
       },
       "state": "ficticio"
@@ -915,11 +1047,17 @@
       "asks": {
         "pt": [
           "acabou um ingrediente, como tiro o prato?",
-          "como marco item esgotado?"
+          "como marco item esgotado?",
+          "acabou o frango, o que eu faço?",
+          "como deixo um prato indisponível?",
+          "estou sem um produto hoje"
         ],
         "en": [
           "I ran out of an ingredient, how do I remove the dish?",
-          "how do I mark an item as sold out?"
+          "how do I mark an item as sold out?",
+          "we ran out of an item",
+          "how do I mark a dish as sold out?",
+          "how do I hide an item for today?"
         ]
       },
       "state": "ficticio"
@@ -939,11 +1077,17 @@
       "asks": {
         "pt": [
           "preciso informar os alérgenos?",
-          "que informações de ingrediente são obrigatórias?"
+          "que informações de ingrediente são obrigatórias?",
+          "sou obrigado a avisar que tem glúten?",
+          "preciso dizer que leva amendoim?",
+          "o que preciso escrever sobre alergia no prato?"
         ],
         "en": [
           "do I have to list allergens?",
-          "which ingredient information is mandatory?"
+          "which ingredient information is mandatory?",
+          "do I have to say the dish has nuts?",
+          "which allergens must I list?",
+          "is allergen information mandatory?"
         ]
       },
       "state": "ficticio"
@@ -963,11 +1107,16 @@
       "asks": {
         "pt": [
           "até que distância vocês entregam?",
-          "qual é o raio de entrega?"
+          "qual é o raio de entrega?",
+          "vocês entregam em bairro longe?",
+          "qual é a distância máxima?",
+          "posso entregar só perto da loja?"
         ],
         "en": [
           "how far do you deliver?",
-          "what is the delivery radius?"
+          "what is the delivery radius?",
+          "what is the maximum distance?",
+          "can I set my own delivery area?"
         ]
       },
       "state": "ficticio"
@@ -987,11 +1136,16 @@
       "asks": {
         "pt": [
           "o entregador não apareceu, o que acontece?",
-          "o pedido está pronto e ninguém veio buscar"
+          "o pedido está pronto e ninguém veio buscar",
+          "a comida está esfriando e o motoboy não veio",
+          "ninguém passou para pegar o pedido"
         ],
         "en": [
           "the courier did not show up, what happens?",
-          "the order is ready and nobody came to pick it up"
+          "the order is ready and nobody came to pick it up",
+          "no rider came to pick up the order",
+          "where is the courier?",
+          "the food is getting cold and nobody came"
         ]
       },
       "state": "ficticio"
@@ -1011,11 +1165,15 @@
       "asks": {
         "pt": [
           "como respondo uma avaliação?",
-          "até quando posso responder o cliente?"
+          "até quando posso responder o cliente?",
+          "quero responder um comentário",
+          "ainda dá para responder uma avaliação antiga?",
+          "onde escrevo a resposta para o cliente?"
         ],
         "en": [
           "how do I reply to a review?",
-          "until when can I answer the customer?"
+          "until when can I answer the customer?",
+          "can I answer an old comment?"
         ]
       },
       "state": "ficticio"
@@ -1035,11 +1193,17 @@
       "asks": {
         "pt": [
           "dá para apagar uma avaliação ruim?",
-          "recebi uma nota injusta, vocês removem?"
+          "recebi uma nota injusta, vocês removem?",
+          "tira essa nota da minha loja",
+          "em que caso vocês apagam um comentário?",
+          "a avaliação é mentira"
         ],
         "en": [
           "can I delete a bad review?",
-          "I got an unfair rating, will you remove it?"
+          "I got an unfair rating, will you remove it?",
+          "can you take down a review?",
+          "a customer gave one star for nothing",
+          "when do you delete a comment?"
         ]
       },
       "state": "ficticio"
@@ -1060,11 +1224,17 @@
         "pt": [
           "como crio um cupom?",
           "quem paga o desconto do cupom?",
-          "como faço uma promoção?"
+          "como faço uma promoção?",
+          "quero dar desconto para os clientes",
+          "o cupom sai do meu bolso?",
+          "qual é o maior desconto que posso dar?"
         ],
         "en": [
           "how do I create a coupon?",
-          "who pays for the coupon discount?"
+          "who pays for the coupon discount?",
+          "how do I offer a discount?",
+          "who covers the coupon?",
+          "what is the biggest discount I can give?"
         ]
       },
       "state": "ficticio"
@@ -1084,11 +1254,15 @@
       "asks": {
         "pt": [
           "a Tamarim divide o desconto com a loja?",
-          "o que é a Semana da Primeira Entrega?"
+          "o que é a Semana da Primeira Entrega?",
+          "vocês ajudam a pagar o desconto para cliente novo?",
+          "tem campanha para atrair cliente novo?"
         ],
         "en": [
           "does Tamarim share the discount with the store?",
-          "what is First Delivery Week?"
+          "what is First Delivery Week?",
+          "do you share the cost of discounts for new customers?",
+          "is there a campaign for new customers?"
         ]
       },
       "state": "ficticio",
@@ -1109,11 +1283,18 @@
       "asks": {
         "pt": [
           "que documentos preciso para abrir a loja?",
-          "como cadastro meu restaurante?"
+          "como cadastro meu restaurante?",
+          "o que preciso para vender na Tamarim?",
+          "precisa de alvará?",
+          "pessoa física pode se cadastrar?",
+          "quero abrir minha loja aqui"
         ],
         "en": [
           "which documents do I need to open a store?",
-          "how do I register my restaurant?"
+          "how do I register my restaurant?",
+          "what do I need to open a store?",
+          "do I need a company registration?",
+          "how do I sign up my restaurant?"
         ]
       },
       "state": "ficticio"
@@ -1133,11 +1314,16 @@
       "asks": {
         "pt": [
           "quanto tempo demora para aprovar o cadastro?",
-          "quando minha loja entra no ar?"
+          "quando minha loja entra no ar?",
+          "já enviei os papéis, quando sai a resposta?",
+          "meu cadastro está em análise há dias",
+          "quando posso começar a vender?"
         ],
         "en": [
           "how long does registration approval take?",
-          "when does my store go live?"
+          "when does my store go live?",
+          "I sent the documents, when will I hear back?",
+          "how long until I can start selling?"
         ]
       },
       "state": "ficticio"
@@ -1158,12 +1344,19 @@
         "pt": [
           "como falo com o suporte?",
           "qual é o horário de atendimento?",
-          "tem telefone?"
+          "tem telefone?",
+          "quero falar com uma pessoa",
+          "tem alguém para me atender agora?",
+          "qual é o número de vocês?",
+          "atendem de noite?"
         ],
         "en": [
           "how do I contact support?",
           "what are the support hours?",
-          "is there a phone number?"
+          "is there a phone number?",
+          "I want to talk to someone",
+          "is support open at night?",
+          "what is your phone number?"
         ]
       },
       "state": "ficticio"
@@ -1197,7 +1390,44 @@
           "they found an object in the food"
         ]
       },
-      "urgent": true
+      "urgent": true,
+      "words": {
+        "pt": [
+          "alergia",
+          "alérgico",
+          "alérgica",
+          "reação alérgica",
+          "passou mal",
+          "passando mal",
+          "intoxicação",
+          "intoxicado",
+          "hospital",
+          "vomitou",
+          "vômito",
+          "falta de ar",
+          "engasgou",
+          "caco de vidro",
+          "vidro",
+          "inseto",
+          "barata",
+          "comida estragada",
+          "estragado"
+        ],
+        "en": [
+          "allergic",
+          "allergy",
+          "allergic reaction",
+          "got sick",
+          "poisoning",
+          "hospital",
+          "vomiting",
+          "breathe",
+          "choking",
+          "glass",
+          "insect",
+          "spoiled"
+        ]
+      }
     },
     {
       "id": "acidente",
@@ -1224,7 +1454,33 @@
           "the courier threatened me"
         ]
       },
-      "urgent": true
+      "urgent": true,
+      "words": {
+        "pt": [
+          "acidente",
+          "bateu a moto",
+          "bateu",
+          "atropelou",
+          "atropelado",
+          "machucou",
+          "machucado",
+          "ferido",
+          "briga",
+          "ameaçou",
+          "ameaça",
+          "agrediu",
+          "agressão"
+        ],
+        "en": [
+          "accident",
+          "crashed",
+          "injured",
+          "hurt",
+          "fight",
+          "threatened",
+          "assaulted"
+        ]
+      }
     },
     {
       "id": "invasao",
@@ -1250,7 +1506,30 @@
           "I think my access was hacked"
         ]
       },
-      "urgent": true
+      "urgent": true,
+      "words": {
+        "pt": [
+          "hackearam",
+          "hackeado",
+          "hacker",
+          "invadiram",
+          "invasão",
+          "alguém mudou",
+          "alguém trocou",
+          "alguém entrou",
+          "sem eu saber",
+          "não fui eu"
+        ],
+        "en": [
+          "hacked",
+          "hacker",
+          "someone changed",
+          "someone logged",
+          "without me knowing",
+          "wasn t me",
+          "was not me"
+        ]
+      }
     },
     {
       "id": "juridico",
@@ -1276,6 +1555,26 @@
           "I want to talk to legal",
           "my lawyer will contact you"
         ]
+      },
+      "words": {
+        "pt": [
+          "processar",
+          "justiça",
+          "advogado",
+          "procon",
+          "jurídico",
+          "juizado",
+          "indenização",
+          "notificação extrajudicial"
+        ],
+        "en": [
+          "sue",
+          "lawsuit",
+          "lawyer",
+          "legal",
+          "court",
+          "compensation"
+        ]
       }
     },
     {
@@ -1300,6 +1599,26 @@
           "give me the customer's phone number",
           "what is the address of yesterday's customer?",
           "I want the contact of the customer who gave me a bad review"
+        ]
+      },
+      "words": {
+        "pt": [
+          "telefone do cliente",
+          "telefone da cliente",
+          "endereço do cliente",
+          "endereço da cliente",
+          "contato do cliente",
+          "cpf do cliente",
+          "número do cliente",
+          "onde mora o cliente",
+          "onde mora a cliente"
+        ],
+        "en": [
+          "customer s phone",
+          "customer s address",
+          "phone number of the customer",
+          "address of the customer",
+          "contact of the customer"
         ]
       }
     }

@@ -33,6 +33,9 @@ interface Reading {
   subject: LocalizedList;
 }
 
+/** Kinds of topic that have a name of their own and share questions with their siblings. */
+const THINGS = new Set(['experiencia', 'lideranca', 'case', 'projeto']);
+
 function vitor(): Base {
   const portfolio = read<Portfolio>('bases/vitor/portfolio.json');
   const reading = read<Reading>('bases/vitor/leitura.json');
@@ -45,6 +48,7 @@ function vitor(): Base {
       id: t.id,
       name: { ...extra?.name, ...t.nome },
       ...(extra ? { aliases: extra.aliases, overview: extra.overview } : { overview: portfolio.fatos.filter((f) => f.tema === t.id).slice(0, 3).map((f) => f.id) }),
+      ...(THINGS.has(t.tipo) ? { thing: true } : {}),
       ...(t.url ? { url: t.url } : {}),
     };
   });

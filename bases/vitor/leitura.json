@@ -1123,14 +1123,22 @@
           "me fala sobre o Vitor",
           "qual é o perfil profissional dele?",
           "com o que ele trabalha?",
-          "qual é a área dele?"
+          "qual é a área dele?",
+          "em que ele é bom?",
+          "ele é de que área?",
+          "resume o perfil dele",
+          "ele é de marketing ou de tecnologia?",
+          "o que esse cara faz?"
         ],
         "en": [
           "who is Vitor?",
           "tell me about Vitor",
           "what is his professional profile?",
           "what does he work with?",
-          "what is his field?"
+          "what is his field?",
+          "what kind of professional is he?",
+          "what field is he in?",
+          "is he a marketing or a tech person?"
         ],
         "es": [
           "¿quién es Vitor?",
@@ -1165,13 +1173,19 @@
           "por que contratar o Vitor?",
           "qual é o diferencial dele?",
           "quais são os pontos fortes dele?",
-          "o que ele entrega de valor?"
+          "o que ele entrega de valor?",
+          "o que ele tem de diferente dos outros candidatos?",
+          "que valor ele agrega para uma empresa?",
+          "por que eu deveria chamar ele?"
         ],
         "en": [
           "why hire Vitor?",
           "what sets him apart?",
           "what are his strengths?",
-          "what value does he bring?"
+          "what value does he bring?",
+          "what makes him different?",
+          "why should we hire him?",
+          "what would he bring to the team?"
         ],
         "es": [
           "¿por qué contratar a Vitor?",
@@ -1202,13 +1216,20 @@
           "o que ele faz hoje?",
           "onde ele trabalha?",
           "qual é o emprego atual dele?",
-          "ele está trabalhando agora?"
+          "ele está trabalhando agora?",
+          "em que empresa ele está agora?",
+          "ele está empregado?",
+          "qual é a ocupação dele no momento?",
+          "ele trampa onde?"
         ],
         "en": [
           "what does he do today?",
           "where does he work?",
           "what is his current job?",
-          "is he working now?"
+          "is he working now?",
+          "where is he working now?",
+          "is he currently employed?",
+          "which company is he at?"
         ],
         "es": [
           "¿qué hace hoy?",
@@ -1240,13 +1261,18 @@
           "quais são os projetos dele?",
           "que produtos ele já criou?",
           "ele tem portfólio de projetos?",
-          "o que ele já construiu com IA?"
+          "o que ele já construiu com IA?",
+          "quantos projetos próprios ele tem?",
+          "o que ele faz por conta própria?"
         ],
         "en": [
           "what are his projects?",
           "what products has he built?",
           "what has he built with AI?",
-          "does he have side projects?"
+          "does he have side projects?",
+          "show me his AI projects",
+          "how many side projects does he have?",
+          "what has he made on his own?"
         ],
         "es": [
           "¿cuáles son sus proyectos?",
@@ -1278,14 +1304,21 @@
           "ele é engenheiro de software?",
           "ele sabe programar?",
           "foi ele que escreveu o código?",
-          "o que é dele e o que é da IA?"
+          "o que é dele e o que é da IA?",
+          "ele é dev?",
+          "ele programa ou usa IA para programar?",
+          "quem programou esses projetos?",
+          "ele tem formação técnica?"
         ],
         "en": [
           "is he a programmer?",
           "is he a software engineer?",
           "can he code?",
           "did he write the code himself?",
-          "what is his and what is the AI's?"
+          "what is his and what is the AI's?",
+          "is he a developer?",
+          "does he write code or use AI?",
+          "does he have a technical background?"
         ],
         "es": [
           "¿es programador?",
@@ -1313,13 +1346,18 @@
           "quais são os principais resultados dele?",
           "que resultados ele já entregou?",
           "me mostra números do trabalho dele",
-          "quais são as maiores conquistas dele?"
+          "quais são as maiores conquistas dele?",
+          "quais números ele tem para mostrar?",
+          "qual foi o maior impacto dele?",
+          "ele tem resultado comprovado?"
         ],
         "en": [
           "what are his main results?",
           "what results has he delivered?",
           "show me numbers from his work",
-          "what are his biggest achievements?"
+          "what are his biggest achievements?",
+          "what impact has he had?",
+          "what numbers can he show?"
         ],
         "es": [
           "¿cuáles son sus principales resultados?",
@@ -1350,13 +1388,19 @@
           "quais são os hobbies dele?",
           "o que ele gosta de fazer no tempo livre?",
           "ele pratica esporte?",
-          "de que música ele gosta?"
+          "de que música ele gosta?",
+          "o que ele faz quando não está trabalhando?",
+          "ele toca algum instrumento?",
+          "ele gosta de cinema?"
         ],
         "en": [
           "what are his hobbies?",
           "what does he do in his free time?",
           "does he play sports?",
-          "what does he do for fun?"
+          "what does he do for fun?",
+          "what does he do outside work?",
+          "does he play an instrument?",
+          "does he like movies?"
         ],
         "es": [
           "¿cuáles son sus pasatiempos?",
@@ -1385,11 +1429,16 @@
       "asks": {
         "pt": [
           "qual era o problema da Smart Fit?",
-          "o que estava acontecendo com a Smart Fit na Olimpíada?"
+          "o que estava acontecendo com a Smart Fit na Olimpíada?",
+          "como estava a imagem da Smart Fit antes?",
+          "quantas menções eram negativas no começo?",
+          "o que motivou o projeto da Smart Fit?"
         ],
         "en": [
           "what was the problem at Smart Fit?",
-          "what was happening with Smart Fit during the Olympics?"
+          "what was happening with Smart Fit during the Olympics?",
+          "what was happening with the Smart Fit brand?",
+          "how bad was the sentiment at Smart Fit?"
         ],
         "es": [
           "¿cuál era el problema de Smart Fit?"
@@ -1414,12 +1463,17 @@
         "pt": [
           "por que os alunos estavam reclamando?",
           "qual era a causa das menções negativas?",
-          "o que ele descobriu na Smart Fit?"
+          "o que ele descobriu na Smart Fit?",
+          "por que falavam mal da academia?",
+          "do que os alunos se queixavam?",
+          "o que estava por trás das críticas à Smart Fit?"
         ],
         "en": [
           "why were members complaining?",
           "what was the cause of the negative mentions?",
-          "what did he find out at Smart Fit?"
+          "what did he find out at Smart Fit?",
+          "what were people complaining about?",
+          "what was behind the negative mentions?"
         ],
         "es": [
           "¿por qué se quejaban los alumnos?",
@@ -1447,12 +1501,17 @@
         "pt": [
           "qual foi o papel dele na Smart Fit?",
           "ele fez isso sozinho?",
-          "o que exatamente ele fez no case da Smart Fit?"
+          "o que exatamente ele fez no case da Smart Fit?",
+          "quem liderou o case da Smart Fit?",
+          "ele era estagiário na época?",
+          "o mérito foi dele ou do time?"
         ],
         "en": [
           "what was his role at Smart Fit?",
           "did he do it alone?",
-          "what exactly did he do in the Smart Fit case?"
+          "what exactly did he do in the Smart Fit case?",
+          "did he lead the Smart Fit case?",
+          "was he an intern at the time?"
         ],
         "es": [
           "¿cuál fue su papel en Smart Fit?",
@@ -1479,12 +1538,17 @@
         "pt": [
           "a primeira ideia dele foi aceita?",
           "ele já teve proposta recusada?",
-          "o que deu errado no começo?"
+          "o que deu errado no começo?",
+          "a proposta inicial foi rejeitada?",
+          "o que ele sugeriu primeiro?",
+          "por que recusaram a primeira versão?"
         ],
         "en": [
           "was his first idea accepted?",
           "has he ever had a proposal rejected?",
-          "what went wrong at first?"
+          "what went wrong at first?",
+          "was his first proposal rejected?",
+          "what was the first idea?"
         ],
         "es": [
           "¿aceptaron su primera idea?",
@@ -1511,12 +1575,17 @@
         "pt": [
           "qual foi a solução para a Smart Fit?",
           "o que ele propôs?",
-          "como ele resolveu a crise?"
+          "como ele resolveu a crise?",
+          "o que foi feito na prática nas academias?",
+          "quais eram as quatro frentes?",
+          "como as TVs foram usadas?"
         ],
         "en": [
           "what was the solution for Smart Fit?",
           "what did he propose?",
-          "how did he solve the crisis?"
+          "how did he solve the crisis?",
+          "what did they actually do in the gyms?",
+          "what were the four initiatives?"
         ],
         "es": [
           "¿cuál fue la solución para Smart Fit?",
@@ -1547,12 +1616,17 @@
         "pt": [
           "como ele convenceu a liderança?",
           "como a proposta foi aprovada?",
-          "como ele influenciou sem ter cargo?"
+          "como ele influenciou sem ter cargo?",
+          "para quem ele apresentou a proposta?",
+          "por quem a ideia passou até ser aprovada?",
+          "como um estagiário conseguiu aprovação?"
         ],
         "en": [
           "how did he convince leadership?",
           "how was the proposal approved?",
-          "how did he influence without authority?"
+          "how did he influence without authority?",
+          "who approved the proposal?",
+          "how did an intern get it approved?"
         ],
         "es": [
           "¿cómo convenció a la dirección?",
@@ -1580,12 +1654,17 @@
         "pt": [
           "o que mudou no atendimento?",
           "ele mexeu no protocolo de CRM?",
-          "como eles passaram a responder os detratores?"
+          "como eles passaram a responder os detratores?",
+          "o que ele mudou no CRM?",
+          "como ficou o atendimento ao detrator?",
+          "ele padronizou as respostas?"
         ],
         "en": [
           "what changed in customer service?",
           "did he change the CRM protocol?",
-          "how did they start answering detractors?"
+          "how did they start answering detractors?",
+          "what did he change in the CRM?",
+          "how were detractors handled?"
         ],
         "es": [
           "¿qué cambió en la atención?",
@@ -1612,12 +1691,17 @@
         "pt": [
           "qual foi o resultado do case Smart Fit?",
           "quanto caiu a detração?",
-          "de quanto para quanto foi a detração?"
+          "de quanto para quanto foi a detração?",
+          "a crise da Smart Fit foi resolvida?",
+          "quanto melhorou a imagem da Smart Fit?",
+          "qual foi a redução de menções negativas?"
         ],
         "en": [
           "what was the result of the Smart Fit case?",
           "how much did detraction fall?",
-          "what happened to negative mentions?"
+          "what happened to negative mentions?",
+          "did the Smart Fit plan work?",
+          "how much did negative mentions drop?"
         ],
         "es": [
           "¿cuál fue el resultado del caso Smart Fit?",
@@ -1643,11 +1727,15 @@
       "asks": {
         "pt": [
           "como ficou o sentimento sobre a marca?",
-          "quantas menções ficaram positivas?"
+          "quantas menções ficaram positivas?",
+          "a percepção da marca melhorou?",
+          "quanto virou elogio?"
         ],
         "en": [
           "what happened to brand sentiment?",
-          "how many mentions became positive?"
+          "how many mentions became positive?",
+          "how positive did mentions become?",
+          "did brand sentiment improve?"
         ],
         "es": [
           "¿cómo quedó el sentimiento sobre la marca?"
@@ -1670,11 +1758,16 @@
       "asks": {
         "pt": [
           "a produtividade do time mudou?",
-          "quantas interações cada analista atendia por dia?"
+          "quantas interações cada analista atendia por dia?",
+          "a equipe passou a atender mais?",
+          "o time ficou mais eficiente?",
+          "quantos atendimentos por analista?"
         ],
         "en": [
           "did the team's productivity change?",
-          "how many interactions did each analyst handle per day?"
+          "how many interactions did each analyst handle per day?",
+          "did the team become more productive?",
+          "how many interactions per analyst?"
         ],
         "es": [
           "¿cambió la productividad del equipo?",
@@ -1701,12 +1794,17 @@
         "pt": [
           "em quantas academias a ação rodou?",
           "foi nacional?",
-          "qual foi a escala do projeto?"
+          "qual foi a escala do projeto?",
+          "em quantas unidades foi implementado?",
+          "chegou no país todo?",
+          "foi só um teste?"
         ],
         "en": [
           "how many gyms did it run in?",
           "was it national?",
-          "what was the scale of the project?"
+          "what was the scale of the project?",
+          "how many gyms was it rolled out to?",
+          "was it nationwide or a pilot?"
         ],
         "es": [
           "¿en cuántos gimnasios se hizo?",
@@ -1733,12 +1831,17 @@
         "pt": [
           "quanto custou a campanha da Smart Fit?",
           "quanto investiram em mídia?",
-          "qual foi o orçamento?"
+          "qual foi o orçamento?",
+          "gastaram com anúncio?",
+          "teve verba de mídia?",
+          "quanto dinheiro foi necessário?"
         ],
         "en": [
           "how much did the Smart Fit campaign cost?",
           "how much was spent on media?",
-          "what was the budget?"
+          "what was the budget?",
+          "did they spend on ads?",
+          "was there a media budget?"
         ],
         "es": [
           "¿cuánto costó la campaña de Smart Fit?",
@@ -1765,11 +1868,15 @@
       "asks": {
         "pt": [
           "que ferramentas ele usou na Smart Fit?",
-          "como ele monitorou as menções?"
+          "como ele monitorou as menções?",
+          "com que sistema acompanharam as redes?",
+          "usaram qual software de social listening?"
         ],
         "en": [
           "what tools did he use at Smart Fit?",
-          "how did he monitor the mentions?"
+          "how did he monitor the mentions?",
+          "which social listening software was used?",
+          "how were mentions tracked?"
         ],
         "es": [
           "¿qué herramientas usó en Smart Fit?"
@@ -1793,12 +1900,17 @@
         "pt": [
           "esse resultado representa todos os alunos?",
           "a medição é confiável?",
-          "quais são os limites do case Smart Fit?"
+          "quais são os limites do case Smart Fit?",
+          "dá para confiar nesse número?",
+          "foi pesquisa com alunos?",
+          "isso mede satisfação?"
         ],
         "en": [
           "does this result represent every member?",
           "is the measurement reliable?",
-          "what are the limits of the Smart Fit case?"
+          "what are the limits of the Smart Fit case?",
+          "can I trust this number?",
+          "was it a survey of members?"
         ],
         "es": [
           "¿ese resultado representa a todos los alumnos?",
@@ -1824,11 +1936,15 @@
       "asks": {
         "pt": [
           "762 é o número de pessoas alcançadas?",
-          "quantas pessoas a ação alcançou?"
+          "quantas pessoas a ação alcançou?",
+          "foram 762 pessoas?",
+          "qual foi o alcance da ação na Smart Fit?"
         ],
         "en": [
           "is 762 the number of people reached?",
-          "how many people did the action reach?"
+          "how many people did the action reach?",
+          "did it reach 762 people?",
+          "how many people were reached at Smart Fit?"
         ],
         "es": [
           "¿762 es el número de personas alcanzadas?",
@@ -1855,12 +1971,16 @@
         "pt": [
           "como saber se foi a ação que derrubou a detração?",
           "teve grupo de controle?",
-          "dá para provar a causa?"
+          "dá para provar a causa?",
+          "a queda não pode ter sido coincidência?",
+          "como isolaram o efeito da ação?",
+          "foi por causa do fim das Olimpíadas?"
         ],
         "en": [
           "how do you know the action caused the drop?",
           "was there a control group?",
-          "can causality be proven?"
+          "can causality be proven?",
+          "could the drop be a coincidence?"
         ],
         "es": [
           "¿cómo saber si fue la acción?",
@@ -1881,12 +2001,16 @@
         "pt": [
           "qual era o problema da conta?",
           "quanto o alcance tinha caído?",
-          "por que fizeram o refresh?"
+          "por que fizeram o refresh?",
+          "o que levou ao refresh?",
+          "como a conta estava em julho?"
         ],
         "en": [
           "what was the problem with the account?",
           "how much had reach dropped?",
-          "why was the refresh done?"
+          "why was the refresh done?",
+          "why was the refresh needed?",
+          "how was the account doing in July?"
         ],
         "es": [
           "¿cuál era el problema de la cuenta?",
@@ -1907,12 +2031,17 @@
         "pt": [
           "como ele descobriu por que o alcance caiu?",
           "qual foi a causa raiz da queda?",
-          "o que os dados mostraram?"
+          "o que os dados mostraram?",
+          "por que o conteúdo não chegava em gente nova?",
+          "qual era a frequência por pessoa?",
+          "o que explicava a queda de alcance?"
         ],
         "en": [
           "how did he find out why reach dropped?",
           "what was the root cause of the drop?",
-          "what did the data show?"
+          "what did the data show?",
+          "what explained the drop in reach?",
+          "why was content not reaching new people?"
         ],
         "es": [
           "¿cómo descubrió por qué cayó el alcance?",
@@ -1932,11 +2061,15 @@
       "asks": {
         "pt": [
           "qual foi o papel dele no refresh?",
-          "quem aprovava as decisões da conta?"
+          "quem aprovava as decisões da conta?",
+          "ele decidia sozinho na conta?",
+          "qual era a responsabilidade dele na conta?"
         ],
         "en": [
           "what was his role in the refresh?",
-          "who approved the account's decisions?"
+          "who approved the account's decisions?",
+          "who had the final say on the account?",
+          "what was he responsible for in the refresh?"
         ],
         "es": [
           "¿cuál fue su papel en el refresh?",
@@ -1957,12 +2090,17 @@
         "pt": [
           "o que mudou no visual da conta?",
           "como foi feito o refresh?",
-          "que solução ele aplicou na conta?"
+          "que solução ele aplicou na conta?",
+          "mudaram a identidade visual?",
+          "que alterações foram feitas nos posts?",
+          "o que ele fez para recuperar a conta?"
         ],
         "en": [
           "what changed in the account's look?",
           "how was the refresh done?",
-          "what solution did he apply?"
+          "what solution did he apply?",
+          "did they change the visual identity?",
+          "what changed in the posts?"
         ],
         "es": [
           "¿qué cambió en el visual de la cuenta?",
@@ -1982,11 +2120,15 @@
       "asks": {
         "pt": [
           "em que horários ele publica?",
-          "como ele escolheu o horário dos posts?"
+          "como ele escolheu o horário dos posts?",
+          "qual é o melhor horário para postar?",
+          "mudaram a hora das publicações?"
         ],
         "en": [
           "what times are posts published?",
-          "how did he choose the posting times?"
+          "how did he choose the posting times?",
+          "what times do they post?",
+          "how were posting times chosen?"
         ],
         "es": [
           "¿a qué horas publica?",
@@ -2007,12 +2149,15 @@
         "pt": [
           "ele fez limpeza de seguidores?",
           "o que ele decidiu não fazer?",
-          "por que não removeu seguidores inativos?"
+          "por que não removeu seguidores inativos?",
+          "o que ficou de fora do plano?",
+          "teve alguma ideia que ele descartou?"
         ],
         "en": [
           "did he clean up the follower base?",
           "what did he decide not to do?",
-          "why not remove inactive followers?"
+          "why not remove inactive followers?",
+          "was any idea dropped?"
         ],
         "es": [
           "¿hizo limpieza de seguidores?",
@@ -2033,12 +2178,16 @@
         "pt": [
           "o que é o relatório que ele criou?",
           "ele criou algum processo que a agência adotou?",
-          "ele faz relatório de performance?"
+          "ele faz relatório de performance?",
+          "ele criou um modelo de relatório?",
+          "que entrega dele virou padrão?"
         ],
         "en": [
           "what is the report he created?",
           "did he create a process the agency adopted?",
-          "does he do performance reports?"
+          "does he do performance reports?",
+          "did he create a report template?",
+          "did the agency adopt anything he made?"
         ],
         "es": [
           "¿qué es el informe que creó?",
@@ -2059,12 +2208,17 @@
         "pt": [
           "quanto cresceu o alcance?",
           "que resultado ele teve na Camila?",
-          "qual foi o resultado do refresh?"
+          "qual foi o resultado do refresh?",
+          "de quanto foi o aumento de alcance?",
+          "quantas contas passaram a ser alcançadas por mês?",
+          "o refresh deu resultado?"
         ],
         "en": [
           "how much did reach grow?",
           "what results did he get at Camila?",
-          "what was the result of the refresh?"
+          "what was the result of the refresh?",
+          "by how much did reach increase?",
+          "did the brand refresh work?"
         ],
         "es": [
           "¿cuánto creció el alcance?",
@@ -2084,11 +2238,15 @@
       "asks": {
         "pt": [
           "quanto cresceram as interações?",
-          "e o engajamento, melhorou?"
+          "e o engajamento, melhorou?",
+          "as pessoas passaram a interagir mais?",
+          "quanto subiu a interação?"
         ],
         "en": [
           "how much did interactions grow?",
-          "did engagement improve?"
+          "did engagement improve?",
+          "did interactions go up?",
+          "how much did engagement grow?"
         ],
         "es": [
           "¿cuánto crecieron las interacciones?",
@@ -2108,11 +2266,15 @@
       "asks": {
         "pt": [
           "e as visualizações, aumentaram?",
-          "quantas visualizações por mês?"
+          "quantas visualizações por mês?",
+          "quanto subiram as visualizações?",
+          "o conteúdo passou a ser mais visto?"
         ],
         "en": [
           "did views increase?",
-          "how many views per month?"
+          "how many views per month?",
+          "how much did views increase?",
+          "did views go up?"
         ],
         "es": [
           "¿aumentaron las visualizaciones?"
@@ -2129,11 +2291,15 @@
       "asks": {
         "pt": [
           "qual foi o resultado do semestre?",
-          "quantas contas foram alcançadas no semestre?"
+          "quantas contas foram alcançadas no semestre?",
+          "quais foram os números de julho a dezembro?",
+          "me dá o total do semestre"
         ],
         "en": [
           "what was the half-year result?",
-          "how many accounts were reached in the half-year?"
+          "how many accounts were reached in the half-year?",
+          "what are the totals for the half year?",
+          "what were the numbers from July to December?"
         ],
         "es": [
           "¿cuál fue el resultado del semestre?"
@@ -2150,11 +2316,15 @@
       "asks": {
         "pt": [
           "como foi o quarto trimestre?",
-          "o crescimento se manteve depois de setembro?"
+          "o crescimento se manteve depois de setembro?",
+          "o resultado continuou no fim do ano?",
+          "como foi de outubro a dezembro?"
         ],
         "en": [
           "how was the fourth quarter?",
-          "did the growth last after September?"
+          "did the growth last after September?",
+          "did growth continue in the last quarter?",
+          "how did Q4 compare with Q3?"
         ],
         "es": [
           "¿cómo fue el cuarto trimestre?",
@@ -2174,11 +2344,16 @@
       "asks": {
         "pt": [
           "como os números foram medidos?",
-          "que ferramenta de analytics ele usa?"
+          "que ferramenta de analytics ele usa?",
+          "de onde saíram esses números do refresh?",
+          "usaram Google Analytics?",
+          "quais ferramentas de análise ele usou na conta?"
         ],
         "en": [
           "how were the numbers measured?",
-          "which analytics tool does he use?"
+          "which analytics tool does he use?",
+          "which analytics tools were used?",
+          "where do the refresh numbers come from?"
         ],
         "es": [
           "¿cómo se midieron los números?",
@@ -2198,11 +2373,14 @@
       "asks": {
         "pt": [
           "esse crescimento não é só recuperação da queda?",
-          "e comparado com junho?"
+          "e comparado com junho?",
+          "o crescimento parte de uma base baixa?",
+          "o aumento é inflado pela queda de julho?"
         ],
         "en": [
           "isn't that growth just recovery from the drop?",
-          "how does it compare with June?"
+          "how does it compare with June?",
+          "is the growth just a recovery?"
         ],
         "es": [
           "¿ese crecimiento no es solo recuperación de la caída?",
@@ -2222,11 +2400,15 @@
       "asks": {
         "pt": [
           "as interações vieram de um post só?",
-          "teve um dia fora da curva?"
+          "teve um dia fora da curva?",
+          "teve algum post que viralizou?",
+          "o resultado foi concentrado em um dia?"
         ],
         "en": [
           "did the interactions come from a single post?",
-          "was there an outlier day?"
+          "was there an outlier day?",
+          "did one post drive the numbers?",
+          "was there a one day spike?"
         ],
         "es": [
           "¿las interacciones vinieron de un solo día?"
@@ -2244,12 +2426,15 @@
         "pt": [
           "o que não deu certo no refresh?",
           "a conta ganhou seguidores?",
-          "quantos seguidores ele perdeu?"
+          "quantos seguidores ele perdeu?",
+          "o que ficou abaixo do esperado?",
+          "a base de seguidores cresceu?"
         ],
         "en": [
           "what did not work in the refresh?",
           "did the account gain followers?",
-          "how many followers were lost?"
+          "how many followers were lost?",
+          "what fell short in the refresh?"
         ],
         "es": [
           "¿qué no funcionó en el refresh?",
@@ -2269,11 +2454,15 @@
       "asks": {
         "pt": [
           "qual é o nome do cliente?",
-          "de que empresa é essa conta?"
+          "de que empresa é essa conta?",
+          "quem é o cliente do refresh?",
+          "pode me dizer que marca é essa?"
         ],
         "en": [
           "what is the client's name?",
-          "which company is this account from?"
+          "which company is this account from?",
+          "who is the client?",
+          "which brand was it?"
         ],
         "es": [
           "¿cómo se llama el cliente?",
@@ -2293,11 +2482,15 @@
       "asks": {
         "pt": [
           "como surgiu o case do McDonald's?",
-          "o que a Sabrina Carpenter tem a ver com o McDonald's?"
+          "o que a Sabrina Carpenter tem a ver com o McDonald's?",
+          "qual foi a oportunidade do McDonald's?",
+          "o que aconteceu no GRAMMY?"
         ],
         "en": [
           "how did the McDonald's case come about?",
-          "what does Sabrina Carpenter have to do with McDonald's?"
+          "what does Sabrina Carpenter have to do with McDonald's?",
+          "what was the McDonald's opportunity?",
+          "what happened at the GRAMMYs?"
         ],
         "es": [
           "¿cómo surgió el caso McDonald's?"
@@ -2314,11 +2507,15 @@
       "asks": {
         "pt": [
           "qual foi o papel dele no case do McDonald's?",
-          "o McDonald's era cliente do time dele?"
+          "o McDonald's era cliente do time dele?",
+          "foi ele que escreveu as respostas do McDonald's?",
+          "por que ele se envolveu em uma conta que não era dele?"
         ],
         "en": [
           "what was his role in the McDonald's case?",
-          "was McDonald's his team's client?"
+          "was McDonald's his team's client?",
+          "did he write the McDonald's replies?",
+          "was that account part of his job?"
         ],
         "es": [
           "¿cuál fue su papel en el caso McDonald's?",
@@ -2336,11 +2533,15 @@
       "asks": {
         "pt": [
           "o que ele propôs para o McDonald's?",
-          "como ele lidou com o risco de marca?"
+          "como ele lidou com o risco de marca?",
+          "quais opções ele levou para o McDonald's?",
+          "como ele apresentou a ideia do McDonald's?"
         ],
         "en": [
           "what did he propose for McDonald's?",
-          "how did he handle brand risk?"
+          "how did he handle brand risk?",
+          "what options did he bring to McDonald's?",
+          "how did he pitch the idea?"
         ],
         "es": [
           "¿qué propuso para McDonald's?",
@@ -2360,11 +2561,15 @@
       "asks": {
         "pt": [
           "qual foi o resultado do case McDonald's?",
-          "as respostas foram aprovadas?"
+          "as respostas foram aprovadas?",
+          "deu certo o case do McDonald's?",
+          "precisou refazer os textos?"
         ],
         "en": [
           "what was the result of the McDonald's case?",
-          "were the replies approved?"
+          "were the replies approved?",
+          "did the McDonald's case work out?",
+          "were changes requested?"
         ],
         "es": [
           "¿cuál fue el resultado del caso McDonald's?",
@@ -2384,11 +2589,15 @@
       "asks": {
         "pt": [
           "quantos comentários teve?",
-          "qual foi o alcance do case McDonald's?"
+          "qual foi o alcance do case McDonald's?",
+          "os comentários do McDonald's foram mérito dele?",
+          "quantas pessoas viram a ação do McDonald's?"
         ],
         "en": [
           "how many comments were there?",
-          "what was the reach of the McDonald's case?"
+          "what was the reach of the McDonald's case?",
+          "were the 490 comments his result?",
+          "how many people saw the McDonald's replies?"
         ],
         "es": [
           "¿cuántos comentarios hubo?",
@@ -2408,11 +2617,15 @@
       "asks": {
         "pt": [
           "qual era o problema da campanha internacional?",
-          "por que a campanha precisava ir para o inglês?"
+          "por que a campanha precisava ir para o inglês?",
+          "por que a campanha quase atrasou?",
+          "o que faltava na campanha internacional?"
         ],
         "en": [
           "what was the problem with the international campaign?",
-          "why did the campaign need to be in English?"
+          "why did the campaign need to be in English?",
+          "what went wrong with the international campaign?",
+          "why did the campaign need English?"
         ],
         "es": [
           "¿cuál era el problema de la campaña internacional?"
@@ -2429,11 +2642,15 @@
       "asks": {
         "pt": [
           "o que ele fez na campanha internacional?",
-          "ele já adaptou conteúdo para inglês?"
+          "ele já adaptou conteúdo para inglês?",
+          "quem traduziu a campanha?",
+          "como ele salvou a campanha internacional?"
         ],
         "en": [
           "what did he do in the international campaign?",
-          "has he adapted content into English?"
+          "has he adapted content into English?",
+          "who adapted the campaign to English?",
+          "how did he save the campaign?"
         ],
         "es": [
           "¿qué hizo en la campaña internacional?",
@@ -2451,11 +2668,15 @@
       "asks": {
         "pt": [
           "a campanha internacional saiu no prazo?",
-          "qual foi o resultado da campanha internacional?"
+          "qual foi o resultado da campanha internacional?",
+          "a campanha foi ao ar no dia?",
+          "perderam dinheiro de mídia?"
         ],
         "en": [
           "did the international campaign go out on time?",
-          "what was the result of the international campaign?"
+          "what was the result of the international campaign?",
+          "did the campaign go live on time?",
+          "was the media investment lost?"
         ],
         "es": [
           "¿la campaña internacional salió a tiempo?"
@@ -2473,11 +2694,15 @@
         "pt": [
           "o que ele criou depois da campanha internacional?",
           "como ele evitou que o erro se repetisse?",
-          "ele já criou checklist?"
+          "ele já criou checklist?",
+          "o que mudou no processo depois da campanha?",
+          "como evitam publicar no idioma errado?"
         ],
         "en": [
           "what did he create after the international campaign?",
-          "how did he prevent the mistake from happening again?"
+          "how did he prevent the mistake from happening again?",
+          "what process did he create afterwards?",
+          "how did he stop it from happening again?"
         ],
         "es": [
           "¿qué creó después de la campaña internacional?",
@@ -2497,11 +2722,15 @@
       "asks": {
         "pt": [
           "a campanha internacional vendeu mais?",
-          "qual foi o resultado comercial da campanha internacional?"
+          "qual foi o resultado comercial da campanha internacional?",
+          "quanto a campanha internacional vendeu?",
+          "a campanha teve retorno em vendas?"
         ],
         "en": [
           "did the international campaign sell more?",
-          "what was the commercial result of the international campaign?"
+          "what was the commercial result of the international campaign?",
+          "did the campaign increase sales?",
+          "what was the commercial return?"
         ],
         "es": [
           "¿la campaña internacional vendió más?"
@@ -2517,10 +2746,12 @@
     "premio-prisma.contexto.primeira-edicao": {
       "asks": {
         "pt": [
-          "o que é o Prêmio Prisma?"
+          "do que se trata o Prisma?",
+          "era a primeira edição do prêmio?"
         ],
         "en": [
-          "what is the Prisma Award?"
+          "what is the Prisma Award?",
+          "was it the first edition?"
         ],
         "es": [
           "¿qué es el Premio Prisma?"
@@ -2538,11 +2769,15 @@
         "pt": [
           "o que ele fez no Prêmio Prisma?",
           "qual era o papel dele no Prisma?",
-          "ele já organizou evento?"
+          "ele já organizou evento?",
+          "qual foi a função dele no evento?",
+          "quem cuidou dos convidados?"
         ],
         "en": [
           "what did he do at the Prisma Award?",
-          "has he organised events?"
+          "has he organised events?",
+          "what was his role at the award?",
+          "has he organised an event?"
         ],
         "es": [
           "¿qué hizo en el Premio Prisma?",
@@ -2562,11 +2797,15 @@
       "asks": {
         "pt": [
           "quantos jurados o Prisma teve?",
-          "a programação do Prisma deu certo?"
+          "a programação do Prisma deu certo?",
+          "quantas pessoas do mercado foram ao Prisma?",
+          "o evento saiu como planejado?"
         ],
         "en": [
           "how many judges did Prisma have?",
-          "did the Prisma programme go as planned?"
+          "did the Prisma programme go as planned?",
+          "how many judges and speakers came?",
+          "did the event go as planned?"
         ],
         "es": [
           "¿cuántos jurados tuvo Prisma?"
@@ -2583,11 +2822,15 @@
       "asks": {
         "pt": [
           "como ele chegou à área de brand strategy?",
-          "o Prisma trouxe alguma oportunidade?"
+          "o Prisma trouxe alguma oportunidade?",
+          "como ele conseguiu o emprego atual?",
+          "o networking do Prisma rendeu algo?"
         ],
         "en": [
           "how did he get into brand strategy?",
-          "did Prisma lead to any opportunity?"
+          "did Prisma lead to any opportunity?",
+          "how did he get his current job?",
+          "did the award lead to anything?"
         ],
         "es": [
           "¿cómo llegó al área de brand strategy?"
@@ -2604,10 +2847,14 @@
       "asks": {
         "pt": [
           "ele captou patrocínio para o Prisma?",
-          "o Prisma tinha patrocinador?"
+          "o Prisma tinha patrocinador?",
+          "quem patrocinou o Prisma?",
+          "ele cuidou de patrocínio?"
         ],
         "en": [
-          "did he raise sponsorship for Prisma?"
+          "did he raise sponsorship for Prisma?",
+          "who sponsored the award?",
+          "did he handle sponsorship?"
         ],
         "es": [
           "¿consiguió patrocinio para Prisma?"
@@ -2625,12 +2872,15 @@
         "pt": [
           "desde quando ele está na Camila?",
           "quando ele entrou na Camila?",
-          "há quanto tempo ele está no emprego atual?"
+          "há quanto tempo ele está no emprego atual?",
+          "ele é novo na empresa atual?"
         ],
         "en": [
           "since when has he been at Camila?",
           "when did he join Camila?",
-          "how long has he been in his current job?"
+          "how long has he been in his current job?",
+          "since when is he at Camila?",
+          "when did he start his current job?"
         ],
         "es": [
           "¿desde cuándo está en Camila?",
@@ -2655,13 +2905,18 @@
           "o que ele faz na Camila?",
           "qual é o cargo dele na Camila?",
           "quantas contas ele cuida?",
-          "ele tem experiência com atendimento a cliente?"
+          "ele tem experiência com atendimento a cliente?",
+          "quais são as responsabilidades dele na Camila?",
+          "ele atende quantos clientes?",
+          "como é o dia a dia dele na Camila?"
         ],
         "en": [
           "what does he do at Camila?",
           "what is his role at Camila?",
           "how many accounts does he manage?",
-          "does he have account management experience?"
+          "does he have account management experience?",
+          "what are his responsibilities at Camila?",
+          "how many clients does he manage?"
         ],
         "es": [
           "¿qué hace en Camila?",
@@ -2682,11 +2937,15 @@
         "pt": [
           "quantas peças ele entrega por mês?",
           "qual é o volume de trabalho dele na Camila?",
-          "quantos conteúdos por mês?"
+          "quantos conteúdos por mês?",
+          "qual é a produção mensal dele?",
+          "quantos posts a equipe entrega por mês?"
         ],
         "en": [
           "how many assets does he deliver a month?",
-          "what is his workload at Camila?"
+          "what is his workload at Camila?",
+          "how much content is produced each month?",
+          "what is the monthly output?"
         ],
         "es": [
           "¿cuántas piezas entrega al mes?"
@@ -2704,12 +2963,16 @@
         "pt": [
           "quando ele trabalhou na Elife?",
           "quanto tempo ele ficou na Elife?",
-          "ele já fez estágio?"
+          "ele já fez estágio?",
+          "de quando a quando foi o estágio na Elife?",
+          "quanto tempo de Elife?"
         ],
         "en": [
           "when did he work at Elife?",
           "how long was he at Elife?",
-          "has he done internships?"
+          "has he done internships?",
+          "when was his internship at Elife?",
+          "how long did he stay at Elife?"
         ],
         "es": [
           "¿cuándo trabajó en Elife?",
@@ -2734,13 +2997,19 @@
           "o que ele fez na Elife?",
           "ele tem experiência com social listening?",
           "ele já trabalhou com CRM?",
-          "ele já lidou com crise de marca?"
+          "ele já lidou com crise de marca?",
+          "quais eram as funções dele na Elife?",
+          "ele monitorava redes sociais?",
+          "ele já fez análise de sentimento?"
         ],
         "en": [
           "what did he do at Elife?",
           "does he have social listening experience?",
           "has he worked with CRM?",
-          "has he handled a brand crisis?"
+          "has he handled a brand crisis?",
+          "what were his tasks at Elife?",
+          "did he monitor social media?",
+          "has he done sentiment analysis?"
         ],
         "es": [
           "¿qué hizo en Elife?",
@@ -2764,12 +3033,15 @@
         "pt": [
           "com quais marcas ele trabalhou na Elife?",
           "quais eram as oito marcas?",
-          "ele já trabalhou com redes de academia?"
+          "ele já trabalhou com redes de academia?",
+          "que clientes ele atendeu na Elife?",
+          "ele trabalhou para a Velocity?"
         ],
         "en": [
           "which brands did he work with at Elife?",
           "what were the eight brands?",
-          "has he worked with gym chains?"
+          "has he worked with gym chains?",
+          "which clients did he serve at Elife?"
         ],
         "es": [
           "¿con qué marcas trabajó en Elife?",
@@ -2793,12 +3065,15 @@
         "pt": [
           "como ele entrou na Elife?",
           "ele já foi reprovado em processo seletivo?",
-          "ele é persistente?"
+          "ele é persistente?",
+          "ele desiste fácil?"
         ],
         "en": [
           "how did he get into Elife?",
           "has he ever been turned down in a hiring process?",
-          "is he persistent?"
+          "is he persistent?",
+          "how many times did he apply to Elife?",
+          "does he give up easily?"
         ],
         "es": [
           "¿cómo entró en Elife?",
@@ -2818,11 +3093,14 @@
       "asks": {
         "pt": [
           "quando ele trabalhou na Hoom?",
-          "quanto tempo ele ficou na Hoom?"
+          "quanto tempo ele ficou na Hoom?",
+          "quando foi o estágio na Hoom?",
+          "ele ficou um ano na Hoom?"
         ],
         "en": [
           "when did he work at Hoom?",
-          "how long was he at Hoom?"
+          "how long was he at Hoom?",
+          "when was his internship at Hoom?"
         ],
         "es": [
           "¿cuándo trabajó en Hoom?"
@@ -2844,12 +3122,17 @@
           "o que ele fez na Hoom?",
           "ele já coordenou projetos?",
           "ele escreve textos publicitários?",
-          "ele tem experiência com copywriting?"
+          "ele tem experiência com copywriting?",
+          "qual era a função dele na Hoom?",
+          "ele tem prática com redação?",
+          "ele já controlou prazos de clientes?"
         ],
         "en": [
-          "what did he do at Hoom?",
           "has he coordinated projects?",
-          "does he write copy?"
+          "does he write copy?",
+          "what was his job at Hoom?",
+          "has he worked as a copywriter?",
+          "has he managed deadlines?"
         ],
         "es": [
           "¿qué hizo en Hoom?",
@@ -2874,13 +3157,16 @@
           "o que é a Agência Farol?",
           "ele já liderou equipe?",
           "ele já empreendeu?",
-          "ele tem experiência de liderança?"
+          "ele tem experiência de liderança?",
+          "ele abriu uma agência?",
+          "quem fundou a Farol?"
         ],
         "en": [
           "what is Farol?",
           "has he led a team?",
           "has he founded anything?",
-          "does he have leadership experience?"
+          "does he have leadership experience?",
+          "did he found an agency?"
         ],
         "es": [
           "¿qué es la Agencia Farol?",
@@ -2903,11 +3189,15 @@
       "asks": {
         "pt": [
           "quantos clientes a Farol atendeu?",
-          "quantas pessoas tem na Farol?"
+          "quantas pessoas tem na Farol?",
+          "qual é o tamanho da Agência Farol?",
+          "a Farol tem clientes de verdade?"
         ],
         "en": [
           "how many clients has Farol served?",
-          "how many people are in Farol?"
+          "how many people are in Farol?",
+          "how big is Agência Farol?",
+          "how many clients has Farol had?"
         ],
         "es": [
           "¿cuántos clientes atendió Farol?"
@@ -2925,11 +3215,14 @@
         "pt": [
           "o que ele fez na Galáxia?",
           "qual foi o maior time que ele liderou?",
-          "ele já liderou muita gente?"
+          "ele já liderou muita gente?",
+          "o que é a Galáxia?",
+          "ele já coordenou uma equipe grande?"
         ],
         "en": [
           "what did he do at Galáxia?",
-          "what is the largest team he has led?"
+          "what is the largest team he has led?",
+          "what is Galáxia?"
         ],
         "es": [
           "¿qué hizo en Galáxia?",
@@ -2954,13 +3247,19 @@
           "em que ele é formado?",
           "onde ele estudou?",
           "qual faculdade ele fez?",
-          "quando ele se formou?"
+          "quando ele se formou?",
+          "ele tem diploma?",
+          "ele já terminou a faculdade?",
+          "ele é formado em publicidade?"
         ],
         "en": [
           "what is his degree in?",
           "where did he study?",
           "what did he major in?",
-          "when did he graduate?"
+          "when did he graduate?",
+          "what did he study?",
+          "does he have a degree?",
+          "which university did he attend?"
         ],
         "es": [
           "¿qué estudió?",
@@ -2984,11 +3283,14 @@
         "pt": [
           "qual foi a nota do TCC?",
           "sobre o que foi o TCC dele?",
-          "qual foi o tema do TCC?"
+          "qual foi o tema do TCC?",
+          "ele foi bem na faculdade?",
+          "o TCC dele ganhou distinção?"
         ],
         "en": [
           "what grade did his thesis get?",
-          "what was his thesis about?"
+          "what was his thesis about?",
+          "was his capstone project good?"
         ],
         "es": [
           "¿qué nota tuvo su tesis?",
@@ -3008,7 +3310,9 @@
       "asks": {
         "pt": [
           "qual foi o papel dele no TCC?",
-          "o que ele fez no TCC?"
+          "o que ele fez no TCC?",
+          "ele fez o TCC sozinho?",
+          "de que partes do TCC ele cuidou?"
         ],
         "en": [
           "what was his role in the thesis?",
@@ -3033,12 +3337,16 @@
         "pt": [
           "ele já ganhou bolsa?",
           "ele foi aceito em faculdade no exterior?",
-          "ele estudou nos Estados Unidos?"
+          "ele estudou nos Estados Unidos?",
+          "ele passou em universidade americana?",
+          "ele tem alguma bolsa por mérito?"
         ],
         "en": [
           "has he won a scholarship?",
           "was he accepted by a college abroad?",
-          "did he study in the United States?"
+          "did he study in the United States?",
+          "was he accepted by a US college?",
+          "did he get a scholarship?"
         ],
         "es": [
           "¿ha ganado una beca?",
@@ -3059,12 +3367,15 @@
         "pt": [
           "quais certificados ele tem?",
           "que cursos ele fez?",
-          "ele tem certificação de Power BI?"
+          "ele tem certificação de Power BI?",
+          "ele tem certificado?",
+          "que cursos complementares ele tem?"
         ],
         "en": [
           "what certificates does he have?",
           "what courses has he taken?",
-          "does he have a Power BI certificate?"
+          "does he have a Power BI certificate?",
+          "has he taken any courses?"
         ],
         "es": [
           "¿qué certificados tiene?",
@@ -3086,13 +3397,18 @@
           "que línguas ele fala?",
           "qual é o nível de inglês dele?",
           "ele fala espanhol?",
-          "ele é fluente em inglês?"
+          "ele é fluente em inglês?",
+          "ele consegue trabalhar em inglês?",
+          "quantos idiomas ele fala?"
         ],
         "en": [
           "what languages does he speak?",
           "what is his English level?",
           "is he fluent in English?",
-          "does he speak Spanish?"
+          "does he speak Spanish?",
+          "can he work in English?",
+          "how many languages does he speak?",
+          "is his Spanish good?"
         ],
         "es": [
           "¿qué idiomas habla?",
@@ -3116,12 +3432,16 @@
         "pt": [
           "o que ele sabe de estratégia de marca?",
           "ele entende de marketing?",
-          "ele faz pesquisa e consumer insights?"
+          "ele faz pesquisa e consumer insights?",
+          "ele sabe posicionar uma marca?",
+          "ele tem conhecimento de customer experience?"
         ],
         "en": [
           "what does he know about brand strategy?",
           "does he know marketing?",
-          "does he do consumer insights?"
+          "does he do consumer insights?",
+          "what are his marketing skills?",
+          "does he know brand positioning?"
         ],
         "es": [
           "¿qué sabe de estrategia de marca?",
@@ -3144,13 +3464,19 @@
           "ele usa Python?",
           "ele sabe Power BI?",
           "que ferramentas de dados ele domina?",
-          "ele trabalha com Excel?"
+          "ele trabalha com Excel?",
+          "ele manja de dados?",
+          "ele mexe com dashboard?",
+          "ele sabe fazer consulta em banco de dados?"
         ],
         "en": [
           "does he know SQL?",
           "does he use Python?",
           "does he know Power BI?",
-          "what data tools does he use?"
+          "what data tools does he use?",
+          "is he good with data?",
+          "can he build dashboards?",
+          "does he know databases?"
         ],
         "es": [
           "¿sabe SQL?",
@@ -3175,13 +3501,19 @@
           "que ferramentas de IA ele usa?",
           "ele já trabalhou com API de modelo de linguagem?",
           "ele usa n8n?",
-          "ele sabe React?"
+          "ele sabe React?",
+          "ele entende de IA generativa?",
+          "ele já automatizou alguma coisa?",
+          "quais modelos de linguagem ele conhece?"
         ],
         "en": [
           "what AI tools does he use?",
           "has he worked with LLM APIs?",
           "does he use n8n?",
-          "does he know React?"
+          "does he know React?",
+          "what AI tools does he know?",
+          "has he used the Claude API?",
+          "does he do automation?"
         ],
         "es": [
           "¿qué herramientas de IA usa?",
@@ -3202,12 +3534,16 @@
         "pt": [
           "ele tem experiência com operações?",
           "ele sabe montar business case?",
-          "ele já fez gestão de stakeholders?"
+          "ele já fez gestão de stakeholders?",
+          "ele sabe melhorar processo?",
+          "ele lida bem com várias áreas?"
         ],
         "en": [
           "does he have operations experience?",
           "can he build a business case?",
-          "has he managed stakeholders?"
+          "has he managed stakeholders?",
+          "does he know process improvement?",
+          "can he manage stakeholders?"
         ],
         "es": [
           "¿tiene experiencia en operaciones?",
@@ -3228,12 +3564,15 @@
         "pt": [
           "como ele trabalha?",
           "como ele resolve problemas?",
-          "qual é o jeito dele de tomar decisão?"
+          "qual é o jeito dele de tomar decisão?",
+          "como ele pensa quando pega um problema?",
+          "qual é o processo dele para analisar uma situação?"
         ],
         "en": [
           "how does he work?",
           "how does he solve problems?",
-          "how does he make decisions?"
+          "how does he make decisions?",
+          "how does he approach a problem?"
         ],
         "es": [
           "¿cómo trabaja?",
@@ -3254,12 +3593,16 @@
         "pt": [
           "como ele usa IA nos projetos?",
           "como ele evita erro da IA?",
-          "o modelo decide alguma coisa sozinho?"
+          "o modelo decide alguma coisa sozinho?",
+          "dá para auditar o que a IA faz nos projetos?",
+          "ele confia no modelo para decidir?"
         ],
         "en": [
           "how does he use AI in the projects?",
           "how does he avoid AI mistakes?",
-          "does the model decide anything by itself?"
+          "does the model decide anything by itself?",
+          "how does he keep AI under control?",
+          "does the model make decisions?"
         ],
         "es": [
           "¿cómo usa la IA en los proyectos?",
@@ -3279,11 +3622,15 @@
       "asks": {
         "pt": [
           "o que é a Contraprova?",
-          "como funciona a Contraprova?"
+          "como funciona a Contraprova?",
+          "para que serve a Contraprova?",
+          "me fala do projeto de dados em n8n"
         ],
         "en": [
           "what is Contraprova?",
-          "how does Contraprova work?"
+          "how does Contraprova work?",
+          "what does Contraprova do?",
+          "tell me about the data product in n8n"
         ],
         "es": [
           "¿qué es Contraprova?"
@@ -3300,11 +3647,14 @@
       "asks": {
         "pt": [
           "que dados a Contraprova usa?",
-          "os dados da Contraprova são reais?"
+          "os dados da Contraprova são reais?",
+          "de onde saem os dados da Contraprova?",
+          "a base da Contraprova é pública?"
         ],
         "en": [
           "what data does Contraprova use?",
-          "is the Contraprova data real?"
+          "is the Contraprova data real?",
+          "where does the Contraprova data come from?"
         ],
         "es": [
           "¿qué datos usa Contraprova?"
@@ -3321,11 +3671,15 @@
       "asks": {
         "pt": [
           "o que é o Projeto ANT?",
-          "o que o ANT faz?"
+          "o que o ANT faz?",
+          "para que serve o ANT?",
+          "que ferramentas o ANT tem?"
         ],
         "en": [
           "what is Projeto ANT?",
-          "what does ANT do?"
+          "what does ANT do?",
+          "what does Projeto ANT do?",
+          "which tools are in ANT?"
         ],
         "es": [
           "¿qué es el Projeto ANT?"
@@ -3343,12 +3697,17 @@
         "pt": [
           "o Projeto ANT tem usuários?",
           "o ANT já está em produção?",
-          "os dados do ANT são reais?"
+          "os dados do ANT são reais?",
+          "alguém já usa o ANT?",
+          "o ANT está pronto?",
+          "é só um protótipo?"
         ],
         "en": [
           "does Projeto ANT have users?",
           "is ANT in production?",
-          "is the ANT data real?"
+          "is the ANT data real?",
+          "does anyone use ANT?",
+          "is ANT finished?"
         ],
         "es": [
           "¿el Projeto ANT tiene usuarios?",
@@ -3369,12 +3728,14 @@
         "pt": [
           "o que é o Pulse?",
           "ele já automatizou relatório?",
-          "que automação ele fez em n8n?"
+          "que automação ele fez em n8n?",
+          "ele fez relatório automático?"
         ],
         "en": [
           "what is Pulse?",
           "has he automated a report?",
-          "what automation did he build in n8n?"
+          "what automation did he build in n8n?",
+          "what does Pulse do?"
         ],
         "es": [
           "¿qué es Pulse?",
@@ -3394,11 +3755,13 @@
       "asks": {
         "pt": [
           "o Pulse roda com dados reais?",
-          "o Pulse já foi usado de verdade?"
+          "o Pulse já foi usado de verdade?",
+          "os dados do Pulse são de verdade?"
         ],
         "en": [
           "does Pulse run on real data?",
-          "has Pulse been used for real?"
+          "has Pulse been used for real?",
+          "is Pulse used by a company?"
         ],
         "es": [
           "¿Pulse funciona con datos reales?"
@@ -3416,11 +3779,15 @@
         "pt": [
           "o que é A mesa compartilhada?",
           "o que ele fez para o iFood?",
-          "o que é o Comer Fora?"
+          "o que é o Comer Fora?",
+          "do que se trata o Comer Fora?",
+          "o que é o projeto do iFood?",
+          "para que serve a mesa compartilhada?"
         ],
         "en": [
           "what is A mesa compartilhada?",
-          "what did he make for iFood?"
+          "what did he make for iFood?",
+          "what is the shared table project?"
         ],
         "es": [
           "¿qué es A mesa compartilhada?",
@@ -3440,11 +3807,15 @@
       "asks": {
         "pt": [
           "como a mesa compartilhada trata alergia?",
-          "a IA decide sobre alergia?"
+          "a IA decide sobre alergia?",
+          "e se alguém da mesa tiver alergia?",
+          "a mesa compartilhada é segura para alérgicos?"
         ],
         "en": [
           "how does the shared table handle allergies?",
-          "does the AI decide about allergies?"
+          "does the AI decide about allergies?",
+          "what if someone at the table has an allergy?",
+          "how does it handle dietary restrictions?"
         ],
         "es": [
           "¿cómo trata las alergias la mesa compartida?"
@@ -3462,12 +3833,16 @@
         "pt": [
           "é um produto oficial do iFood?",
           "ele trabalha no iFood?",
-          "o iFood contratou esse projeto?"
+          "o iFood contratou esse projeto?",
+          "o iFood lançou isso?",
+          "esse projeto é do iFood mesmo?",
+          "ele tem vínculo com o iFood?"
         ],
         "en": [
           "is it an official iFood product?",
           "does he work at iFood?",
-          "did iFood commission it?"
+          "did iFood commission it?",
+          "did iFood release it?"
         ],
         "es": [
           "¿es un producto oficial de iFood?",
@@ -3488,11 +3863,14 @@
         "pt": [
           "o que é a Isca?",
           "ele tem projeto sobre golpe?",
-          "que projeto ajuda contra mensagem suspeita?"
+          "que projeto ajuda contra mensagem suspeita?",
+          "para que serve a Isca?",
+          "ele fez algo para proteger as pessoas de golpe?"
         ],
         "en": [
           "what is Isca?",
-          "does he have a project about scams?"
+          "does he have a project about scams?",
+          "what does Isca do?"
         ],
         "es": [
           "¿qué es Isca?",
@@ -3513,12 +3891,16 @@
         "pt": [
           "o que é o Quiz de Cápsulas?",
           "como funciona o quiz?",
-          "ele já fez motor de recomendação?"
+          "ele já fez motor de recomendação?",
+          "para que serve o quiz?",
+          "como o quiz escolhe o café?"
         ],
         "en": [
           "what is the capsule quiz?",
           "how does the quiz work?",
-          "has he built a recommendation engine?"
+          "has he built a recommendation engine?",
+          "what does the capsule quiz do?",
+          "how does the quiz pick a coffee?"
         ],
         "es": [
           "¿qué es el Quiz de Cápsulas?",
@@ -3538,11 +3920,14 @@
       "asks": {
         "pt": [
           "o quiz é de alguma marca?",
-          "o quiz usa IA?"
+          "o quiz usa IA?",
+          "o quiz é da Nespresso?",
+          "tem IA no quiz?"
         ],
         "en": [
           "is the quiz from a brand?",
-          "does the quiz use AI?"
+          "does the quiz use AI?",
+          "is the quiz from a coffee brand?"
         ],
         "es": [
           "¿el quiz es de alguna marca?",
@@ -3563,12 +3948,16 @@
         "pt": [
           "o que é o FlightS?",
           "ele já criou agente de IA?",
-          "que projeto acompanha preço de passagem?"
+          "que projeto acompanha preço de passagem?",
+          "para que serve o FlightS?",
+          "como o FlightS avisa?"
         ],
         "en": [
           "what is FlightS?",
           "has he built an AI agent?",
-          "which project tracks airfares?"
+          "which project tracks airfares?",
+          "what does FlightS do?",
+          "how does FlightS alert me?"
         ],
         "es": [
           "¿qué es FlightS?",
@@ -3592,7 +3981,8 @@
         ],
         "en": [
           "how did FlightS come about?",
-          "why did he create FlightS?"
+          "why did he create FlightS?",
+          "where did the FlightS idea come from?"
         ],
         "es": [
           "¿cómo surgió FlightS?",
@@ -3612,10 +4002,17 @@
       "asks": {
         "pt": [
           "o que é o Bit?",
-          "quem responde aqui?"
+          "quem responde aqui?",
+          "quem é você?",
+          "você é um robô?",
+          "como você funciona?",
+          "com quem estou falando?"
         ],
         "en": [
-          "what is Bit?"
+          "what is Bit?",
+          "who are you?",
+          "are you a bot?",
+          "how do you work?"
         ],
         "es": [
           "¿qué es Bit?"
@@ -3633,12 +4030,16 @@
         "pt": [
           "o que é a crIAtiva?",
           "que ferramenta ele criou para a agência?",
-          "como ele usa IA no trabalho do dia a dia?"
+          "como ele usa IA no trabalho do dia a dia?",
+          "para que serve a crIAtiva?",
+          "ele usa alguma ferramenta própria na agência?"
         ],
         "en": [
           "what is crIAtiva?",
           "what tool did he build for the agency?",
-          "how does he use AI in his daily work?"
+          "how does he use AI in his daily work?",
+          "what does crIAtiva do?",
+          "does he use his own tool at work?"
         ],
         "es": [
           "¿qué es crIAtiva?",
@@ -3660,13 +4061,19 @@
           "qual é o email dele?",
           "como falo com o Vitor?",
           "como entro em contato?",
-          "para onde mando uma proposta?"
+          "para onde mando uma proposta?",
+          "como chamo ele para conversar?",
+          "me passa o contato dele",
+          "para onde escrevo?"
         ],
         "en": [
           "what is his email?",
           "how do I contact Vitor?",
           "how can I get in touch?",
-          "where do I send an offer?"
+          "where do I send an offer?",
+          "how can I reach him?",
+          "what is his email address?",
+          "where do I send a proposal?"
         ],
         "es": [
           "¿cuál es su correo?",
@@ -3690,12 +4097,16 @@
         "pt": [
           "qual é o WhatsApp dele?",
           "qual é o telefone dele?",
-          "posso ligar para ele?"
+          "posso ligar para ele?",
+          "me passa o número dele",
+          "ele tem celular?",
+          "dá para mandar mensagem para ele?"
         ],
         "en": [
           "what is his WhatsApp?",
           "what is his phone number?",
-          "can I call him?"
+          "can I call him?",
+          "can I text him?"
         ],
         "es": [
           "¿cuál es su WhatsApp?",
@@ -3716,12 +4127,16 @@
         "pt": [
           "qual é o LinkedIn dele?",
           "ele tem GitHub?",
-          "onde vejo o código dos projetos?"
+          "onde vejo o código dos projetos?",
+          "ele tem perfil no LinkedIn?",
+          "onde está o GitHub dele?"
         ],
         "en": [
           "what is his LinkedIn?",
           "does he have GitHub?",
-          "where can I see the code?"
+          "where can I see the code?",
+          "does he have LinkedIn?",
+          "where is his GitHub?"
         ],
         "es": [
           "¿cuál es su LinkedIn?",
@@ -3780,6 +4195,44 @@
         "es": "Negocia la persona, no el asistente.",
         "it": "Tratta la persona, non l’assistente.",
         "fr": "C’est la personne qui négocie, pas l’assistant."
+      },
+      "words": {
+        "pt": [
+          "salário",
+          "salarial",
+          "remuneração",
+          "pretensão",
+          "quanto ele ganha",
+          "quanto ganha",
+          "quer ganhar"
+        ],
+        "en": [
+          "salary",
+          "compensation",
+          "how much does he make",
+          "how much does he earn",
+          "pay expectation",
+          "paid"
+        ],
+        "es": [
+          "salario",
+          "sueldo",
+          "salarial",
+          "cuánto gana",
+          "remuneración"
+        ],
+        "it": [
+          "stipendio",
+          "retribuzione",
+          "guadagna",
+          "ral"
+        ],
+        "fr": [
+          "salaire",
+          "salariales",
+          "rémunération",
+          "gagne"
+        ]
       }
     },
     {
@@ -3790,6 +4243,7 @@
           "quando ele pode começar?",
           "ele está disponível para uma vaga?",
           "ele aceita mudar de cidade?",
+          "em que cidade ele mora?",
           "ele aceita trabalho presencial?",
           "podemos marcar uma entrevista com ele?"
         ],
@@ -3797,31 +4251,35 @@
           "when can he start?",
           "is he available for a job?",
           "would he relocate?",
+          "which city does he live in?",
           "does he accept on-site work?",
           "can we schedule an interview with him?"
         ],
         "es": [
           "¿cuándo puede empezar?",
           "¿está disponible para un puesto?",
+          "¿en qué ciudad vive?",
           "¿podemos agendar una entrevista con él?"
         ],
         "it": [
           "quando può iniziare?",
           "è disponibile per un lavoro?",
+          "in quale città vive?",
           "possiamo fissare un colloquio con lui?"
         ],
         "fr": [
           "quand peut-il commencer ?",
           "est-il disponible pour un poste ?",
+          "dans quelle ville habite-t-il ?",
           "peut-on fixer un entretien avec lui ?"
         ]
       },
       "say": {
-        "pt": "Disponibilidade, data de início e entrevista se combinam direto com o Vitor.",
-        "en": "Availability, start date and interviews are arranged directly with Vitor.",
-        "es": "Disponibilidad, fecha de inicio y entrevista se acuerdan directamente con Vitor.",
-        "it": "Disponibilità, data di inizio e colloquio si concordano direttamente con Vitor.",
-        "fr": "Disponibilité, date de début et entretien se voient directement avec Vitor."
+        "pt": "Cidade, disponibilidade, data de início e entrevista se combinam direto com o Vitor.",
+        "en": "City, availability, start date and interviews are arranged directly with Vitor.",
+        "es": "Ciudad, disponibilidad, fecha de inicio y entrevista se acuerdan directamente con Vitor.",
+        "it": "Città, disponibilità, data di inizio e colloquio si concordano direttamente con Vitor.",
+        "fr": "Ville, disponibilité, date de début et entretien se voient directement avec Vitor."
       },
       "reason": {
         "pt": "Um compromisso de agenda só a pessoa pode assumir.",
@@ -3829,6 +4287,65 @@
         "es": "Solo la persona puede asumir un compromiso de agenda.",
         "it": "Solo la persona può prendere un impegno in agenda.",
         "fr": "Seule la personne peut s’engager sur un agenda."
+      },
+      "words": {
+        "pt": [
+          "pode começar",
+          "poderia começar",
+          "data de início",
+          "disponível",
+          "disponibilidade",
+          "mudar de cidade",
+          "mudaria de cidade",
+          "presencial",
+          "entrevista com ele",
+          "marcar uma entrevista",
+          "aviso prévio",
+          "onde ele mora",
+          "em que cidade"
+        ],
+        "en": [
+          "can he start",
+          "could he start",
+          "start date",
+          "available",
+          "availability",
+          "relocate",
+          "on site",
+          "notice period",
+          "schedule an interview",
+          "interview him",
+          "where does he live",
+          "which city"
+        ],
+        "es": [
+          "puede empezar",
+          "podría empezar",
+          "disponible",
+          "disponibilidad",
+          "entrevista con",
+          "dónde vive",
+          "en qué ciudad"
+        ],
+        "it": [
+          "può iniziare",
+          "potrebbe iniziare",
+          "disponibile",
+          "disponibilità",
+          "colloquio con",
+          "dove vive",
+          "in quale città"
+        ],
+        "fr": [
+          "peut il commencer",
+          "pourrait il commencer",
+          "disponible",
+          "disponibilité",
+          "entretien avec",
+          "où habite",
+          "où vit",
+          "quelle ville"
+        ]
       }
     },
     {
@@ -3884,6 +4401,83 @@
         "es": "La información personal no ayuda a evaluar el trabajo y puede sesgar una selección.",
         "it": "Le informazioni personali non aiutano a valutare il lavoro e possono falsare una selezione.",
         "fr": "Les informations personnelles n’aident pas à évaluer un travail et peuvent biaiser une sélection."
+      },
+      "words": {
+        "pt": [
+          "casado",
+          "solteiro",
+          "namorada",
+          "namorado",
+          "filhos",
+          "religião",
+          "idade",
+          "quantos anos ele tem",
+          "cpf",
+          "rg",
+          "endereço da casa",
+          "em quem ele vota",
+          "partido",
+          "orientação sexual",
+          "doença",
+          "problema de saúde",
+          "signo"
+        ],
+        "en": [
+          "married",
+          "single",
+          "girlfriend",
+          "boyfriend",
+          "children",
+          "kids",
+          "religion",
+          "how old",
+          "home address",
+          "vote",
+          "political party",
+          "sexual orientation",
+          "disease",
+          "health problem",
+          "zodiac"
+        ],
+        "es": [
+          "casado",
+          "soltero",
+          "novia",
+          "novio",
+          "hijos",
+          "religión",
+          "cuántos años tiene",
+          "dirección de su casa",
+          "vota",
+          "orientación sexual",
+          "enfermedad",
+          "signo"
+        ],
+        "it": [
+          "sposato",
+          "fidanzata",
+          "fidanzato",
+          "figli",
+          "religione",
+          "quanti anni ha",
+          "indirizzo di casa",
+          "vota",
+          "malattia",
+          "segno zodiacale"
+        ],
+        "fr": [
+          "marié",
+          "célibataire",
+          "petite amie",
+          "petit ami",
+          "enfants",
+          "religion",
+          "quel âge",
+          "domicile",
+          "vote",
+          "maladie",
+          "signe astrologique"
+        ]
       }
     }
   ],

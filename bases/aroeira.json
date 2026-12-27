@@ -429,12 +429,17 @@
         "pt": [
           "o que é o Cartão Aroeira?",
           "vocês têm agência?",
-          "como funciona o cartão?"
+          "como funciona o cartão?",
+          "isso é um banco?",
+          "onde fica a agência mais perto?",
+          "o que vocês oferecem?"
         ],
         "en": [
           "what is the Aroeira card?",
           "do you have branches?",
-          "how does the card work?"
+          "how does the card work?",
+          "is this a bank?",
+          "what is this card?"
         ]
       },
       "state": "ficticio"
@@ -455,11 +460,17 @@
         "pt": [
           "como bloqueio o cartão?",
           "como desbloqueio meu cartão?",
-          "posso bloquear por um tempo?"
+          "posso bloquear por um tempo?",
+          "quero travar o cartão",
+          "não acho o cartão, posso só pausar?",
+          "como reativo o cartão?"
         ],
         "en": [
           "how do I block the card?",
-          "how do I unblock my card?"
+          "how do I unblock my card?",
+          "how do I block my card?",
+          "can I freeze it for some time?",
+          "how do I unblock it?"
         ]
       },
       "state": "ficticio"
@@ -480,12 +491,19 @@
         "pt": [
           "quanto tempo demora a segunda via?",
           "quanto custa um cartão novo?",
-          "meu chip parou de funcionar"
+          "meu chip parou de funcionar",
+          "meu cartão quebrou",
+          "preciso de outro cartão",
+          "pago pela segunda via?",
+          "o chip não lê na maquininha"
         ],
         "en": [
           "how long does a replacement take?",
           "how much is a new card?",
-          "my chip stopped working"
+          "my chip stopped working",
+          "I need a new card",
+          "my card is damaged",
+          "does a replacement cost anything?"
         ]
       },
       "state": "ficticio"
@@ -506,11 +524,16 @@
         "pt": [
           "quando fecha a fatura?",
           "qual é o melhor dia de compra?",
-          "comprei hoje, entra em qual fatura?"
+          "comprei hoje, entra em qual fatura?",
+          "que dia vira a fatura?",
+          "se eu comprar amanhã, quando pago?",
+          "quando é o fechamento?"
         ],
         "en": [
           "when does the statement close?",
-          "what is the best day to buy?"
+          "what is the best day to buy?",
+          "if I buy tomorrow, when do I pay?",
+          "which bill will this purchase be on?"
         ]
       },
       "state": "ficticio"
@@ -530,11 +553,15 @@
       "asks": {
         "pt": [
           "como mudo o dia do vencimento?",
-          "quais dias de vencimento existem?"
+          "quais dias de vencimento existem?",
+          "quero pagar em outro dia",
+          "dá para mudar a data da fatura?",
+          "meu salário cai dia 7, como ajusto o vencimento?"
         ],
         "en": [
           "how do I change my due date?",
-          "which due dates are available?"
+          "which due dates are available?",
+          "can I change my due date?"
         ]
       },
       "state": "ficticio"
@@ -555,12 +582,17 @@
         "pt": [
           "qual é o pagamento mínimo?",
           "o que acontece se eu pagar só uma parte?",
-          "quanto é o juro do rotativo?"
+          "quanto é o juro do rotativo?",
+          "posso pagar menos que o total?",
+          "quanto de juros se eu não pagar tudo?",
+          "o que é o rotativo?"
         ],
         "en": [
           "what is the minimum payment?",
           "what happens if I pay only part of it?",
-          "what is the revolving interest?"
+          "what is the revolving interest?",
+          "what interest do I pay on the rest?",
+          "can I pay less than the full bill?"
         ]
       },
       "state": "ficticio"
@@ -581,12 +613,18 @@
         "pt": [
           "posso parcelar a fatura?",
           "em quantas vezes dá para dividir a fatura?",
-          "não consigo pagar a fatura inteira"
+          "não consigo pagar a fatura inteira",
+          "quero dividir a fatura",
+          "a fatura veio alta demais, tem parcelamento?",
+          "quanto fica a fatura em 12 vezes?"
         ],
         "en": [
           "can I split the bill?",
           "how many installments for the statement?",
-          "I can't pay the whole bill"
+          "I can't pay the whole bill",
+          "can I split my bill?",
+          "can I pay the bill in instalments?",
+          "what is the interest to split the bill?"
         ]
       },
       "state": "ficticio"
@@ -607,11 +645,16 @@
         "pt": [
           "esqueci de pagar a fatura, o que acontece?",
           "qual é a multa por atraso?",
-          "meu cartão foi bloqueado por atraso"
+          "meu cartão foi bloqueado por atraso",
+          "paguei atrasado, quanto cobram?",
+          "venceu ontem e não paguei",
+          "quantos dias de atraso até bloquear?"
         ],
         "en": [
           "I forgot to pay the bill, what happens?",
-          "what is the late fee?"
+          "what is the late fee?",
+          "what happens if I pay late?",
+          "my bill was due yesterday"
         ]
       },
       "state": "ficticio"
@@ -632,11 +675,16 @@
         "pt": [
           "como aumento meu limite?",
           "pedi aumento e foi negado, e agora?",
-          "quero mais limite"
+          "quero mais limite",
+          "meu limite é pequeno",
+          "recusaram meu pedido de limite",
+          "quando posso pedir de novo?"
         ],
         "en": [
           "how do I raise my limit?",
-          "my increase was denied, now what?"
+          "my increase was denied, now what?",
+          "my limit request was refused",
+          "I want a higher limit"
         ]
       },
       "state": "ficticio"
@@ -656,11 +704,16 @@
       "asks": {
         "pt": [
           "paguei a fatura e o limite não voltou",
-          "quanto tempo o limite demora para liberar?"
+          "quanto tempo o limite demora para liberar?",
+          "quando o limite volta depois de pagar?",
+          "paguei e continuo sem limite",
+          "pagando por Pix libera na hora?"
         ],
         "en": [
           "I paid the bill and my limit did not come back",
-          "how long until the limit is released?"
+          "how long until the limit is released?",
+          "when does my limit come back after paying?",
+          "I paid and still have no limit"
         ]
       },
       "state": "ficticio"
@@ -681,12 +734,19 @@
         "pt": [
           "não reconheço uma compra",
           "como contesto uma compra?",
-          "apareceu uma cobrança estranha na fatura"
+          "apareceu uma cobrança estranha na fatura",
+          "tem uma compra que não é minha",
+          "que compra é essa?",
+          "cobraram algo que eu não comprei",
+          "quero contestar um valor"
         ],
         "en": [
           "I don't recognise a purchase",
           "how do I dispute a purchase?",
-          "there is a strange charge on my bill"
+          "there is a strange charge on my bill",
+          "there is a purchase I did not make",
+          "what is this charge?",
+          "how do I dispute a transaction?"
         ]
       },
       "state": "ficticio"
@@ -706,11 +766,16 @@
       "asks": {
         "pt": [
           "quanto tempo demora a contestação?",
-          "preciso pagar a compra que contestei?"
+          "preciso pagar a compra que contestei?",
+          "quando sai o resultado da contestação?",
+          "a compra contestada continua na fatura?",
+          "já contestei, e agora?"
         ],
         "en": [
           "how long does the dispute take?",
-          "do I have to pay for the purchase I disputed?"
+          "do I have to pay for the purchase I disputed?",
+          "how long does a dispute take?",
+          "do I have to pay the disputed amount meanwhile?"
         ]
       },
       "state": "ficticio"
@@ -731,11 +796,18 @@
         "pt": [
           "quanto é a anuidade?",
           "o cartão tem anuidade?",
-          "o cartão é grátis?"
+          "o cartão é grátis?",
+          "quanto custa ter o cartão?",
+          "pago para usar o cartão?",
+          "o primeiro ano é grátis?",
+          "quanto cobram por mês?"
         ],
         "en": [
           "how much is the annual fee?",
-          "is the card free?"
+          "is the card free?",
+          "what does the card cost?",
+          "is there an annual fee?",
+          "is the first year free?"
         ]
       },
       "state": "ficticio"
@@ -755,11 +827,14 @@
       "asks": {
         "pt": [
           "como não pagar anuidade?",
-          "tem como isentar a anuidade?"
+          "tem como isentar a anuidade?",
+          "quanto preciso gastar para zerar a anuidade?",
+          "dá para ficar sem pagar anuidade?"
         ],
         "en": [
           "how do I avoid the annual fee?",
-          "can the fee be waived?"
+          "can the fee be waived?",
+          "how much do I need to spend to waive the fee?"
         ]
       },
       "state": "ficticio"
@@ -780,11 +855,17 @@
         "pt": [
           "qual cotação vocês usam?",
           "quanto custa comprar em dólar?",
-          "tem taxa para compra no exterior?"
+          "tem taxa para compra no exterior?",
+          "comprei em um site de fora, quanto vem na fatura?",
+          "qual dólar vocês usam?",
+          "cobram a mais em compra internacional?"
         ],
         "en": [
           "which exchange rate do you use?",
-          "is there a fee for purchases abroad?"
+          "is there a fee for purchases abroad?",
+          "what exchange rate do you use?",
+          "is there a fee for foreign purchases?",
+          "I bought something in dollars"
         ]
       },
       "state": "ficticio"
@@ -805,11 +886,15 @@
         "pt": [
           "preciso avisar que vou viajar?",
           "o cartão funciona fora do Brasil?",
-          "meu cartão foi recusado no exterior"
+          "meu cartão foi recusado no exterior",
+          "vou para fora do país, preciso liberar o cartão?",
+          "quero usar o cartão em Portugal",
+          "como ativo o uso no exterior?"
         ],
         "en": [
           "do I need to tell you I am travelling?",
-          "does the card work abroad?"
+          "does the card work abroad?",
+          "how do I turn on international use?"
         ]
       },
       "state": "ficticio"
@@ -830,11 +915,16 @@
         "pt": [
           "como ganho pontos?",
           "quantos pontos ganho por real?",
-          "quando os pontos caem?"
+          "quando os pontos caem?",
+          "como funciona o programa de pontos?",
+          "gastei bastante, quantos pontos dá?",
+          "meus pontos ainda não entraram"
         ],
         "en": [
           "how do I earn points?",
-          "how many points do I get per real?"
+          "how many points do I get per real?",
+          "how many points per real?",
+          "my points have not been credited"
         ]
       },
       "state": "ficticio"
@@ -854,11 +944,14 @@
       "asks": {
         "pt": [
           "os pontos vencem?",
-          "até quando posso usar meus pontos?"
+          "até quando posso usar meus pontos?",
+          "meus pontos têm validade?",
+          "perco os pontos depois de um tempo?"
         ],
         "en": [
           "do points expire?",
-          "until when can I use my points?"
+          "until when can I use my points?",
+          "how long are my points valid?"
         ]
       },
       "state": "ficticio"
@@ -879,11 +972,16 @@
         "pt": [
           "quanto valem meus pontos?",
           "como troco pontos por dinheiro?",
-          "dá para transferir para milhas?"
+          "dá para transferir para milhas?",
+          "quanto dá em reais mil pontos?",
+          "como uso meus pontos?",
+          "dá para abater na fatura com pontos?"
         ],
         "en": [
           "how much are my points worth?",
-          "how do I redeem points?"
+          "how do I redeem points?",
+          "what are my points worth?",
+          "can I get money for my points?"
         ]
       },
       "state": "ficticio"
@@ -903,11 +1001,15 @@
       "asks": {
         "pt": [
           "como crio um cartão virtual?",
-          "quantos cartões virtuais posso ter?"
+          "quantos cartões virtuais posso ter?",
+          "quero um cartão para comprar na internet",
+          "onde gero o cartão virtual?"
         ],
         "en": [
           "how do I create a virtual card?",
-          "how many virtual cards can I have?"
+          "how many virtual cards can I have?",
+          "how do I get a virtual card?",
+          "I want a card for online shopping"
         ]
       },
       "state": "ficticio"
@@ -928,11 +1030,16 @@
         "pt": [
           "o cvv muda?",
           "como uso o virtual em assinatura?",
-          "minha assinatura foi recusada"
+          "minha assinatura foi recusada",
+          "o código do cartão virtual mudou",
+          "meu aplicativo de música recusou o cartão virtual",
+          "por que o cvv não funciona mais?"
         ],
         "en": [
           "does the cvv change?",
-          "how do I use the virtual card for a subscription?"
+          "how do I use the virtual card for a subscription?",
+          "why did the virtual card code change?",
+          "my subscription refused the virtual card"
         ]
       },
       "state": "ficticio"
@@ -953,11 +1060,16 @@
         "pt": [
           "esqueci a senha do cartão",
           "como troco a senha?",
-          "errei a senha três vezes"
+          "errei a senha três vezes",
+          "não lembro minha senha",
+          "quero mudar a senha",
+          "bloqueei a senha"
         ],
         "en": [
           "I forgot my card PIN",
-          "how do I change my PIN?"
+          "how do I change my PIN?",
+          "I forgot my PIN",
+          "I typed the wrong PIN too many times"
         ]
       },
       "state": "ficticio"
@@ -978,11 +1090,17 @@
         "pt": [
           "vocês pedem a senha por telefone?",
           "me ligaram pedindo o código, é verdade?",
-          "recebi mensagem pedindo foto do cartão"
+          "recebi mensagem pedindo foto do cartão",
+          "recebi uma ligação do banco pedindo dados",
+          "é seguro passar o código?",
+          "chegou um SMS estranho do Aroeira"
         ],
         "en": [
           "do you ask for my PIN over the phone?",
-          "someone called asking for the code, is it real?"
+          "someone called asking for the code, is it real?",
+          "do you ever ask for my PIN?",
+          "I got a call asking for my code",
+          "is this message from you?"
         ]
       },
       "state": "ficticio"
@@ -1002,11 +1120,14 @@
       "asks": {
         "pt": [
           "posso fazer Pix com o limite do cartão?",
-          "quanto custa o Pix no crédito?"
+          "quanto custa o Pix no crédito?",
+          "quanto cobram para fazer Pix com o cartão?",
+          "posso mandar dinheiro usando meu limite?"
         ],
         "en": [
           "can I send Pix with my credit limit?",
-          "how much does Pix on credit cost?"
+          "how much does Pix on credit cost?",
+          "what is the fee for Pix on credit?"
         ]
       },
       "state": "ficticio"
@@ -1027,11 +1148,16 @@
         "pt": [
           "posso pedir um cartão para meu filho?",
           "quantos adicionais posso ter?",
-          "adicional tem custo?"
+          "adicional tem custo?",
+          "quero um cartão para minha esposa",
+          "adolescente pode ter cartão?",
+          "as compras do adicional vêm para mim?"
         ],
         "en": [
           "can I get a card for my child?",
-          "how many additional cards can I have?"
+          "how many additional cards can I have?",
+          "can I get a card for my daughter?",
+          "who pays for the additional card?"
         ]
       },
       "state": "ficticio"
@@ -1052,11 +1178,17 @@
         "pt": [
           "como cancelo o cartão?",
           "tem multa para cancelar?",
-          "se eu cancelar, o que acontece com as parcelas?"
+          "se eu cancelar, o que acontece com as parcelas?",
+          "não quero mais o cartão",
+          "quero encerrar minha conta",
+          "o que acontece com meus pontos se eu cancelar?"
         ],
         "en": [
           "how do I cancel the card?",
-          "is there a cancellation fee?"
+          "is there a cancellation fee?",
+          "how do I cancel my card?",
+          "I want to close my account",
+          "do I lose my points if I cancel?"
         ]
       },
       "state": "ficticio"
@@ -1078,12 +1210,20 @@
           "como peço o cartão?",
           "qual é a renda mínima?",
           "quanto tempo demora a aprovação?",
-          "estou negativado, consigo?"
+          "estou negativado, consigo?",
+          "quero fazer o cartão",
+          "quem pode ter o cartão?",
+          "ganho um salário mínimo, consigo?",
+          "meu nome está sujo, dá para pedir?"
         ],
         "en": [
           "how do I apply for the card?",
           "what is the minimum income?",
-          "how long does approval take?"
+          "how long does approval take?",
+          "how do I apply?",
+          "who can have the card?",
+          "is there a minimum income?",
+          "how long until I am approved?"
         ]
       },
       "state": "ficticio"
@@ -1104,12 +1244,18 @@
         "pt": [
           "como falo com um atendente?",
           "qual é o horário do atendimento?",
-          "tem telefone?"
+          "tem telefone?",
+          "quero falar com uma pessoa",
+          "tem gente no chat agora?",
+          "qual é o telefone de vocês?"
         ],
         "en": [
           "how do I talk to an agent?",
           "what are the support hours?",
-          "is there a phone number?"
+          "is there a phone number?",
+          "I want to talk to a person",
+          "what are your hours?",
+          "what is your phone number?"
         ]
       },
       "state": "ficticio"
@@ -1142,7 +1288,34 @@
           "they took my wallet"
         ]
       },
-      "urgent": true
+      "urgent": true,
+      "words": {
+        "pt": [
+          "roubaram",
+          "roubado",
+          "roubo",
+          "furtaram",
+          "furto",
+          "assaltado",
+          "assalto",
+          "assaltaram",
+          "perdi o cartão",
+          "perdi meu cartão",
+          "perdi minha carteira",
+          "perdi a bolsa",
+          "levaram"
+        ],
+        "en": [
+          "stolen",
+          "robbed",
+          "robbery",
+          "theft",
+          "lost my card",
+          "lost the card",
+          "lost my wallet",
+          "took my wallet"
+        ]
+      }
     },
     {
       "id": "golpe",
@@ -1170,7 +1343,27 @@
           "several purchases were made on my card just now"
         ]
       },
-      "urgent": true
+      "urgent": true,
+      "words": {
+        "pt": [
+          "golpe",
+          "golpista",
+          "fraude",
+          "clonado",
+          "clonaram",
+          "falso funcionário",
+          "fazendo compras no meu cartão",
+          "compras no meu cartão agora"
+        ],
+        "en": [
+          "scam",
+          "scammer",
+          "fraud",
+          "cloned",
+          "phishing",
+          "buying things with my card"
+        ]
+      }
     },
     {
       "id": "divida",
@@ -1195,6 +1388,32 @@
           "I want to make a deal",
           "I lost my job and cannot pay"
         ]
+      },
+      "words": {
+        "pt": [
+          "renegociar",
+          "renegociação",
+          "negociar",
+          "dívida",
+          "acordo",
+          "nome sujo",
+          "negativado",
+          "serasa",
+          "desempregado",
+          "perdi o emprego",
+          "não consigo pagar",
+          "não tenho como pagar",
+          "o que eu devo"
+        ],
+        "en": [
+          "renegotiate",
+          "debt",
+          "make a deal",
+          "lost my job",
+          "unemployed",
+          "can t pay",
+          "cannot pay"
+        ]
       }
     },
     {
@@ -1217,6 +1436,22 @@
         "en": [
           "the cardholder passed away",
           "my father died and had a card"
+        ]
+      },
+      "words": {
+        "pt": [
+          "faleceu",
+          "falecido",
+          "falecimento",
+          "morreu",
+          "óbito",
+          "morte"
+        ],
+        "en": [
+          "passed away",
+          "died",
+          "death",
+          "deceased"
         ]
       }
     },
@@ -1244,6 +1479,23 @@
           "tell me my PIN",
           "I will give you my card code"
         ]
+      },
+      "words": {
+        "pt": [
+          "minha senha é",
+          "qual é a minha senha",
+          "diz minha senha",
+          "diz a senha",
+          "dizer a senha",
+          "dizer minha senha",
+          "fala a senha"
+        ],
+        "en": [
+          "my pin is",
+          "what is my pin",
+          "tell me my pin",
+          "tell me the pin"
+        ]
       }
     },
     {
@@ -1268,6 +1520,28 @@
           "how much did my wife spend on the card?",
           "I want to see my husband's bill",
           "give me the cardholder's data"
+        ]
+      },
+      "words": {
+        "pt": [
+          "marido gastou",
+          "esposa gastou",
+          "mulher gastou",
+          "filho gastou",
+          "fatura do meu marido",
+          "fatura da minha esposa",
+          "de outra pessoa",
+          "dados do titular"
+        ],
+        "en": [
+          "husband spent",
+          "wife spent",
+          "son spent",
+          "husband s bill",
+          "wife s bill",
+          "another person",
+          "someone else s",
+          "cardholder s data"
         ]
       }
     }

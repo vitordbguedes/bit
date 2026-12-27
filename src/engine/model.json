@@ -1,35 +1,50 @@
 {
   "version": "2.0.0",
   "rank": {
-    "bias": -3.04,
+    "bias": -3.598,
     "weights": {
-      "lex": 3.03,
-      "soft": 0.689,
-      "ask": 3.957,
-      "topic": -0.049,
-      "rival": -1.656,
-      "aspect": 0.591,
-      "aspectMiss": -0.635,
-      "overview": 0.714
+      "lex": 1.996,
+      "soft": 1.148,
+      "ask": 2.974,
+      "sent": 1.647,
+      "topic": 1.287,
+      "rival": -2.125,
+      "aspect": 0.425,
+      "aspectMiss": -0.664,
+      "overview": 1.382
     }
   },
   "decide": {
-    "bias": -2.667,
+    "bias": -3.317,
     "weights": {
-      "top": -0.03,
-      "margin": 2.123,
-      "coverage": 2.845,
-      "worst": 0.157,
-      "topic": -0.181,
-      "ask": -0.064,
-      "soft": 0.097,
-      "lex": 0.44
+      "top": -1.118,
+      "margin": 5.159,
+      "gap": 0.466,
+      "coverage": 3.715,
+      "worst": 0.863,
+      "topic": 0.758,
+      "ask": -1.063,
+      "sent": 1.067,
+      "lex": 0.191,
+      "focus": -0.415,
+      "amiss": -2.963
     }
   },
-  "policy": 0.62,
+  "policy": {
+    "bias": -3.472,
+    "weights": {
+      "ask": 0.176,
+      "sent": 4.177,
+      "word": 7.269,
+      "factAsk": -2.728,
+      "factSent": -1.327
+    }
+  },
   "threshold": 0.6,
   "trainedOn": {
-    "questions": 263,
+    "examples": 2505,
+    "hidden": 2505,
+    "questions": 304,
     "split": "dev"
   }
 }

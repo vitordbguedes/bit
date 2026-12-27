@@ -1,16 +1,19 @@
-/** Fits the two small models of the engine (ranking and decision) on the dev questions only. */
+/** Fits the three small models of the engine: ranking, decision and rules. The test questions are never read here. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DECISION_FEATURES, decide, type EngineModel } from '../src/engine/decide';
+import { DECISION_FEATURES, POLICY_FEATURES, decide, policyFeatures, type EngineModel } from '../src/engine/decide';
 import { Bit } from '../src/engine/engine';
 import type { Question } from '../src/engine/evaluate';
 import { RANK_FEATURES, featuresOf, score, type Linear } from '../src/engine/rank';
-import { readQuestion } from '../src/engine/read';
+import type { BaseIndex } from '../src/engine/index';
+import { readQuestion, type Reading } from '../src/engine/read';
 import { detectLang } from '../src/engine/text';
 import { emptyMemory } from '../src/engine/types';
 import { BASE_IDS, loadBase, loadTables } from './load';
 
 const ROOT = join(import.meta.dirname, '..');
+/** Day the evaluation pretends to be, so that expired facts stay expired and nothing else changes. */
+export const DAY = '2026-12-27';
 export const loadQuestions = () => readFileSync(join(ROOT, 'eval', 'questions.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l) as Question);
 
 interface Sample {
@@ -20,7 +23,7 @@ interface Sample {
 }
 
 /** Logistic regression by Newton steps, with L2 on the weights but not on the intercept. */
-function fit(samples: Sample[], names: readonly string[], l2: number): Linear {
+export function fit(samples: Sample[], names: readonly string[], l2: number): Linear {
   const n = names.length + 1;
   const beta = new Array<number>(n).fill(0);
   for (let step = 0; step < 40; step++) {
@@ -64,38 +67,106 @@ function solve(a: number[][], b: number[]): number[] {
   return m.map((row, i) => row[n]! / row[i]!);
 }
 
-export function train(questions: Question[], start: EngineModel): EngineModel {
-  const tables = loadTables();
-  const bits = new Map(BASE_IDS.map((id) => [id as string, new Bit(loadBase(id), { tables, model: start })]));
-  const readings = questions
-    .filter((q) => ['answer', 'none', 'outside', 'expired'].includes(q.expect.outcome) && q.category !== 'double')
-    .map((q) => {
-      const bit = bits.get(q.base)!;
-      let memory = emptyMemory();
-      for (const earlier of q.before ?? []) memory = bit.ask(earlier, memory, { lang: q.lang }).memory;
-      const index = bit.index(detectLang(q.question, q.lang).lang);
-      return { q, index, reading: readQuestion(q.question, index.lang, index, memory) };
-    });
+/** The same index with one example question taken out, as if nobody had written it. */
+function withoutAsk(index: BaseIndex, id: string, text: string): BaseIndex {
+  return { ...index, facts: index.facts.map((f) => (f.fact.id === id ? { ...f, asks: f.asks.filter((a) => a.text !== text) } : f)) };
+}
 
+/** The same index without the fact: whoever asks about it now must be sent to a person. */
+function withoutFact(index: BaseIndex, id: string): BaseIndex {
+  const topics = new Map([...index.topicById].map(([k, t]) => [k, { ...t, overview: (t.overview ?? []).filter((o) => o !== id) }]));
+  return { ...index, topicById: topics, facts: index.facts.filter((f) => f.fact.id !== id) };
+}
+
+interface Case {
+  reading: Reading;
+  index: BaseIndex;
+  wanted: Set<string>;
+  weight: number;
+}
+
+/**
+ * Where the examples come from. The base itself is the teacher: each example question is
+ * hidden from the index and asked, and then its whole fact is hidden, which turns the same
+ * question into one Bit should not answer. The dev questions, written by hand, weigh more.
+ */
+export function cases(questions: Question[], model: EngineModel) {
+  const tables = loadTables();
+  const today = new Date(DAY);
+  const bits = new Map(BASE_IDS.map((id) => [id as string, new Bit(loadBase(id), { tables, model, today })]));
+  const known: Case[] = [];
+  const hidden: Case[] = [];
+  const rules: { reading: Reading; index: BaseIndex; policy?: string }[] = [];
+  for (const bit of bits.values()) {
+    for (const lang of bit.base.langs) {
+      const index = bit.index(lang);
+      for (const f of index.facts) {
+        for (const a of f.asks) {
+          const reading = readQuestion(a.text, lang, index, emptyMemory());
+          known.push({ reading, index: withoutAsk(index, f.fact.id, a.text), wanted: new Set([f.fact.id]), weight: 1 });
+          hidden.push({ reading, index: withoutFact(index, f.fact.id), wanted: new Set(), weight: 0.4 });
+          rules.push({ reading, index });
+        }
+      }
+      for (const p of index.policies) {
+        for (const a of p.asks) {
+          const without = { ...index, policies: index.policies.map((x) => (x === p ? { ...p, asks: p.asks.filter((o) => o !== a) } : x)) };
+          rules.push({ reading: readQuestion(a.text, lang, index, emptyMemory()), index: without, policy: p.policy.id });
+        }
+      }
+    }
+  }
+  const dev: Case[] = [];
+  for (const q of questions) {
+    const bit = bits.get(q.base)!;
+    let memory = emptyMemory();
+    for (const earlier of q.before ?? []) memory = bit.ask(earlier, memory, { lang: q.lang }).memory;
+    const index = bit.index(detectLang(q.question, q.lang).lang);
+    const reading = readQuestion(q.question, index.lang, index, memory);
+    if (q.expect.outcome === 'policy') rules.push({ reading, index, policy: q.expect.policy });
+    else rules.push({ reading, index });
+    if (q.category === 'double' || q.expect.outcome === 'policy' || q.expect.outcome === 'social' || q.expect.outcome === 'clarify') continue;
+    dev.push({ reading, index, wanted: new Set('facts' in q.expect ? q.expect.facts.flat() : []), weight: 4 });
+  }
+  return { known, hidden, dev, rules };
+}
+
+export function train(questions: Question[], start: EngineModel): EngineModel {
+  const { known, hidden, dev, rules } = cases(questions, start);
   let model = start;
-  for (let round = 0; round < 3; round++) {
+  for (let round = 0; round < 2; round++) {
     const pairs: Sample[] = [];
-    for (const { q, index, reading } of readings) {
-      const wanted = new Set('facts' in q.expect ? q.expect.facts.flat() : []);
+    for (const { index, reading, wanted, weight } of [...known.map((k) => ({ ...k, weight: 0.05 * k.weight })), ...dev.map((k) => ({ ...k, weight: 1 }))]) {
       if (!wanted.size) continue;
       const all = index.facts.map((f) => ({ f: featuresOf(reading, f, index), y: wanted.has(f.fact.id) ? 1 : 0 }));
-      const hard = all.filter((a) => !a.y).sort((a, b) => score(model.rank, b.f) - score(model.rank, a.f)).slice(0, 12);
-      for (const a of [...all.filter((a) => a.y), ...hard]) pairs.push({ x: RANK_FEATURES.map((k) => a.f[k]), y: a.y, w: a.y ? 1 / wanted.size : 0.25 });
+      const hard = all.filter((a) => !a.y).sort((a, b) => score(model.rank, b.f) - score(model.rank, a.f)).slice(0, 10);
+      for (const a of [...all.filter((a) => a.y), ...hard]) pairs.push({ x: RANK_FEATURES.map((k) => a.f[k]), y: a.y, w: weight * (a.y ? 1 / wanted.size : 0.3) });
     }
-    model = { ...model, rank: fit(pairs, RANK_FEATURES, 0.5) };
+    model = { ...model, rank: fit(pairs, RANK_FEATURES, 1) };
   }
 
-  const decisions = readings.map(({ q, index, reading }): Sample => {
-    const d = decide(reading, index, model);
-    const good = 'facts' in q.expect && q.expect.facts.flat().includes(d.candidates[0]?.fact ?? '');
-    return { x: DECISION_FEATURES.map((k) => d.features[k] ?? 0), y: good ? 1 : 0, w: 1 };
+  const outcome = (c: Case): Sample => {
+    const d = decide(c.reading, c.index, model);
+    return { x: DECISION_FEATURES.map((k) => d.features[k] ?? 0), y: c.wanted.has(d.candidates[0]?.fact ?? '') ? 1 : 0, w: c.weight };
+  };
+  const shape = fit([...known, ...hidden, ...dev].map(outcome), DECISION_FEATURES, 1);
+  // Last step: the scale of the confidence comes from the hand-written questions alone.
+  const z = (x: number[]) => DECISION_FEATURES.reduce((sum, k, i) => sum + shape.weights[k]! * x[i]!, shape.bias);
+  const scale = fit(dev.map(outcome).map((s) => ({ ...s, x: [z(s.x)], w: 1 })), ['z'], 0.5);
+  const k = scale.weights['z']!;
+  const round = (v: number) => Math.round(v * 1000) / 1000;
+  const decision: Linear = { bias: round(shape.bias * k + scale.bias), weights: Object.fromEntries(Object.entries(shape.weights).map(([n, w]) => [n, round(w * k)])) };
+
+  const ruled = rules.flatMap(({ reading, index, policy }) => {
+    const top = decide(reading, index, model).candidates[0];
+    return index.policies.map((p): Sample => ({ x: POLICY_FEATURES.map((f) => policyFeatures(reading, p, index, top)[f]), y: p.policy.id === policy ? 1 : 0, w: p.policy.id === policy ? 3 : 1 }));
   });
-  return { ...model, decide: fit(decisions, DECISION_FEATURES, 0.5), trainedOn: { questions: readings.length, split: 'dev' } };
+  return {
+    ...model,
+    decide: decision,
+    policy: fit(ruled, POLICY_FEATURES, 1),
+    trainedOn: { examples: known.length, hidden: hidden.length, questions: questions.length, split: 'dev' },
+  };
 }
 
 if (import.meta.main) {
@@ -104,5 +175,5 @@ if (import.meta.main) {
   const dev = loadQuestions().filter((q) => q.split === 'dev');
   const model = { ...train(dev, start), version: '2.0.0' };
   writeFileSync(path, JSON.stringify(model, null, 2) + '\n');
-  console.log(JSON.stringify(model, null, 2));
+  console.log(JSON.stringify(model));
 }

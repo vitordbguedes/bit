@@ -3,7 +3,7 @@ import type { Aspect, Lang } from './types';
 
 /**
  * Words that say which side of a subject the person wants: the result, the date,
- * the tool. A phrase counts more than a single word.
+ * the tool. A phrase counts more than a single word; a final "=" asks for that exact form.
  */
 const CUES: Record<Lang, Partial<Record<Aspect, string>>> = {
   pt: {
@@ -17,8 +17,8 @@ const CUES: Record<Lang, Partial<Record<Aspect, string>>> = {
     limite: 'limite|limitacao|nao funcionou|erro|falha|fraqueza|risco|desvantagem|deu errado|dificuldade|ressalva|ponto fraco|pontos fracos|critica|defeito|falta|problema dele|honesto|real ou simulado|simulado|e real|de verdade',
     contato: 'contato|email|telefone|whatsapp|linkedin|falar com|ligar|conversar|entrevista|agendar|chamar|mensagem|escrever para',
     prazo: 'prazo|dias|demora|quanto tempo|ate quando|quando|horas|cai|chega|chegar|vence|dia que|tempo leva',
-    valor: 'preco|valor|custo|custa|taxa|tarifa|cobra|cobram|quanto custa|quanto e|quanto pago|gratis|de graca|desconto|comissao|multa|juros|minimo|maximo|percentual|quanto',
-    caminho: 'como|onde|passo a passo|alterar|altero|trocar|troco|mudar|mudo|solicitar|solicito|pedir|peco|acessar|configurar|cadastrar|botao|menu|aplicativo|consigo|faco para|faz para',
+    valor: 'preco|valor|custo|custa|taxa|tarifa|cobra|cobram|quanto custa|quanto e|quanto pago|gratis|de graca|desconto|comissao|multa|juros|minimo|maximo|percentual|quanto=',
+    caminho: 'como|onde|cade|passo a passo|alterar|altero|trocar|troco|mudar|mudo|solicitar|solicito|pedir|peco|acessar|configurar|cadastrar|botao|menu|aplicativo|consigo|faco para|faz para',
     excecao: 'excecao|exceto|e se|mesmo que|caso|menos quando|nao vale|quando nao',
     regra: 'regra|politica|pode|posso|permitido|preciso|obrigatorio|condicao|requisito|direito|vale|aceita|aceitam|tem que',
   },
@@ -99,7 +99,7 @@ function cues(lang: Lang): Cue[] {
   let list = compiled.get(lang);
   if (!list) {
     list = Object.entries(CUES[lang]).flatMap(([aspect, phrases]) =>
-      phrases.split('|').map((p) => ({ aspect: aspect as Aspect, words: fold(p).split(' ').map((w) => stem(w, lang)) })),
+      phrases.split('|').map((p) => ({ aspect: aspect as Aspect, words: fold(p).split(' ').map((w) => (w.endsWith('=') ? w : stem(w, lang))) })),
     );
     compiled.set(lang, list);
   }
@@ -118,7 +118,7 @@ export function readAspects(tokens: Token[], lang: Lang, available: ReadonlySet<
     if (!available.has(cue.aspect)) continue;
     const n = cue.words.length;
     for (let i = 0; i + n <= stems.length; i++) {
-      if (!cue.words.every((w, k) => stems[i + k] === w)) continue;
+      if (!cue.words.every((w, k) => (w.endsWith('=') ? tokens[i + k]!.norm === w.slice(0, -1) : stems[i + k] === w))) continue;
       const value = n > 1 ? 1 : 0.7;
       scores.set(cue.aspect, Math.max(scores.get(cue.aspect) ?? 0, value));
       for (let k = 0; k < n; k++) used.set(i + k, cue.aspect);

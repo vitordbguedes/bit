@@ -2,13 +2,13 @@
 import { Bit } from '../src/engine/engine';
 import { askQuestion, summarize, type Result } from '../src/engine/evaluate';
 import { BASE_IDS, loadBase, loadTables } from './load';
-import { loadQuestions } from './train';
+import { DAY, loadQuestions } from './train';
 
 const flag = (name: string) => process.argv.includes(`--${name}`);
 const value = (name: string) => process.argv[process.argv.indexOf(`--${name}`) + 1];
 const split = flag('split') ? value('split') : 'dev';
 const tables = flag('sem-vetores') ? {} : loadTables();
-const bits = new Map(BASE_IDS.map((id) => [id as string, new Bit(loadBase(id), { tables })]));
+const bits = new Map(BASE_IDS.map((id) => [id as string, new Bit(loadBase(id), { tables, today: new Date(DAY) })]));
 const results = loadQuestions().filter((q) => q.split === split).map((q) => askQuestion(bits.get(q.base)!, q));
 
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`.padStart(6);

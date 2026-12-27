@@ -31,7 +31,7 @@ export interface Turn {
 const now = () => (typeof performance === 'undefined' ? Date.now() : performance.now());
 
 const JOIN: Record<Lang, RegExp> = {
-  pt: /\?\s+(?=\S)|,?\s+e\s+(?=(?:qua[ln]|o que|como|onde|quem|por que|qu?ais|quanto)\b)/i,
+  pt: /\?\s+(?=\S)|,?\s+e\s+(?=(?:qual|quais|quando|quant[oa]s?|o que|que|como|onde|quem|por que)\s)/i,
   en: /\?\s+(?=\S)|,?\s+and\s+(?=(?:what|which|how|where|when|who|why)\b)/i,
   es: /\?\s+(?=\S)|,?\s+y\s+(?=(?:cu[aá]|qu[eé]|c[oó]mo|d[oó]nde|qui[eé]n)\w*)/i,
   it: /\?\s+(?=\S)|,?\s+e\s+(?=(?:qua[ln]|cosa|come|dove|chi|perch[eé]|quant)\w*)/i,
@@ -136,8 +136,8 @@ export class Bit {
     if (state !== memory) for (const t of reading.topics.values()) t.strength = 1;
     lap('read');
 
-    const policy = matchPolicy(reading, index);
     const decision = decide(reading, index, this.model);
+    const policy = matchPolicy(reading, index, this.model.policy, decision.candidates[0]);
     lap('search');
 
     const tracing = (d: Decision, extra: Partial<Trace> = {}) =>
@@ -150,7 +150,7 @@ export class Bit {
         ...extra,
       });
 
-    if (policy && policy.score >= this.model.policy && policy.score >= (decision.features['ask'] ?? 0) - 0.05) {
+    if (policy && policy.score >= 0.5) {
       const rule = this.base.policies!.find((p) => p.id === policy.id)!;
       return {
         answer: reply(rule.outcome, [{ text: pick(rule.say, lang, index.textLang), facts: [] }], {
@@ -177,7 +177,7 @@ export class Bit {
     const good = decisions.filter((d) => d.confidence >= threshold && d.selected.length > 0);
     lap('decide');
 
-    const clarify = good.length === 0 ? this.ambiguity(reading, decision, index) : [];
+    const clarify = decisions.length === 1 && decision.confidence >= threshold * 0.6 ? this.ambiguity(reading, decision, index) : [];
     if (clarify.length > 1) {
       return {
         answer: reply('clarify', [plain(say.clarify)], { options: clarify, confidence: decision.confidence, trace: tracing(decision), suggestions: [] }),
@@ -200,7 +200,7 @@ export class Bit {
     }
 
     const top = reading.topics.get(decision.topic);
-    if (decision.selected.length > 0 && top && top.strength >= 0.8) {
+    if (decision.selected.length > 0 && top && top.strength >= 0.8 && index.topicById.get(decision.topic)?.thing) {
       const topic = index.topicById.get(decision.topic)!;
       const facts = (topic.overview?.length ? topic.overview : decision.selected).filter((id) => !index.expired.has(id)).slice(0, 2);
       const terms = decision.missing.slice(0, 3).map((t) => `“${t}”`);
@@ -218,6 +218,7 @@ export class Bit {
       };
     }
 
+    const named = [...reading.topics].filter(([, t]) => t.via === 'alias').map(([id]) => id);
     const inside = reading.mentionsSubject || top !== undefined || domainFit(reading, index.facts) >= 0.55;
     return {
       answer: reply(inside ? 'handoff' : 'decline', [plain(inside ? say.handoff : say.outside)], {
@@ -225,7 +226,8 @@ export class Bit {
         missing: decision.missing,
         trace: tracing(decision),
       }),
-      memory: state,
+      // Even without an answer, the subject that was named stays on the table for the next question.
+      memory: named.length ? this.remember(state, named, reading.aspects, []) : state,
     };
   }
 
@@ -263,17 +265,15 @@ export class Bit {
     return read;
   }
 
-  /** The question names an aspect but not the subject, and several subjects have that aspect. */
+  /** The question fits several things equally well and names none: "what are the measurements?" */
   private ambiguity(r: Reading, d: Decision, index: BaseIndex): string[] {
-    if ([...r.topics.values()].some((t) => t.via === 'alias' || t.strength > 0.5)) return [];
-    const specific = r.terms.filter((t) => t.role === 'content').reduce((s, t) => s + t.salience, 0);
-    const asked: Aspect[] = [...r.aspects.keys()].filter((a) => a !== 'resumo');
-    if (specific > 0.7 || !asked.length || !r.terms.length) return [];
+    const top = d.candidates[0];
+    if (!top || !index.topicById.get(top.topic)?.thing || r.topics.has(top.topic)) return [];
     const seen: string[] = [];
     for (const c of d.candidates) {
-      if (seen.length >= 4) break;
-      const f = index.factById.get(c.fact)!;
-      if (asked.includes(f.aspect) && !seen.includes(c.topic) && c.score >= (d.candidates[0]?.score ?? 1) * 0.35) seen.push(c.topic);
+      if (seen.length >= 4 || c.score < top.score * 0.75) break;
+      const close = (c.features['ask'] ?? 0) >= (top.features['ask'] ?? 0) * 0.8;
+      if (index.topicById.get(c.topic)?.thing && close && !seen.includes(c.topic)) seen.push(c.topic);
     }
     return seen;
   }

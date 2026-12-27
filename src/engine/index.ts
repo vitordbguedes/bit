@@ -1,6 +1,7 @@
+import { whClass, type WhClass } from './aspects';
 import { STOP, tokenize, type Token } from './text';
 import type { Aspect, Base, Fact, Lang, Localized, LocalizedList, Policy, Topic } from './types';
-import { findWord, type Vec, type VectorTable } from './vectors';
+import { addVec, findWord, unit, type Vec, type VectorTable } from './vectors';
 
 /** Word of the base's own vocabulary. Facts and examples point to it by position. */
 export interface VocabWord {
@@ -12,8 +13,13 @@ export interface VocabWord {
 }
 
 export interface Phrase {
+  /** Words that matter. The name of the thing the fact is about is left out: it is given. */
   ids: number[];
   text: string;
+  /** What kind of answer it asks for: a date, an amount, a person. */
+  wh: WhClass;
+  /** Meaning of the whole phrase: weighted sum of its word vectors, centred on the base. */
+  meaning?: Float32Array;
 }
 
 export interface IndexedFact {
@@ -24,6 +30,7 @@ export interface IndexedFact {
   length: number;
   words: number[];
   asks: Phrase[];
+  passage: Phrase;
   /** Past its date: still found, so that Bit can say it is out of date, but never quoted. */
   expired: boolean;
 }
@@ -31,6 +38,8 @@ export interface IndexedFact {
 export interface IndexedPolicy {
   policy: Policy;
   asks: Phrase[];
+  /** Trigger words of the rule. */
+  words: Token[][];
 }
 
 export interface IndexedTopic {
@@ -54,7 +63,11 @@ export interface BaseIndex {
   vocab: VocabWord[];
   vocabByNorm: Map<string, number>;
   stems: Map<string, number[]>;
+  /** How rare each stem is inside this base, 0..1. "Card" says little in a base about a card. */
+  rarity: Map<string, number>;
   idf: Map<string, number>;
+  /** What every sentence of the base has in common. */
+  center?: Float32Array;
   averageLength: number;
   subject: Set<string>;
   tables: VectorTable[];
@@ -94,7 +107,34 @@ export function vectorOf(norm: string, tables: VectorTable[]): Vec | undefined {
   return undefined;
 }
 
-const FIELD = { text: 1, say: 0.8, topic: 1.6, ask: 0.9 };
+/** Weight of a word when comparing whole sentences: specific in the language and rare in the base. */
+export const phraseWeight = (salience: number, rarity: number | undefined) => Math.max(0.12, salience) * (0.35 + 0.65 * (rarity ?? 1));
+
+/** Fills in the meaning of every phrase and returns the common part that was removed. */
+function meanings(phrases: Phrase[], vocab: VocabWord[], rarity: Map<string, number>, dims: number): Float32Array | undefined {
+  if (!dims) return undefined;
+  const sums = phrases.map((p) => {
+    const v = new Float32Array(dims);
+    let any = false;
+    for (const id of p.ids) {
+      const w = vocab[id]!;
+      if (w.vec) {
+        addVec(v, w.vec, phraseWeight(w.salience, rarity.get(w.stem)));
+        any = true;
+      }
+    }
+    return any ? unit(v) : undefined;
+  });
+  const center = new Float32Array(dims);
+  const known = sums.filter((v) => v !== undefined);
+  for (const v of known) for (let d = 0; d < dims; d++) center[d]! += v[d]! / known.length;
+  sums.forEach((v, i) => {
+    if (v) phrases[i]!.meaning = unit(v, center);
+  });
+  return center;
+}
+
+const FIELD = { text: 1, say: 0.8, topic: 0.8 };
 
 export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], today = new Date()): BaseIndex {
   const textLang: Lang = base.langs.includes(lang) ? lang : (base.langs.find((l) => l === 'en' || l === 'pt') ?? base.langs[0] ?? 'pt');
@@ -117,10 +157,22 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
   };
 
   const content = (text: string, l: Lang = textLang): Token[] => tokenize(text, l).filter((t) => !STOP[l].has(t.norm));
-  const phrase = (text: string, l: Lang = textLang): Phrase => ({ text, ids: content(text, l).map(learn) });
+  const phrase = (text: string, l: Lang = textLang, given?: ReadonlySet<string>): Phrase => ({
+    text,
+    ids: content(text, l)
+      .map((t) => ({ id: learn(t), norm: t.norm }))
+      .filter((t) => !given?.has(t.norm))
+      .map((t) => t.id),
+    wh: whClass(text, l),
+  });
   /** Examples in the language of the question come first; the ones in the text's language still help. */
-  const examples = (asks: LocalizedList | undefined): Phrase[] =>
-    [...new Set([lang, textLang])].flatMap((l) => (asks?.[l] ?? []).map((a) => phrase(a, l)));
+  const examples = (asks: LocalizedList | undefined, given?: ReadonlySet<string>): Phrase[] =>
+    [...new Set([lang, textLang])].flatMap((l) => (asks?.[l] ?? []).map((a) => phrase(a, l, given)));
+  /** Words of the names of a thing. */
+  const namesOf = (topic: Topic | undefined): ReadonlySet<string> | undefined =>
+    topic?.thing
+      ? new Set([...new Set([lang, textLang])].flatMap((l) => [pick(topic.name, l, textLang), ...(topic.aliases?.[l] ?? [])].flatMap((n) => content(n, l).map((t) => t.norm))))
+      : undefined;
 
   const topicById = new Map(base.topics.map((t) => [t.id, t]));
   const day = today.toISOString().slice(0, 10);
@@ -140,15 +192,31 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
     };
     add(pick(fact.text, textLang), FIELD.text, true);
     if (fact.say?.[textLang]) add(fact.say[textLang], FIELD.say, true);
-    if (topic) add([pick(topic.name, textLang), ...(topic.aliases?.[textLang] ?? [])].join(' '), FIELD.topic / 2, false);
-    const asks = fact.asks?.[textLang] ?? [];
-    for (const a of asks) add(a, FIELD.ask / Math.max(1, asks.length), false);
-    return { fact, lang: textLang, terms, length, words: [...words], asks: examples(fact.asks), expired: fact.validUntil !== undefined && fact.validUntil < day };
+    if (topic) add([pick(topic.name, textLang), ...(topic.aliases?.[textLang] ?? [])].join(' '), FIELD.topic, false);
+    const given = namesOf(topic);
+    const passage = phrase(wording(fact, textLang, textLang), textLang, given);
+    return { fact, lang: textLang, terms, length, words: [...words], asks: examples(fact.asks, given), passage, expired: fact.validUntil !== undefined && fact.validUntil < day };
   });
 
   const df = new Map<string, number>();
   for (const f of facts) for (const s of f.terms.keys()) df.set(s, (df.get(s) ?? 0) + 1);
   const idf = new Map([...df].map(([s, n]) => [s, Math.log(1 + (facts.length - n + 0.5) / (n + 0.5))]));
+
+  const mentions = new Map<string, number>();
+  for (const f of facts) {
+    const all = new Set([...f.words, ...f.asks.flatMap((a) => a.ids)].map((id) => vocab[id]!.stem));
+    for (const w of all) mentions.set(w, (mentions.get(w) ?? 0) + 1);
+  }
+  const most = Math.log(facts.length + 1);
+  const rarity = new Map([...mentions].map(([w, n]) => [w, most ? Math.log((facts.length + 1) / n) / most : 1]));
+
+  const policies = (base.policies ?? []).map((policy): IndexedPolicy => ({
+    policy,
+    asks: examples(policy.asks),
+    words: [...new Set([lang, textLang])].flatMap((l) => (policy.words?.[l] ?? []).map((w) => tokenize(w, l))),
+  }));
+  const phrases = [...facts.flatMap((f) => [f.passage, ...f.asks]), ...policies.flatMap((p) => p.asks)];
+  const center = meanings(phrases, vocab, rarity, tables[0]?.dims ?? 0);
 
   const topics = base.topics.map((topic): IndexedTopic => {
     const texts = [pick(topic.name, textLang), ...(topic.aliases?.[textLang] ?? []), ...(textLang === lang ? [] : (topic.aliases?.[lang] ?? []))];
@@ -166,7 +234,7 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
     lang,
     textLang,
     facts,
-    policies: (base.policies ?? []).map((policy) => ({ policy, asks: examples(policy.asks) })),
+    policies,
     topics,
     topicById,
     factById: new Map(base.facts.map((f) => [f.id, f])),
@@ -175,7 +243,9 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
     vocab,
     vocabByNorm,
     stems,
+    rarity,
     idf,
+    ...(center ? { center } : {}),
     averageLength: facts.reduce((s, f) => s + f.length, 0) / Math.max(1, facts.length),
     subject: new Set((base.subject?.[textLang] ?? []).concat(base.subject?.[lang] ?? []).flatMap((s) => tokenize(s, textLang).map((t) => t.norm))),
     tables,

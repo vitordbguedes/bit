@@ -51,6 +51,12 @@ export interface Topic {
   name: Localized;
   /** Other names people use for this topic, including common misspellings. */
   aliases?: LocalizedList;
+  /**
+   * True for something with a name of its own that shares questions with its siblings: a
+   * product, a project, an employer. "How much is the sofa?" must never bring the price of
+   * the table. False for subjects such as billing or refunds.
+   */
+  thing?: boolean;
   /** Facts that answer "tell me about this", in reading order. */
   overview?: string[];
   url?: string;
@@ -62,6 +68,8 @@ export interface Policy {
   outcome: 'handoff' | 'decline';
   urgent?: boolean;
   asks: LocalizedList;
+  /** Words the owner ties to this rule ("stolen", "lawyer"). They weigh in, they do not decide alone. */
+  words?: LocalizedList;
   say: Localized;
   /** Why the rule exists. Shown in the inspector. */
   reason: Localized;
@@ -106,6 +114,8 @@ export interface Sentence {
 export interface TermLink {
   /** Word as typed by the person. */
   term: string;
+  /** Where it starts in the question. */
+  start: number;
   /** 0..1, how much this word matters to the question. */
   weight: number;
   /** 0..1, how well the chosen evidence covers it. */

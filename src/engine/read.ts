@@ -1,8 +1,8 @@
 import { readAspects, whClass, type WhClass } from './aspects';
-import { salienceOf, vectorOf, type BaseIndex } from './index';
+import { phraseWeight, salienceOf, vectorOf, type BaseIndex } from './index';
 import { STOP, editDistance, fold, singular, tokenize, typoBudget, type Token } from './text';
 import type { Aspect, Lang, Memory } from './types';
-import { cosine, findWord } from './vectors';
+import { addVec, cosine, findWord, unit, type Vec } from './vectors';
 
 export type Role = 'content' | 'topic' | 'aspect' | 'subject' | 'function';
 
@@ -11,14 +11,23 @@ export interface QueryTerm extends Token {
   salience: number;
   /** Similarity to every word of the base, 0..1. Empty for function words. */
   sim: Float32Array;
+  /** Weight in the comparison with whole sentences. */
+  weight: number;
   typoOf?: string;
   aspect?: Aspect;
+  /** Topics this word names. */
+  names?: ReadonlySet<string>;
+  vec?: Vec;
 }
 
 export interface Reading {
   text: string;
   lang: Lang;
   terms: QueryTerm[];
+  /** Meaning of the question without the name of a topic, comparable with the phrases of the base. */
+  meaning: (topic: string | undefined) => Float32Array | undefined;
+  /** Position of the word that says what is wanted: "how many _users_", "which _city_". */
+  focus?: number;
   aspects: Map<Aspect, number>;
   topics: Map<string, { strength: number; via: 'alias' | 'context' }>;
   wh: WhClass;
@@ -26,12 +35,10 @@ export interface Reading {
   mentionsSubject: boolean;
 }
 
-/** Below this cosine two words are just neighbours by accident; above the ceiling they are synonyms. */
-const COS_FLOOR = 0.42;
-const COS_CEIL = 0.88;
+/** Below the floor two words are just neighbours by accident; above the ceiling they are synonyms. */
+export const MEANING = { floor: 0.5, ceil: 1, max: 0.92 };
 const STEM_MATCH = 0.96;
 const TYPO_MATCH = 0.9;
-const MEANING_MAX = 0.92;
 
 const FOLLOW: Record<Lang, RegExp> = {
   pt: /^(e|mas|ent[aã]o|certo|ok|t[aá])\b|\b(iss[oe]|ess[ae]s?|dess[ae]s?|ness[ae]s?|dis[st]o|nisso|del[ea]s?|l[aá]|mesm[oa]|outr[oa]s?)\b/i,
@@ -63,6 +70,22 @@ function findName(tokens: Token[], norms: string[], lang: Lang, known: (norm: st
   return undefined;
 }
 
+/** Words that ask for one item of a kind: the next noun is what the person wants. */
+const PICK: Record<Lang, RegExp> = {
+  pt: /^(quantos|quantas|qual|quais|que)$/,
+  en: /^(many|much|which|what|whose)$/,
+  es: /^(cuantos|cuantas|cual|cuales|que)$/,
+  it: /^(quanti|quante|quale|quali|qual|che)$/,
+  fr: /^(combien|quel|quelle|quels|quelles)$/,
+};
+
+function focusOf(tokens: Token[], lang: Lang, carries: (i: number) => boolean): number | undefined {
+  const start = tokens.findIndex((t) => PICK[lang].test(t.norm));
+  if (start < 0) return undefined;
+  for (let i = start + 1; i < Math.min(tokens.length, start + 5); i++) if (carries(i)) return i;
+  return undefined;
+}
+
 export function readQuestion(text: string, lang: Lang, index: BaseIndex, memory: Memory): Reading {
   const tokens = tokenize(text, lang);
   const { tables, vocab } = index;
@@ -70,13 +93,17 @@ export function readQuestion(text: string, lang: Lang, index: BaseIndex, memory:
 
   const topics: Reading['topics'] = new Map();
   const topicTokens = new Set<number>();
+  const named = new Map<number, Set<string>>();
   for (const { topic, names } of index.topics) {
     names.forEach((name, i) => {
       const hit = findName(tokens, name.norms, lang, known);
       if (!hit) return;
       const strength = (i === 0 ? 1 : 0.92) * (name.norms.length === 1 && name.norms[0]!.length < 3 ? 0.8 : 1);
       topics.set(topic.id, { strength: Math.max(strength, topics.get(topic.id)?.strength ?? 0), via: 'alias' });
-      hit.forEach((h) => topicTokens.add(h));
+      for (const h of hit) {
+        topicTokens.add(h);
+        named.set(h, (named.get(h) ?? new Set()).add(topic.id));
+      }
     });
   }
 
@@ -102,10 +129,12 @@ export function readQuestion(text: string, lang: Lang, index: BaseIndex, memory:
               : 'content';
     const salience = role === 'function' || role === 'subject' ? 0 : salienceOf(t.norm, lang, tables) * (role === 'aspect' ? 0.55 : 1);
     const sim = new Float32Array(role === 'function' || role === 'subject' ? 0 : vocab.length);
-    const term: QueryTerm = { ...t, role, salience, sim, ...(used.has(i) ? { aspect: used.get(i)! } : {}) };
+    const weight = sim.length ? phraseWeight(salienceOf(t.norm, lang, tables), index.rarity.get(t.stem)) : 0;
+    const term: QueryTerm = { ...t, role, salience, weight, sim, ...(used.has(i) ? { aspect: used.get(i)! } : {}), ...(named.has(i) ? { names: named.get(i)! } : {}) };
     if (!sim.length) return term;
 
     const vec = t.number === undefined ? vectorOf(t.norm, tables) : undefined;
+    if (vec) term.vec = vec;
     const budget = t.number === undefined && !known(t.norm) ? typoBudget(t.norm.length) : 0;
     let typo: { d: number; norm: string } | undefined;
     for (let v = 0; v < vocab.length; v++) {
@@ -116,7 +145,7 @@ export function readQuestion(text: string, lang: Lang, index: BaseIndex, memory:
       else {
         if (vec && w.vec) {
           const c = cosine(vec, w.vec);
-          if (c > COS_FLOOR) s = Math.min(1, (c - COS_FLOOR) / (COS_CEIL - COS_FLOOR)) * MEANING_MAX;
+          if (c > MEANING.floor) s = Math.min(1, (c - MEANING.floor) / (MEANING.ceil - MEANING.floor)) * MEANING.max;
         }
         if (budget && s < TYPO_MATCH && w.norm.length >= 5 && w.norm[0] === t.norm[0]) {
           const d = editDistance(t.norm, w.norm, budget);
@@ -132,10 +161,28 @@ export function readQuestion(text: string, lang: Lang, index: BaseIndex, memory:
     return term;
   });
 
+  const meanings = new Map<string | undefined, Float32Array | undefined>();
+  const meaning = (topic: string | undefined) => {
+    if (!meanings.has(topic)) {
+      const sum = new Float32Array(tables[0]?.dims ?? 0);
+      let any = false;
+      for (const t of terms) {
+        if (!t.vec || (topic && t.names?.has(topic))) continue;
+        addVec(sum, t.vec, t.weight);
+        any = true;
+      }
+      meanings.set(topic, any ? unit(sum, index.center) : undefined);
+    }
+    return meanings.get(topic);
+  };
+
+  const focus = focusOf(tokens, lang, (i) => terms[i]!.role !== 'function' && terms[i]!.role !== 'subject');
   return {
     text,
     lang,
     terms,
+    meaning,
+    ...(focus === undefined ? {} : { focus }),
     aspects,
     topics,
     wh: whClass(folded, lang),

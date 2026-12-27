@@ -95,3 +95,25 @@ export function cosine(a: Vec, b: Vec): number {
   for (const end = i + n; i < end; i++, j++) sum += da[i]! * db[j]!;
   return sum / (a.table.norms[a.row]! * b.table.norms[b.row]!);
 }
+
+/** Adds the direction of a word to `into`, scaled by `weight`. */
+export function addVec(into: Float32Array, v: Vec, weight: number): void {
+  const n = v.table.dims;
+  const k = weight / v.table.norms[v.row]!;
+  for (let d = 0, i = v.row * n; d < n; d++, i++) into[d]! += v.table.data[i]! * k;
+}
+
+/** Scales to length 1, after removing what every sentence of the base has in common. */
+export function unit(v: Float32Array, center?: Float32Array): Float32Array {
+  const length = (x: Float32Array) => Math.hypot(...x) || 1;
+  const n = length(v);
+  const out = v.map((x, d) => x / n - (center?.[d] ?? 0));
+  const m = length(out);
+  return out.map((x) => x / m);
+}
+
+export function dot(a: Float32Array, b: Float32Array): number {
+  let sum = 0;
+  for (let i = 0; i < a.length; i++) sum += a[i]! * b[i]!;
+  return sum;
+}
