@@ -1,0 +1,158 @@
+/** Languages the engine can read and answer in. */
+export const LANGS = ['pt', 'en', 'es', 'it', 'fr'] as const;
+export type Lang = (typeof LANGS)[number];
+export type Localized = Partial<Record<Lang, string>>;
+export type LocalizedList = Partial<Record<Lang, string[]>>;
+
+/**
+ * What a fact is about. The keys are in Portuguese because they are part of the
+ * data contract with the portfolio (dados/portfolio.json).
+ */
+export const ASPECTS = [
+  'resumo',
+  'contexto',
+  'papel',
+  'acao',
+  'resultado',
+  'ferramenta',
+  'periodo',
+  'limite',
+  'contato',
+  'regra',
+  'prazo',
+  'valor',
+  'caminho',
+  'excecao',
+] as const;
+export type Aspect = (typeof ASPECTS)[number];
+
+export type FactState = 'medido' | 'declarado' | 'simulado' | 'prototipo' | 'ficticio';
+
+export interface Fact {
+  id: string;
+  topic: string;
+  aspect: Aspect;
+  /** The passage as published in the source. This is what gets highlighted. */
+  text: Localized;
+  /** How Bit says it. Falls back to `text` when the base has no separate wording. */
+  say?: Localized;
+  /** Example questions this fact answers. They help retrieval and never enter the test set. */
+  asks?: LocalizedList;
+  source?: Localized;
+  url?: string;
+  state: FactState;
+  period?: { inicio?: string; fim?: string };
+  /** ISO date after which the fact can no longer be used in an answer. */
+  validUntil?: string;
+}
+
+export interface Topic {
+  id: string;
+  name: Localized;
+  /** Other names people use for this topic, including common misspellings. */
+  aliases?: LocalizedList;
+  /** Facts that answer "tell me about this", in reading order. */
+  overview?: string[];
+  url?: string;
+}
+
+/** A subject the base owner decided Bit must not settle on its own. */
+export interface Policy {
+  id: string;
+  outcome: 'handoff' | 'decline';
+  urgent?: boolean;
+  asks: LocalizedList;
+  say: Localized;
+  /** Why the rule exists. Shown in the inspector. */
+  reason: Localized;
+}
+
+export interface Channel {
+  kind: 'email' | 'phone' | 'whatsapp' | 'linkedin' | 'chat' | 'app';
+  label: Localized;
+  href?: string;
+}
+
+export interface Base {
+  id: string;
+  kind: 'real' | 'ficticia' | 'visitante';
+  version: string;
+  name: Localized;
+  /** Who answers when Bit does not. */
+  owner: Localized;
+  /** Words that refer to the subject of the base ("ele", "vitor", "minha loja"). */
+  subject?: LocalizedList;
+  langs: Lang[];
+  topics: Topic[];
+  facts: Fact[];
+  policies?: Policy[];
+  channels?: Channel[];
+  starters?: LocalizedList;
+}
+
+export type Outcome = 'answer' | 'partial' | 'clarify' | 'handoff' | 'decline' | 'social';
+
+export interface Sentence {
+  text: string;
+  facts: string[];
+}
+
+export interface TermLink {
+  /** Word as typed by the person. */
+  term: string;
+  /** 0..1, how much this word matters to the question. */
+  weight: number;
+  /** 0..1, how well the chosen evidence covers it. */
+  support: number;
+  /** Word in the evidence that covers it, when there is one. */
+  match?: string;
+  via?: 'exact' | 'stem' | 'typo' | 'meaning' | 'topic' | 'aspect';
+}
+
+export interface Candidate {
+  fact: string;
+  topic: string;
+  score: number;
+  features: Record<string, number>;
+}
+
+export interface Trace {
+  lang: Lang;
+  langGuess: { lang: Lang; confident: boolean };
+  aspects: Aspect[];
+  topics: { id: string; strength: number; via: 'alias' | 'context' | 'evidence' }[];
+  terms: TermLink[];
+  candidates: Candidate[];
+  features: Record<string, number>;
+  policy?: string;
+  steps: { name: string; ms: number }[];
+  semantic: boolean;
+}
+
+export interface Answer {
+  outcome: Outcome;
+  lang: Lang;
+  sentences: Sentence[];
+  /** Fact ids in the order they are cited. */
+  evidence: string[];
+  confidence: number;
+  threshold: number;
+  /** Words of the question the base has nothing about. */
+  missing: string[];
+  /** Topics to choose from when the question is ambiguous. */
+  options: string[];
+  suggestions: { text: string; fact?: string }[];
+  urgent?: boolean;
+  trace: Trace;
+}
+
+/** What the engine carries from one turn to the next. */
+export interface Memory {
+  topics: string[];
+  aspects: Aspect[];
+  shown: string[];
+  /** Set after a "which one do you mean?" so a one-word reply can be resolved. */
+  pending?: { question: string; options: string[] };
+}
+
+export const emptyMemory = (): Memory => ({ topics: [], aspects: [], shown: [] });

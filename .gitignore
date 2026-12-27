@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.local
+.env*
+!.env.example
+.wrangler/
+.dev.vars
+semantic/.work/
+test-results/

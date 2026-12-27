@@ -1,0 +1,292 @@
+import { decide, domainFit, matchPolicy, type Decision, type EngineModel } from './decide';
+import { buildIndex, pick, type BaseIndex } from './index';
+import { MODEL } from './model';
+import { PHRASES, fill, looksLikeInjection, socialAct } from './phrases';
+import { readQuestion, type Reading } from './read';
+import { detectLang, fold } from './text';
+import { emptyMemory, type Answer, type Aspect, type Base, type Lang, type Memory, type Outcome, type Policy, type Sentence, type Trace } from './types';
+import type { VectorTable } from './vectors';
+
+export interface BitOptions {
+  /** Word vectors by language. Without them the engine still works, on words alone. */
+  tables?: Partial<Record<Lang, VectorTable>>;
+  model?: EngineModel;
+  /** Used to retire facts with an expiry date. */
+  today?: Date;
+}
+
+export interface AskOptions {
+  /** Interface language, used when the question is too short to tell. */
+  lang?: Lang;
+  threshold?: number;
+  /** Keep the interface language even if the question is written in another one. */
+  fixedLang?: boolean;
+}
+
+export interface Turn {
+  answer: Answer;
+  memory: Memory;
+}
+
+const now = () => (typeof performance === 'undefined' ? Date.now() : performance.now());
+
+const JOIN: Record<Lang, RegExp> = {
+  pt: /\?\s+(?=\S)|,?\s+e\s+(?=(?:qua[ln]|o que|como|onde|quem|por que|qu?ais|quanto)\b)/i,
+  en: /\?\s+(?=\S)|,?\s+and\s+(?=(?:what|which|how|where|when|who|why)\b)/i,
+  es: /\?\s+(?=\S)|,?\s+y\s+(?=(?:cu[aá]|qu[eé]|c[oó]mo|d[oó]nde|qui[eé]n)\w*)/i,
+  it: /\?\s+(?=\S)|,?\s+e\s+(?=(?:qua[ln]|cosa|come|dove|chi|perch[eé]|quant)\w*)/i,
+  fr: /\?\s+(?=\S)|,?\s+et\s+(?=(?:quel|qui|quand|comment|o[uù]|pourquoi|combien)\w*)/i,
+};
+
+export class Bit {
+  readonly base: Base;
+  private readonly tables: Partial<Record<Lang, VectorTable>>;
+  private readonly model: EngineModel;
+  private readonly today: Date;
+  private readonly indexes = new Map<Lang, BaseIndex>();
+
+  constructor(base: Base, options: BitOptions = {}) {
+    this.base = base;
+    this.tables = options.tables ?? {};
+    this.model = options.model ?? MODEL;
+    this.today = options.today ?? new Date();
+  }
+
+  get threshold(): number {
+    return this.model.threshold;
+  }
+
+  /** Tables to consult for a question in `lang`: its own, English for loanwords, then the base's. */
+  private tablesFor(lang: Lang): VectorTable[] {
+    const order: Lang[] = [lang, 'en', ...this.base.langs];
+    return [...new Set(order)].flatMap((l) => this.tables[l] ?? []);
+  }
+
+  index(lang: Lang): BaseIndex {
+    let ix = this.indexes.get(lang);
+    if (!ix) {
+      ix = buildIndex(this.base, lang, this.tablesFor(lang), this.today);
+      this.indexes.set(lang, ix);
+    }
+    return ix;
+  }
+
+  ask(question: string, memory: Memory = emptyMemory(), options: AskOptions = {}): Turn {
+    const text = question.trim().slice(0, 600);
+    const steps: Trace['steps'] = [];
+    let clock = now();
+    const lap = (name: string) => {
+      const t = now();
+      steps.push({ name, ms: t - clock });
+      clock = t;
+    };
+
+    const fallback = options.lang ?? this.base.langs[0] ?? 'pt';
+    const langGuess = detectLang(text, fallback);
+    const lang = options.fixedLang ? fallback : langGuess.lang;
+    const index = this.index(lang);
+    const threshold = options.threshold ?? this.model.threshold;
+    lap('language');
+
+    const say = PHRASES[lang];
+    const values = { name: pick(this.base.name, lang), owner: pick(this.base.owner, lang) };
+    const trace = (extra: Partial<Trace> = {}): Trace => ({
+      lang,
+      langGuess,
+      aspects: [],
+      topics: [],
+      terms: [],
+      candidates: [],
+      features: {},
+      steps,
+      semantic: index.tables.length > 0,
+      ...extra,
+    });
+    const reply = (outcome: Outcome, sentences: Sentence[], extra: Partial<Answer> = {}): Answer => ({
+      outcome,
+      lang,
+      sentences,
+      evidence: [...new Set(sentences.flatMap((s) => s.facts))],
+      confidence: 0,
+      threshold,
+      missing: [],
+      options: [],
+      suggestions: this.suggest(index, lang, memory, []),
+      trace: trace(),
+      ...extra,
+    });
+    const plain = (template: string, more: Record<string, string> = {}): Sentence => ({ text: fill(template, { ...values, ...more }), facts: [] });
+
+    const act = socialAct(text);
+    if (act) return { answer: reply('social', [plain(say[act])]), memory };
+    if (!text) return { answer: reply('social', [plain(say.hello)]), memory };
+    if (looksLikeInjection(text)) return { answer: reply('decline', [plain(say.injection)], { trace: trace({ policy: 'injection' }) }), memory };
+
+    let asked = text;
+    let state = memory;
+    if (memory.pending) {
+      const choice = this.resolvePending(text, memory.pending, index, lang);
+      if (choice) {
+        asked = memory.pending.question;
+        state = { ...memory, topics: [choice] };
+      }
+    }
+
+    const reading = readQuestion(asked, lang, index, state);
+    if (state !== memory) for (const t of reading.topics.values()) t.strength = 1;
+    lap('read');
+
+    const policy = matchPolicy(reading, index);
+    const decision = decide(reading, index, this.model);
+    lap('search');
+
+    const tracing = (d: Decision, extra: Partial<Trace> = {}) =>
+      trace({
+        aspects: [...reading.aspects.keys()],
+        topics: [...reading.topics].map(([id, t]) => ({ id, ...t })),
+        terms: d.terms,
+        candidates: d.candidates.slice(0, 8),
+        features: d.features,
+        ...extra,
+      });
+
+    if (policy && policy.score >= this.model.policy && policy.score >= (decision.features['ask'] ?? 0) - 0.05) {
+      const rule = this.base.policies!.find((p) => p.id === policy.id)!;
+      return {
+        answer: reply(rule.outcome, [{ text: pick(rule.say, lang, index.textLang), facts: [] }], {
+          trace: tracing(decision, { policy: rule.id }),
+          ...(rule.urgent ? { urgent: true } : {}),
+          suggestions: [],
+        }),
+        memory: { ...emptyMemory(), topics: state.topics },
+      };
+    }
+
+    const parts = this.split(asked, lang, index, state, reading);
+    const decisions = parts.length > 1 ? parts.map((r) => decide(r, index, this.model)) : [decision];
+    const good = decisions.filter((d) => d.confidence >= threshold && d.selected.length > 0);
+    lap('decide');
+
+    const clarify = good.length === 0 ? this.ambiguity(reading, decision, index) : [];
+    if (clarify.length > 1) {
+      return {
+        answer: reply('clarify', [plain(say.clarify)], { options: clarify, confidence: decision.confidence, trace: tracing(decision), suggestions: [] }),
+        memory: { ...state, pending: { question: asked, options: clarify } },
+      };
+    }
+
+    if (good.length > 0) {
+      const selected = [...new Set(good.flatMap((d) => d.selected))];
+      const sentences = this.compose(selected, lang, index);
+      const complete = good.length === decisions.length;
+      const missing = [...new Set(decisions.filter((d) => !good.includes(d)).flatMap((d) => d.missing))];
+      const answer = reply(complete ? 'answer' : 'partial', sentences, {
+        confidence: Math.min(...good.map((d) => d.confidence)),
+        missing,
+        trace: tracing(good[0]!),
+        suggestions: this.suggest(index, lang, state, selected, good[0]!.topic),
+      });
+      return { answer, memory: this.remember(state, good.map((d) => d.topic), reading.aspects, selected) };
+    }
+
+    const top = reading.topics.get(decision.topic);
+    if (decision.selected.length > 0 && top && top.strength >= 0.8) {
+      const topic = index.topicById.get(decision.topic)!;
+      const facts = (topic.overview?.length ? topic.overview : decision.selected).filter((id) => index.factById.has(id)).slice(0, 2);
+      const terms = decision.missing.slice(0, 3).map((t) => `“${t}”`);
+      const lead = terms.length ? say.partial : say.partialPlain;
+      const list = terms.length > 1 ? `${terms.slice(0, -1).join(', ')} ${say.and} ${terms[terms.length - 1]}` : (terms[0] ?? '');
+      const sentences = [plain(lead, { terms: list, topic: pick(topic.name, lang, index.textLang) }), ...this.compose(facts, lang, index)];
+      return {
+        answer: reply('partial', sentences, {
+          confidence: decision.confidence,
+          missing: decision.missing,
+          trace: tracing(decision),
+          suggestions: this.suggest(index, lang, state, facts, topic.id),
+        }),
+        memory: this.remember(state, [topic.id], reading.aspects, facts),
+      };
+    }
+
+    const inside = reading.mentionsSubject || top !== undefined || domainFit(reading, index.facts) >= 0.55;
+    return {
+      answer: reply(inside ? 'handoff' : 'decline', [plain(inside ? say.handoff : say.outside)], {
+        confidence: decision.confidence,
+        missing: decision.missing,
+        trace: tracing(decision),
+      }),
+      memory: state,
+    };
+  }
+
+  /** Sentences in reading order, one per fact, each carrying its source. */
+  private compose(ids: string[], lang: Lang, index: BaseIndex): Sentence[] {
+    const order = new Map(index.facts.map((f, i) => [f.fact.id, i]));
+    const sorted = [...ids].filter((id) => order.has(id)).sort((a, b) => order.get(a)! - order.get(b)!);
+    const out = sorted.map((id): Sentence => {
+      const f = index.factById.get(id)!;
+      return { text: pick(f.say ?? f.text, lang, index.textLang), facts: [id] };
+    });
+    if (index.textLang !== lang && out.length) out.unshift({ text: PHRASES[lang].foreign, facts: [] });
+    return out;
+  }
+
+  private remember(memory: Memory, topics: string[], aspects: Map<Aspect, number>, shown: string[]): Memory {
+    return { topics: [...new Set(topics)].slice(0, 2), aspects: [...aspects.keys()], shown: [...new Set([...memory.shown, ...shown])] };
+  }
+
+  /** Two questions in one sentence are answered separately when each has its own subject. */
+  private split(text: string, lang: Lang, index: BaseIndex, memory: Memory, whole: Reading): Reading[] {
+    const pieces = text.split(JOIN[lang]).map((p) => p.trim()).filter((p) => p.length > 3);
+    if (pieces.length < 2) return [whole];
+    const read: Reading[] = [];
+    let carry = memory;
+    for (const p of pieces.slice(0, 3)) {
+      const r = readQuestion(p, lang, index, carry);
+      read.push(r);
+      const own = [...r.topics].filter(([, t]) => t.via === 'alias').map(([id]) => id);
+      if (own.length) carry = { ...memory, topics: own };
+    }
+    const alias = [...whole.topics].filter(([, t]) => t.via === 'alias');
+    if (alias.length === 1) for (const r of read) if (![...r.topics.values()].some((t) => t.via === 'alias')) r.topics = new Map([[alias[0]![0], { strength: 0.9, via: 'context' as const }]]);
+    return read;
+  }
+
+  /** The question names an aspect but not the subject, and several subjects have that aspect. */
+  private ambiguity(r: Reading, d: Decision, index: BaseIndex): string[] {
+    if ([...r.topics.values()].some((t) => t.via === 'alias' || t.strength > 0.5)) return [];
+    const specific = r.terms.filter((t) => t.role === 'content').reduce((s, t) => s + t.salience, 0);
+    const asked: Aspect[] = [...r.aspects.keys()].filter((a) => a !== 'resumo');
+    if (specific > 0.7 || !asked.length || !r.terms.length) return [];
+    const seen: string[] = [];
+    for (const c of d.candidates) {
+      if (seen.length >= 4) break;
+      const f = index.factById.get(c.fact)!;
+      if (asked.includes(f.aspect) && !seen.includes(c.topic) && c.score >= (d.candidates[0]?.score ?? 1) * 0.35) seen.push(c.topic);
+    }
+    return seen;
+  }
+
+  private resolvePending(text: string, pending: NonNullable<Memory['pending']>, index: BaseIndex, lang: Lang): string | undefined {
+    const ordinal = /^(?:o |a |the |el |la |il |le )?(1|2|3|4|primeir|segund|terceir|first|second|third|primer|tercer|prim|second|terz|premi|deuxi|troisi)/.exec(fold(text));
+    if (ordinal) {
+      const k = ['1', 'primeir', 'first', 'primer', 'prim', 'premi'].includes(ordinal[1]!) ? 0 : ['2', 'segund', 'second', 'deuxi'].includes(ordinal[1]!) ? 1 : ordinal[1] === '4' ? 3 : 2;
+      return pending.options[k];
+    }
+    const r = readQuestion(text, lang, index, emptyMemory());
+    return pending.options.find((id) => r.topics.get(id)?.via === 'alias');
+  }
+
+  /** Follow-up questions the base can answer, starting with what was just discussed. */
+  private suggest(index: BaseIndex, lang: Lang, memory: Memory, used: string[], topic?: string): Answer['suggestions'] {
+    const seen = new Set([...memory.shown, ...used]);
+    const asksOf = (id: string) => index.factById.get(id)?.asks?.[lang]?.[0];
+    const near = index.facts.filter((f) => f.fact.topic === topic && !seen.has(f.fact.id)).flatMap((f) => (asksOf(f.fact.id) ? [{ text: asksOf(f.fact.id)!, fact: f.fact.id }] : []));
+    const starters = (this.base.starters?.[lang] ?? []).map((text) => ({ text }));
+    return [...near.slice(0, 2), ...starters].filter((s, i, all) => all.findIndex((o) => o.text === s.text) === i).slice(0, 3);
+  }
+
+  policy(id: string): Policy | undefined {
+    return this.base.policies?.find((p) => p.id === id);
+  }
+}
