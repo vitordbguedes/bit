@@ -1,6 +1,6 @@
 import { readAspects, whClass, type WhClass } from './aspects';
 import { salienceOf, vectorOf, type BaseIndex } from './index';
-import { STOP, editDistance, fold, tokenize, typoBudget, type Token } from './text';
+import { STOP, editDistance, fold, singular, tokenize, typoBudget, type Token } from './text';
 import type { Aspect, Lang, Memory } from './types';
 import { cosine, findWord } from './vectors';
 
@@ -42,13 +42,13 @@ const FOLLOW: Record<Lang, RegExp> = {
 };
 
 /** Does the sequence of name words appear in the question? Allows one typo per long word. */
-function findName(tokens: Token[], stems: string[], norms: string[], known: (norm: string) => boolean): number[] | undefined {
-  const n = stems.length;
+function findName(tokens: Token[], norms: string[], lang: Lang, known: (norm: string) => boolean): number[] | undefined {
+  const n = norms.length;
   if (!n) return undefined;
   for (let i = 0; i + n <= tokens.length; i++) {
-    const hit = stems.every((s, k) => {
+    const hit = norms.every((name, k) => {
       const t = tokens[i + k]!;
-      if (t.norm === norms[k] || (t.stem === s && s.length >= 4)) return true;
+      if (t.norm === name || singular(t.norm, lang) === singular(name, lang)) return true;
       const budget = typoBudget(norms[k]!.length);
       return budget > 0 && !known(t.norm) && editDistance(t.norm, norms[k]!, budget) <= budget;
     });
@@ -72,9 +72,9 @@ export function readQuestion(text: string, lang: Lang, index: BaseIndex, memory:
   const topicTokens = new Set<number>();
   for (const { topic, names } of index.topics) {
     names.forEach((name, i) => {
-      const hit = findName(tokens, name.stems, name.norms, known);
+      const hit = findName(tokens, name.norms, lang, known);
       if (!hit) return;
-      const strength = (i === 0 ? 1 : 0.92) * (name.stems.length === 1 && name.norms[0]!.length < 3 ? 0.8 : 1);
+      const strength = (i === 0 ? 1 : 0.92) * (name.norms.length === 1 && name.norms[0]!.length < 3 ? 0.8 : 1);
       topics.set(topic.id, { strength: Math.max(strength, topics.get(topic.id)?.strength ?? 0), via: 'alias' });
       hit.forEach((h) => topicTokens.add(h));
     });
@@ -82,8 +82,10 @@ export function readQuestion(text: string, lang: Lang, index: BaseIndex, memory:
 
   const { scores: aspects, used } = readAspects(tokens, lang, index.aspects);
   const folded = fold(text);
-  const contentCount = tokens.filter((t, i) => !STOP[lang].has(t.norm) && !topicTokens.has(i)).length;
+  const contentCount = tokens.filter((t, i) => !STOP[lang].has(t.norm) && !topicTokens.has(i) && !index.subject.has(t.norm) && !used.has(i)).length;
   const followUp = topics.size === 0 && memory.topics.length > 0 && (FOLLOW[lang].test(text.trim()) || contentCount <= 1 || (contentCount <= 2 && aspects.size > 0));
+  const { main } = index.base;
+  if (topics.size === 0 && main && contentCount === 0 && !followUp && tokens.some((t) => index.subject.has(t.norm))) topics.set(main, { strength: 1, via: 'alias' });
   if (topics.size === 0) for (const id of memory.topics) topics.set(id, { strength: followUp ? 0.85 : 0.3, via: 'context' });
 
   const terms = tokens.map((t, i): QueryTerm => {

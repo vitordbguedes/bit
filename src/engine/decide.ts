@@ -28,28 +28,31 @@ export interface EngineModel {
 
 const MAX_SENTENCES = 4;
 
+/**
+ * Which facts go into the answer. "What was the result?" asks for a list; "how much did
+ * reach grow?" asks for one fact, and anything else would be noise.
+ */
 function choose(r: Reading, index: BaseIndex, candidates: Candidate[]): string[] {
   const top = candidates[0];
   if (!top) return [];
-  const inTopic = candidates.filter((c) => c.topic === top.topic);
-  const overview = index.topicById.get(top.topic)?.overview ?? [];
-  const extra = r.terms.filter((t) => t.role === 'content' && t.salience >= 0.35);
+  const usable = (id: string) => !index.expired.has(id);
+  const inTopic = candidates.filter((c) => c.topic === top.topic && usable(c.fact));
+  const overview = (index.topicById.get(top.topic)?.overview ?? []).filter(usable);
+  const extra = r.terms.filter((t) => t.role === 'content' && t.salience >= 0.3);
   const known = (r.topics.get(top.topic)?.strength ?? 0) > 0.5;
   const asked: Aspect[] = [...r.aspects.keys()].filter((a) => a !== 'resumo');
 
-  let ids: string[];
-  if (known && overview.length && !extra.length && (!asked.length || r.aspects.has('resumo'))) {
-    ids = overview.slice(0, MAX_SENTENCES);
+  let ids: string[] = [top.fact];
+  if (known && !extra.length && !asked.length && overview.length) ids = overview.slice(0, MAX_SENTENCES);
+  else if (known && !extra.length && asked.length) {
+    const listed = inTopic.filter((c) => asked.includes(index.factById.get(c.fact)!.aspect));
+    if (listed.some((c) => c.fact === top.fact)) ids = listed.filter((c) => c.score >= top.score * 0.5).slice(0, 3).map((c) => c.fact);
   } else {
-    const wanted = new Set(asked);
-    const floor = top.score * 0.62;
-    ids = inTopic
-      .filter((c, i) => i === 0 || (c.score >= Math.max(0.35, floor) && (!wanted.size || wanted.has(index.factById.get(c.fact)!.aspect))))
-      .slice(0, 3)
-      .map((c) => c.fact);
+    const second = inTopic[1];
+    if (second && second.score >= top.score * 0.92 && (second.features['ask'] ?? 0) >= (top.features['ask'] ?? 0) * 0.95) ids.push(second.fact);
   }
   const order = new Map(index.facts.map((f, i) => [f.fact.id, i]));
-  return ids.filter((id) => order.has(id)).sort((a, b) => order.get(a)! - order.get(b)!);
+  return ids.sort((x, y) => order.get(x)! - order.get(y)!);
 }
 
 /** Links each word of the question to the word in the chosen evidence that covers it. */
@@ -90,7 +93,8 @@ export function decide(r: Reading, index: BaseIndex, model: EngineModel): Decisi
   const selected = choose(r, index, candidates);
   const terms = linkTerms(r, index, selected);
   const total = terms.reduce((s, t) => s + t.weight, 0);
-  const coverage = total ? terms.reduce((s, t) => s + t.weight * t.support, 0) / total : 0;
+  // Nothing left to explain: the question was only the subject ("who is Vitor?").
+  const coverage = total ? terms.reduce((s, t) => s + t.weight * t.support, 0) / total : top?.features['topic'] ? 1 : 0;
   const worst = terms.reduce((m, t) => Math.max(m, t.weight * (1 - t.support)), 0);
   const rival = candidates.find((c) => c.topic !== top?.topic)?.score ?? 0;
   const features = {

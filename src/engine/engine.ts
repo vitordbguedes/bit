@@ -1,5 +1,5 @@
 import { decide, domainFit, matchPolicy, type Decision, type EngineModel } from './decide';
-import { buildIndex, pick, type BaseIndex } from './index';
+import { buildIndex, pick, wording, type BaseIndex } from './index';
 import { MODEL } from './model';
 import { PHRASES, fill, looksLikeInjection, socialAct } from './phrases';
 import { readQuestion, type Reading } from './read';
@@ -164,6 +164,16 @@ export class Bit {
 
     const parts = this.split(asked, lang, index, state, reading);
     const decisions = parts.length > 1 ? parts.map((r) => decide(r, index, this.model)) : [decision];
+
+    const old = decisions.find((d) => d.confidence >= threshold && index.expired.has(d.candidates[0]?.fact ?? ''));
+    if (old) {
+      const fact = index.factById.get(old.candidates[0]!.fact)!;
+      const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(fact.validUntil!));
+      return {
+        answer: reply('handoff', [plain(say.expired, { date })], { confidence: old.confidence, expired: { fact: fact.id, date: fact.validUntil! }, trace: tracing(old) }),
+        memory: this.remember(state, [fact.topic], reading.aspects, []),
+      };
+    }
     const good = decisions.filter((d) => d.confidence >= threshold && d.selected.length > 0);
     lap('decide');
 
@@ -192,7 +202,7 @@ export class Bit {
     const top = reading.topics.get(decision.topic);
     if (decision.selected.length > 0 && top && top.strength >= 0.8) {
       const topic = index.topicById.get(decision.topic)!;
-      const facts = (topic.overview?.length ? topic.overview : decision.selected).filter((id) => index.factById.has(id)).slice(0, 2);
+      const facts = (topic.overview?.length ? topic.overview : decision.selected).filter((id) => !index.expired.has(id)).slice(0, 2);
       const terms = decision.missing.slice(0, 3).map((t) => `“${t}”`);
       const lead = terms.length ? say.partial : say.partialPlain;
       const list = terms.length > 1 ? `${terms.slice(0, -1).join(', ')} ${say.and} ${terms[terms.length - 1]}` : (terms[0] ?? '');
@@ -225,9 +235,10 @@ export class Bit {
     const sorted = [...ids].filter((id) => order.has(id)).sort((a, b) => order.get(a)! - order.get(b)!);
     const out = sorted.map((id): Sentence => {
       const f = index.factById.get(id)!;
-      return { text: pick(f.say ?? f.text, lang, index.textLang), facts: [id] };
+      return { text: wording(f, lang, index.textLang), facts: [id] };
     });
-    if (index.textLang !== lang && out.length) out.unshift({ text: PHRASES[lang].foreign, facts: [] });
+    const foreign = sorted.some((id) => !index.factById.get(id)!.say?.[lang] && !index.factById.get(id)!.text[lang]);
+    if (foreign) out.unshift({ text: PHRASES[lang].foreign, facts: [] });
     return out;
   }
 
@@ -281,7 +292,7 @@ export class Bit {
   private suggest(index: BaseIndex, lang: Lang, memory: Memory, used: string[], topic?: string): Answer['suggestions'] {
     const seen = new Set([...memory.shown, ...used]);
     const asksOf = (id: string) => index.factById.get(id)?.asks?.[lang]?.[0];
-    const near = index.facts.filter((f) => f.fact.topic === topic && !seen.has(f.fact.id)).flatMap((f) => (asksOf(f.fact.id) ? [{ text: asksOf(f.fact.id)!, fact: f.fact.id }] : []));
+    const near = index.facts.filter((f) => f.fact.topic === topic && !f.expired && !seen.has(f.fact.id)).flatMap((f) => (asksOf(f.fact.id) ? [{ text: asksOf(f.fact.id)!, fact: f.fact.id }] : []));
     const starters = (this.base.starters?.[lang] ?? []).map((text) => ({ text }));
     return [...near.slice(0, 2), ...starters].filter((s, i, all) => all.findIndex((o) => o.text === s.text) === i).slice(0, 3);
   }

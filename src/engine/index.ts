@@ -1,5 +1,5 @@
 import { STOP, tokenize, type Token } from './text';
-import type { Aspect, Base, Fact, Lang, Localized, Policy, Topic } from './types';
+import type { Aspect, Base, Fact, Lang, Localized, LocalizedList, Policy, Topic } from './types';
 import { findWord, type Vec, type VectorTable } from './vectors';
 
 /** Word of the base's own vocabulary. Facts and examples point to it by position. */
@@ -24,6 +24,8 @@ export interface IndexedFact {
   length: number;
   words: number[];
   asks: Phrase[];
+  /** Past its date: still found, so that Bit can say it is out of date, but never quoted. */
+  expired: boolean;
 }
 
 export interface IndexedPolicy {
@@ -33,8 +35,8 @@ export interface IndexedPolicy {
 
 export interface IndexedTopic {
   topic: Topic;
-  /** Each alias as a list of stems. */
-  names: { stems: string[]; norms: string[]; text: string }[];
+  /** Each name and alias, split into words. */
+  names: { norms: string[]; text: string }[];
 }
 
 export interface BaseIndex {
@@ -47,6 +49,7 @@ export interface BaseIndex {
   topics: IndexedTopic[];
   topicById: Map<string, Topic>;
   factById: Map<string, Fact>;
+  expired: ReadonlySet<string>;
   aspects: ReadonlySet<Aspect>;
   vocab: VocabWord[];
   vocabByNorm: Map<string, number>;
@@ -55,6 +58,11 @@ export interface BaseIndex {
   averageLength: number;
   subject: Set<string>;
   tables: VectorTable[];
+}
+
+/** The words Bit uses for a fact: the short version if there is one, otherwise the passage itself. */
+export function wording(fact: Fact, lang: Lang, textLang: Lang): string {
+  return fact.say?.[lang] ?? fact.text[lang] ?? fact.say?.[textLang] ?? pick(fact.text, textLang);
 }
 
 export function pick(text: Localized | undefined, lang: Lang, textLang?: Lang): string {
@@ -108,14 +116,16 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
     return id;
   };
 
-  const content = (text: string): Token[] => tokenize(text, textLang).filter((t) => !STOP[textLang].has(t.norm));
-  const phrase = (text: string): Phrase => ({ text, ids: content(text).map(learn) });
+  const content = (text: string, l: Lang = textLang): Token[] => tokenize(text, l).filter((t) => !STOP[l].has(t.norm));
+  const phrase = (text: string, l: Lang = textLang): Phrase => ({ text, ids: content(text, l).map(learn) });
+  /** Examples in the language of the question come first; the ones in the text's language still help. */
+  const examples = (asks: LocalizedList | undefined): Phrase[] =>
+    [...new Set([lang, textLang])].flatMap((l) => (asks?.[l] ?? []).map((a) => phrase(a, l)));
 
   const topicById = new Map(base.topics.map((t) => [t.id, t]));
   const day = today.toISOString().slice(0, 10);
-  const live = base.facts.filter((f) => !f.validUntil || f.validUntil >= day);
 
-  const facts = live.map((fact): IndexedFact => {
+  const facts = base.facts.map((fact): IndexedFact => {
     const topic = topicById.get(fact.topic);
     const terms = new Map<string, number>();
     const words = new Set<number>();
@@ -129,11 +139,11 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
       }
     };
     add(pick(fact.text, textLang), FIELD.text, true);
-    if (fact.say) add(pick(fact.say, textLang), FIELD.say, true);
+    if (fact.say?.[textLang]) add(fact.say[textLang], FIELD.say, true);
     if (topic) add([pick(topic.name, textLang), ...(topic.aliases?.[textLang] ?? [])].join(' '), FIELD.topic / 2, false);
     const asks = fact.asks?.[textLang] ?? [];
     for (const a of asks) add(a, FIELD.ask / Math.max(1, asks.length), false);
-    return { fact, lang: textLang, terms, length, words: [...words], asks: asks.map(phrase) };
+    return { fact, lang: textLang, terms, length, words: [...words], asks: examples(fact.asks), expired: fact.validUntil !== undefined && fact.validUntil < day };
   });
 
   const df = new Map<string, number>();
@@ -146,7 +156,7 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
       topic,
       names: texts.map((text) => {
         const ts = tokenize(text, textLang).filter((t) => !STOP[textLang].has(t.norm) || text.split(' ').length === 1);
-        return { text, stems: ts.map((t) => t.stem), norms: ts.map((t) => t.norm) };
+        return { text, norms: ts.map((t) => t.norm) };
       }),
     };
   });
@@ -156,10 +166,11 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
     lang,
     textLang,
     facts,
-    policies: (base.policies ?? []).map((policy) => ({ policy, asks: (policy.asks[textLang] ?? []).map(phrase) })),
+    policies: (base.policies ?? []).map((policy) => ({ policy, asks: examples(policy.asks) })),
     topics,
     topicById,
-    factById: new Map(live.map((f) => [f.id, f])),
+    factById: new Map(base.facts.map((f) => [f.id, f])),
+    expired: new Set(facts.filter((f) => f.expired).map((f) => f.fact.id)),
     aspects: new Set(facts.map((f) => f.fact.aspect)),
     vocab,
     vocabByNorm,

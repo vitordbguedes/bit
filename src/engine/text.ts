@@ -23,20 +23,44 @@ export interface Token {
   number?: number;
 }
 
+/** Chat shorthand, written out before anything else looks at the word. */
+const SHORT: Partial<Record<Lang, Record<string, string>>> = {
+  pt: {
+    vc: 'voce', vcs: 'voces', cê: 'voce', ce: 'voce', q: 'que', oq: 'que', pq: 'porque', qdo: 'quando', qnd: 'quando', qto: 'quanto', qnt: 'quanto', ql: 'qual', qual: 'qual', qlqr: 'qualquer',
+    tb: 'tambem', tbm: 'tambem', dps: 'depois', hj: 'hoje', msg: 'mensagem', cmg: 'comigo', ctt: 'contato', tel: 'telefone', cel: 'celular', pgto: 'pagamento', exp: 'experiencia', facul: 'faculdade',
+    ta: 'esta', to: 'estou', tao: 'estao', kd: 'cade', mto: 'muito', mt: 'muito', n: 'nao', nn: 'nao', p: 'para', td: 'tudo', add: 'adicionar', fds: 'fim',
+  },
+  en: { u: 'you', ur: 'your', pls: 'please', msg: 'message', acct: 'account', govt: 'government', info: 'information', asap: 'now' },
+  es: { q: 'que', xq: 'porque', pq: 'porque', tmb: 'tambien', tel: 'telefono' },
+  it: { nn: 'non', cmq: 'comunque', xke: 'perche', tel: 'telefono' },
+  fr: { c: 'ce', pk: 'pourquoi', bcp: 'beaucoup', tel: 'telephone', rdv: 'rendez-vous' },
+};
+
+/** Number and gender only: "tabelas" and "tabela" are the same name, "franca" and "frances" are not. */
+export function singular(word: string, lang: Lang): string {
+  if (word.length < 4) return word;
+  if (lang === 'pt') return word.replace(/oes$/, 'ao').replace(/ais$/, 'al').replace(/([rz])es$/, '$1').replace(/ns$/, 'm').replace(/s$/, '');
+  if (lang === 'es') return word.replace(/iones$/, 'ion').replace(/([rlndz])es$/, '$1').replace(/s$/, '');
+  if (lang === 'it') return word.replace(/[aeio]$/, '');
+  return word.replace(/ies$/, 'y').replace(/([sxz]|ch|sh)es$/, '$1').replace(/s$/, '');
+}
+
 const GLUE = /\b(e|t|x|wi)[-\u2011](?=[\p{L}])/giu;
 
 /**
  * Splits text into words, keeping positions so that the interface can point at them.
  * Elisions (l'agence, dell'anno) are split; "e-mail" is kept as one word.
  */
-export function tokenize(text: string, lang: Lang): Token[] {
+export function tokenize(input: string, lang: Lang): Token[] {
+  const text = input.normalize('NFC');
   const joined = text.replace(GLUE, (m, a: string) => a + '\u2060'.repeat(m.length - a.length));
   const out: Token[] = [];
   for (const m of joined.matchAll(/[\p{L}\p{N}\u2060]+(?:[.,][\p{N}]+)*(?:%|\u00ba|\u00aa)?/gu)) {
     const start = m.index;
     const end = start + m[0].length;
     const raw = text.slice(start, end);
-    const norm = fold(m[0].replace(/\u2060/g, ''));
+    const typed = fold(m[0].replace(/\u2060/g, ''));
+    const norm = SHORT[lang]?.[typed] ?? typed;
     if (!norm) continue;
     const number = parseNumber(norm, lang);
     out.push({ raw, norm, stem: number === undefined ? stem(norm, lang) : norm, start, end, ...(number === undefined ? {} : { number }) });

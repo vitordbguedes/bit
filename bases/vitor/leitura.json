@@ -1,0 +1,3963 @@
+{
+  "version": 1,
+  "topics": {
+    "perfil": {
+      "name": {
+        "pt": "Vitor Guedes",
+        "en": "Vitor Guedes",
+        "es": "Vitor Guedes",
+        "it": "Vitor Guedes",
+        "fr": "Vitor Guedes"
+      },
+      "aliases": {
+        "pt": [
+          "perfil",
+          "trajetória",
+          "carreira",
+          "currículo",
+          "candidato"
+        ],
+        "en": [
+          "profile",
+          "career",
+          "background",
+          "resume",
+          "candidate"
+        ],
+        "es": [
+          "perfil",
+          "trayectoria",
+          "carrera",
+          "currículum",
+          "candidato"
+        ],
+        "it": [
+          "profilo",
+          "percorso",
+          "carriera",
+          "curriculum",
+          "candidato"
+        ],
+        "fr": [
+          "profil",
+          "parcours",
+          "carrière",
+          "cv",
+          "candidat"
+        ]
+      },
+      "overview": [
+        "perfil.resumo.atuacao",
+        "perfil.resumo.tese",
+        "perfil.contexto.hoje"
+      ]
+    },
+    "smart-fit": {
+      "name": {
+        "pt": "Smart Fit × Olimpíadas de Paris 2024",
+        "en": "Smart Fit × Paris 2024 Olympics",
+        "es": "Smart Fit × Juegos de París 2024",
+        "it": "Smart Fit × Olimpiadi di Parigi 2024",
+        "fr": "Smart Fit × Jeux de Paris 2024"
+      },
+      "aliases": {
+        "pt": [
+          "smart fit",
+          "smartfit",
+          "olimpíadas",
+          "paris 2024"
+        ],
+        "en": [
+          "smart fit",
+          "smartfit",
+          "olympics",
+          "paris 2024"
+        ],
+        "es": [
+          "smart fit",
+          "smartfit",
+          "olimpiadas",
+          "juegos olímpicos",
+          "parís 2024"
+        ],
+        "it": [
+          "smart fit",
+          "smartfit",
+          "olimpiadi",
+          "parigi 2024"
+        ],
+        "fr": [
+          "smart fit",
+          "smartfit",
+          "jeux olympiques",
+          "paris 2024"
+        ]
+      },
+      "overview": [
+        "smart-fit.contexto.situacao",
+        "smart-fit.contexto.causa",
+        "smart-fit.acao.quatro-frentes",
+        "smart-fit.resultado.detracao"
+      ]
+    },
+    "refresh-de-marca": {
+      "name": {
+        "pt": "Refresh de marca e rotina de dados",
+        "en": "Brand refresh and data routine",
+        "es": "Refresh de marca y rutina de datos",
+        "it": "Refresh del marchio e routine dei dati",
+        "fr": "Refresh de marque et routine de données"
+      },
+      "aliases": {
+        "pt": [
+          "refresh",
+          "refresh de marca",
+          "rebranding",
+          "conta da camila"
+        ],
+        "en": [
+          "refresh",
+          "brand refresh",
+          "rebranding",
+          "camila account"
+        ],
+        "es": [
+          "refresh",
+          "refresh de marca",
+          "rebranding",
+          "cuenta de camila"
+        ],
+        "it": [
+          "refresh",
+          "refresh del marchio",
+          "rebranding",
+          "account di camila"
+        ],
+        "fr": [
+          "refresh",
+          "refresh de marque",
+          "rebranding",
+          "compte de camila"
+        ]
+      },
+      "overview": [
+        "refresh-de-marca.contexto.queda",
+        "refresh-de-marca.acao.expressao-visual",
+        "refresh-de-marca.resultado.alcance",
+        "refresh-de-marca.resultado.interacoes"
+      ]
+    },
+    "mcdonalds-grammys": {
+      "name": {
+        "pt": "McDonald's × Sabrina Carpenter × GRAMMYs",
+        "en": "McDonald's × Sabrina Carpenter × GRAMMYs",
+        "es": "McDonald's × Sabrina Carpenter × GRAMMYs",
+        "it": "McDonald's × Sabrina Carpenter × GRAMMYs",
+        "fr": "McDonald's × Sabrina Carpenter × GRAMMYs"
+      },
+      "aliases": {
+        "pt": [
+          "mcdonalds",
+          "mcdonald's",
+          "mequi",
+          "sabrina carpenter",
+          "sabrina",
+          "grammy",
+          "grammys",
+          "trendjacking"
+        ],
+        "en": [
+          "mcdonalds",
+          "mcdonald's",
+          "sabrina carpenter",
+          "sabrina",
+          "grammy",
+          "grammys",
+          "trendjacking"
+        ],
+        "es": [
+          "mcdonalds",
+          "mcdonald's",
+          "sabrina carpenter",
+          "sabrina",
+          "grammy",
+          "grammys",
+          "trendjacking"
+        ],
+        "it": [
+          "mcdonalds",
+          "mcdonald's",
+          "sabrina carpenter",
+          "sabrina",
+          "grammy",
+          "grammys",
+          "trendjacking"
+        ],
+        "fr": [
+          "mcdonalds",
+          "mcdonald's",
+          "mcdo",
+          "sabrina carpenter",
+          "sabrina",
+          "grammy",
+          "grammys",
+          "trendjacking"
+        ]
+      },
+      "overview": [
+        "mcdonalds-grammys.contexto.janela",
+        "mcdonalds-grammys.papel.fora-do-escopo",
+        "mcdonalds-grammys.acao.tres-caminhos",
+        "mcdonalds-grammys.resultado.aprovacao"
+      ]
+    },
+    "campanha-internacional": {
+      "name": {
+        "pt": "Campanha internacional",
+        "en": "International campaign",
+        "es": "Campaña internacional",
+        "it": "Campagna internazionale",
+        "fr": "Campagne internationale"
+      },
+      "aliases": {
+        "pt": [
+          "campanha internacional",
+          "campanha em inglês",
+          "go-live"
+        ],
+        "en": [
+          "international campaign",
+          "campaign in english",
+          "go-live"
+        ],
+        "es": [
+          "campaña internacional",
+          "campaña en inglés",
+          "go-live"
+        ],
+        "it": [
+          "campagna internazionale",
+          "campagna in inglese",
+          "go-live"
+        ],
+        "fr": [
+          "campagne internationale",
+          "campagne en anglais",
+          "go-live"
+        ]
+      },
+      "overview": [
+        "campanha-internacional.contexto.idioma",
+        "campanha-internacional.acao.adaptacao",
+        "campanha-internacional.resultado.prazo",
+        "campanha-internacional.acao.checklist"
+      ]
+    },
+    "premio-prisma": {
+      "name": {
+        "pt": "Prêmio Prisma",
+        "en": "Prisma Award",
+        "es": "Premio Prisma",
+        "it": "Premio Prisma",
+        "fr": "Prix Prisma"
+      },
+      "aliases": {
+        "pt": [
+          "prisma",
+          "premio prisma",
+          "prêmio"
+        ],
+        "en": [
+          "prisma",
+          "prisma award",
+          "premio prisma",
+          "award"
+        ],
+        "es": [
+          "prisma",
+          "premio prisma",
+          "premio"
+        ],
+        "it": [
+          "prisma",
+          "premio prisma",
+          "premio"
+        ],
+        "fr": [
+          "prisma",
+          "prix prisma",
+          "premio prisma",
+          "prix"
+        ]
+      },
+      "overview": [
+        "premio-prisma.contexto.primeira-edicao",
+        "premio-prisma.papel.convidados",
+        "premio-prisma.resultado.convidados"
+      ]
+    },
+    "camila": {
+      "name": {
+        "pt": "Camila",
+        "en": "Camila",
+        "es": "Camila",
+        "it": "Camila",
+        "fr": "Camila"
+      },
+      "aliases": {
+        "pt": [
+          "agência atual",
+          "emprego atual",
+          "cargo atual"
+        ],
+        "en": [
+          "current agency",
+          "current role",
+          "current employer"
+        ],
+        "es": [
+          "agencia actual",
+          "puesto actual"
+        ],
+        "it": [
+          "agenzia attuale",
+          "ruolo attuale"
+        ],
+        "fr": [
+          "agence actuelle",
+          "poste actuel"
+        ]
+      },
+      "overview": [
+        "camila.periodo.inicio",
+        "camila.papel.contas",
+        "camila.resultado.ativos"
+      ]
+    },
+    "elife": {
+      "name": {
+        "pt": "Elife",
+        "en": "Elife",
+        "es": "Elife",
+        "it": "Elife",
+        "fr": "Elife"
+      },
+      "aliases": {
+        "pt": [
+          "elife",
+          "e-life",
+          "estágio de crm"
+        ],
+        "en": [
+          "elife",
+          "e-life",
+          "crm internship"
+        ],
+        "es": [
+          "elife",
+          "pasantía de crm"
+        ],
+        "it": [
+          "elife",
+          "stage crm"
+        ],
+        "fr": [
+          "elife",
+          "stage crm"
+        ]
+      },
+      "overview": [
+        "elife.periodo.estagio",
+        "elife.papel.marcas"
+      ]
+    },
+    "hoom": {
+      "name": {
+        "pt": "Agência Hoom Interativa",
+        "en": "Hoom Interativa agency",
+        "es": "Agencia Hoom Interativa",
+        "it": "Agenzia Hoom Interativa",
+        "fr": "Agence Hoom Interativa"
+      },
+      "aliases": {
+        "pt": [
+          "hoom",
+          "hoom interativa"
+        ],
+        "en": [
+          "hoom",
+          "hoom interativa"
+        ],
+        "es": [
+          "hoom",
+          "hoom interativa"
+        ],
+        "it": [
+          "hoom",
+          "hoom interativa"
+        ],
+        "fr": [
+          "hoom",
+          "hoom interativa"
+        ]
+      },
+      "overview": [
+        "hoom.periodo.estagio",
+        "hoom.papel.coordenacao"
+      ]
+    },
+    "farol": {
+      "name": {
+        "pt": "Agência Farol",
+        "en": "Farol agency",
+        "es": "Agencia Farol",
+        "it": "Agenzia Farol",
+        "fr": "Agence Farol"
+      },
+      "aliases": {
+        "pt": [
+          "farol",
+          "agência própria",
+          "agência que ele fundou"
+        ],
+        "en": [
+          "farol",
+          "his own agency",
+          "agencia farol"
+        ],
+        "es": [
+          "farol",
+          "agencia propia"
+        ],
+        "it": [
+          "farol",
+          "agenzia propria"
+        ],
+        "fr": [
+          "farol",
+          "sa propre agence"
+        ]
+      },
+      "overview": [
+        "farol.papel.lideranca",
+        "farol.resultado.clientes"
+      ]
+    },
+    "galaxia": {
+      "name": {
+        "pt": "Galáxia Comunicação",
+        "en": "Galáxia Comunicação",
+        "es": "Galáxia Comunicação",
+        "it": "Galáxia Comunicação",
+        "fr": "Galáxia Comunicação"
+      },
+      "aliases": {
+        "pt": [
+          "galáxia",
+          "galaxia comunicação"
+        ],
+        "en": [
+          "galaxia",
+          "galaxy"
+        ],
+        "es": [
+          "galaxia"
+        ],
+        "it": [
+          "galaxia"
+        ],
+        "fr": [
+          "galaxia",
+          "galaxie"
+        ]
+      },
+      "overview": [
+        "galaxia.papel.producao"
+      ]
+    },
+    "formacao": {
+      "name": {
+        "pt": "Formação",
+        "en": "Education",
+        "es": "Formación",
+        "it": "Formazione",
+        "fr": "Formation"
+      },
+      "aliases": {
+        "pt": [
+          "faculdade",
+          "graduação",
+          "universidade",
+          "diploma",
+          "unijorge",
+          "estudos",
+          "tcc"
+        ],
+        "en": [
+          "college",
+          "degree",
+          "university",
+          "diploma",
+          "unijorge",
+          "studies",
+          "thesis"
+        ],
+        "es": [
+          "carrera universitaria",
+          "universidad",
+          "título",
+          "unijorge",
+          "estudios",
+          "tesis"
+        ],
+        "it": [
+          "università",
+          "laurea",
+          "diploma",
+          "unijorge",
+          "studi",
+          "tesi"
+        ],
+        "fr": [
+          "université",
+          "diplôme",
+          "licence",
+          "unijorge",
+          "études",
+          "mémoire"
+        ]
+      },
+      "overview": [
+        "formacao.resumo.curso",
+        "formacao.resultado.tcc"
+      ]
+    },
+    "idiomas": {
+      "name": {
+        "pt": "Idiomas",
+        "en": "Languages",
+        "es": "Idiomas",
+        "it": "Lingue",
+        "fr": "Langues"
+      },
+      "aliases": {
+        "pt": [
+          "línguas",
+          "inglês",
+          "espanhol",
+          "francês",
+          "italiano"
+        ],
+        "en": [
+          "english",
+          "spanish",
+          "french",
+          "italian"
+        ],
+        "es": [
+          "lenguas",
+          "inglés",
+          "español",
+          "francés",
+          "italiano"
+        ],
+        "it": [
+          "inglese",
+          "spagnolo",
+          "francese",
+          "italiano"
+        ],
+        "fr": [
+          "anglais",
+          "espagnol",
+          "français",
+          "italien"
+        ]
+      },
+      "overview": [
+        "idiomas.resumo.niveis"
+      ]
+    },
+    "competencias": {
+      "name": {
+        "pt": "Competências",
+        "en": "Skills",
+        "es": "Competencias",
+        "it": "Competenze",
+        "fr": "Compétences"
+      },
+      "aliases": {
+        "pt": [
+          "competências",
+          "habilidades",
+          "skills",
+          "ferramentas",
+          "hard skills"
+        ],
+        "en": [
+          "skills",
+          "abilities",
+          "tools",
+          "hard skills",
+          "competencies"
+        ],
+        "es": [
+          "habilidades",
+          "herramientas",
+          "skills"
+        ],
+        "it": [
+          "abilità",
+          "strumenti",
+          "skills"
+        ],
+        "fr": [
+          "outils",
+          "skills",
+          "savoir-faire"
+        ]
+      },
+      "overview": [
+        "competencias.resumo.estrategia",
+        "competencias.ferramenta.dados",
+        "competencias.ferramenta.ia",
+        "competencias.resumo.operacoes"
+      ]
+    },
+    "metodo": {
+      "name": {
+        "pt": "Como Vitor trabalha",
+        "en": "How Vitor works",
+        "es": "Cómo trabaja Vitor",
+        "it": "Come lavora Vitor",
+        "fr": "Comment travaille Vitor"
+      },
+      "aliases": {
+        "pt": [
+          "método",
+          "metodologia",
+          "jeito de trabalhar",
+          "forma de trabalhar"
+        ],
+        "en": [
+          "method",
+          "methodology",
+          "way of working",
+          "work style"
+        ],
+        "es": [
+          "método",
+          "metodología",
+          "forma de trabajar"
+        ],
+        "it": [
+          "metodo",
+          "metodologia",
+          "modo di lavorare"
+        ],
+        "fr": [
+          "méthode",
+          "méthodologie",
+          "façon de travailler"
+        ]
+      },
+      "overview": [
+        "metodo.resumo.habitos",
+        "metodo.resumo.ia"
+      ]
+    },
+    "contraprova": {
+      "name": {
+        "pt": "Contraprova",
+        "en": "Contraprova",
+        "es": "Contraprova",
+        "it": "Contraprova",
+        "fr": "Contraprova"
+      },
+      "aliases": {
+        "pt": [
+          "contraprova",
+          "contra prova"
+        ],
+        "en": [
+          "contraprova"
+        ],
+        "es": [
+          "contraprova",
+          "contraprueba"
+        ],
+        "it": [
+          "contraprova",
+          "controprova"
+        ],
+        "fr": [
+          "contraprova",
+          "contre-preuve"
+        ]
+      },
+      "overview": [
+        "contraprova.resumo.produto",
+        "contraprova.contexto.dados"
+      ]
+    },
+    "projeto-ant": {
+      "name": {
+        "pt": "Projeto ANT",
+        "en": "Projeto ANT",
+        "es": "Projeto ANT",
+        "it": "Projeto ANT",
+        "fr": "Projeto ANT"
+      },
+      "aliases": {
+        "pt": [
+          "ant",
+          "projeto ant",
+          "align",
+          "nest",
+          "trust"
+        ],
+        "en": [
+          "ant",
+          "ant project",
+          "align",
+          "nest",
+          "trust"
+        ],
+        "es": [
+          "ant",
+          "proyecto ant",
+          "align",
+          "nest",
+          "trust"
+        ],
+        "it": [
+          "ant",
+          "progetto ant",
+          "align",
+          "nest",
+          "trust"
+        ],
+        "fr": [
+          "ant",
+          "projet ant",
+          "align",
+          "nest",
+          "trust"
+        ]
+      },
+      "overview": [
+        "projeto-ant.resumo.produto",
+        "projeto-ant.limite.estado"
+      ]
+    },
+    "pulse": {
+      "name": {
+        "pt": "Pulse",
+        "en": "Pulse",
+        "es": "Pulse",
+        "it": "Pulse",
+        "fr": "Pulse"
+      },
+      "aliases": {
+        "pt": [
+          "pulse",
+          "relatório de segunda-feira"
+        ],
+        "en": [
+          "pulse",
+          "monday report"
+        ],
+        "es": [
+          "pulse",
+          "informe del lunes"
+        ],
+        "it": [
+          "pulse",
+          "report del lunedì"
+        ],
+        "fr": [
+          "pulse",
+          "rapport du lundi"
+        ]
+      },
+      "overview": [
+        "pulse.resumo.produto",
+        "pulse.limite.dados"
+      ]
+    },
+    "comer-fora-ia": {
+      "name": {
+        "pt": "A mesa compartilhada",
+        "en": "A mesa compartilhada",
+        "es": "A mesa compartilhada",
+        "it": "A mesa compartilhada",
+        "fr": "A mesa compartilhada"
+      },
+      "aliases": {
+        "pt": [
+          "mesa compartilhada",
+          "comer fora",
+          "ifood",
+          "pedido em grupo"
+        ],
+        "en": [
+          "mesa compartilhada",
+          "shared table",
+          "comer fora",
+          "ifood",
+          "group order"
+        ],
+        "es": [
+          "mesa compartilhada",
+          "mesa compartida",
+          "comer fora",
+          "ifood",
+          "pedido en grupo"
+        ],
+        "it": [
+          "mesa compartilhada",
+          "tavolo condiviso",
+          "comer fora",
+          "ifood",
+          "ordine di gruppo"
+        ],
+        "fr": [
+          "mesa compartilhada",
+          "table partagée",
+          "comer fora",
+          "ifood",
+          "commande de groupe"
+        ]
+      },
+      "overview": [
+        "comer-fora-ia.resumo.produto",
+        "comer-fora-ia.acao.regras",
+        "comer-fora-ia.limite.independente"
+      ]
+    },
+    "isca": {
+      "name": {
+        "pt": "Isca",
+        "en": "Isca",
+        "es": "Isca",
+        "it": "Isca",
+        "fr": "Isca"
+      },
+      "aliases": {
+        "pt": [
+          "isca",
+          "golpe",
+          "phishing"
+        ],
+        "en": [
+          "isca",
+          "scam",
+          "phishing"
+        ],
+        "es": [
+          "isca",
+          "estafa",
+          "phishing"
+        ],
+        "it": [
+          "isca",
+          "truffa",
+          "phishing"
+        ],
+        "fr": [
+          "isca",
+          "arnaque",
+          "phishing"
+        ]
+      },
+      "overview": [
+        "isca.resumo.produto"
+      ]
+    },
+    "quiz-de-capsulas": {
+      "name": {
+        "pt": "Quiz de Cápsulas",
+        "en": "Quiz de Cápsulas",
+        "es": "Quiz de Cápsulas",
+        "it": "Quiz de Cápsulas",
+        "fr": "Quiz de Cápsulas"
+      },
+      "aliases": {
+        "pt": [
+          "quiz",
+          "cápsulas",
+          "quiz de cápsulas",
+          "café"
+        ],
+        "en": [
+          "quiz",
+          "capsules",
+          "capsule quiz",
+          "coffee"
+        ],
+        "es": [
+          "quiz",
+          "cápsulas",
+          "café"
+        ],
+        "it": [
+          "quiz",
+          "capsule",
+          "caffè"
+        ],
+        "fr": [
+          "quiz",
+          "capsules",
+          "café"
+        ]
+      },
+      "overview": [
+        "quiz-de-capsulas.resumo.produto",
+        "quiz-de-capsulas.limite.marca"
+      ]
+    },
+    "flights": {
+      "name": {
+        "pt": "FlightS",
+        "en": "FlightS",
+        "es": "FlightS",
+        "it": "FlightS",
+        "fr": "FlightS"
+      },
+      "aliases": {
+        "pt": [
+          "flights",
+          "flight",
+          "passagem aérea",
+          "passagens",
+          "tarifa aérea",
+          "voo"
+        ],
+        "en": [
+          "flights",
+          "flight",
+          "airfare",
+          "plane ticket"
+        ],
+        "es": [
+          "flights",
+          "flight",
+          "pasajes",
+          "vuelo",
+          "tarifa aérea"
+        ],
+        "it": [
+          "flights",
+          "flight",
+          "biglietto aereo",
+          "volo",
+          "tariffa aerea"
+        ],
+        "fr": [
+          "flights",
+          "flight",
+          "billet d'avion",
+          "vol",
+          "tarif aérien"
+        ]
+      },
+      "overview": [
+        "flights.resumo.produto",
+        "flights.contexto.origem"
+      ]
+    },
+    "bit": {
+      "name": {
+        "pt": "Bit",
+        "en": "Bit",
+        "es": "Bit",
+        "it": "Bit",
+        "fr": "Bit"
+      },
+      "aliases": {
+        "pt": [
+          "bit",
+          "assistente do portfólio"
+        ],
+        "en": [
+          "bit",
+          "portfolio assistant"
+        ],
+        "es": [
+          "bit",
+          "asistente del portafolio"
+        ],
+        "it": [
+          "bit",
+          "assistente del portfolio"
+        ],
+        "fr": [
+          "bit",
+          "assistant du portfolio"
+        ]
+      },
+      "overview": [
+        "bit.resumo.produto"
+      ]
+    },
+    "criativa": {
+      "name": {
+        "pt": "crIAtiva",
+        "en": "crIAtiva",
+        "es": "crIAtiva",
+        "it": "crIAtiva",
+        "fr": "crIAtiva"
+      },
+      "aliases": {
+        "pt": [
+          "criativa",
+          "refs",
+          "plataforma de referências",
+          "referências criativas",
+          "referências visuais"
+        ],
+        "en": [
+          "criativa",
+          "refs",
+          "reference platform",
+          "creative references",
+          "visual references"
+        ],
+        "es": [
+          "criativa",
+          "creativa",
+          "refs",
+          "referencias visuales"
+        ],
+        "it": [
+          "criativa",
+          "creativa",
+          "refs",
+          "riferimenti visivi"
+        ],
+        "fr": [
+          "criativa",
+          "créative",
+          "refs",
+          "références visuelles"
+        ]
+      },
+      "overview": [
+        "criativa.resumo.produto"
+      ]
+    },
+    "contato": {
+      "name": {
+        "pt": "Contato",
+        "en": "Contact",
+        "es": "Contacto",
+        "it": "Contatti",
+        "fr": "Contact"
+      },
+      "aliases": {
+        "pt": [
+          "contato",
+          "email",
+          "e-mail",
+          "whatsapp",
+          "linkedin",
+          "telefone",
+          "github"
+        ],
+        "en": [
+          "contact",
+          "email",
+          "e-mail",
+          "whatsapp",
+          "linkedin",
+          "phone",
+          "github"
+        ],
+        "es": [
+          "contacto",
+          "correo",
+          "email",
+          "whatsapp",
+          "linkedin",
+          "teléfono",
+          "github"
+        ],
+        "it": [
+          "contatto",
+          "email",
+          "e-mail",
+          "whatsapp",
+          "linkedin",
+          "telefono",
+          "github"
+        ],
+        "fr": [
+          "contact",
+          "email",
+          "e-mail",
+          "mail",
+          "whatsapp",
+          "linkedin",
+          "téléphone",
+          "github"
+        ]
+      },
+      "overview": [
+        "contato.contato.email",
+        "contato.contato.whatsapp",
+        "contato.contato.linkedin"
+      ]
+    }
+  },
+  "facts": {
+    "perfil.resumo.atuacao": {
+      "say": {
+        "en": "Vitor Guedes is a marketing professional who works with MarTech, brand strategy, operations and AI products.",
+        "es": "Vitor Guedes es profesional de marketing y trabaja con MarTech, brand strategy, operaciones y producto con IA.",
+        "it": "Vitor Guedes è un professionista del marketing e lavora con MarTech, brand strategy, operations e prodotti con l'IA.",
+        "fr": "Vitor Guedes est un professionnel du marketing et travaille en MarTech, brand strategy, opérations et produits avec l'IA."
+      },
+      "asks": {
+        "pt": [
+          "quem é o Vitor?",
+          "me fala sobre o Vitor",
+          "qual é o perfil profissional dele?",
+          "com o que ele trabalha?",
+          "qual é a área dele?"
+        ],
+        "en": [
+          "who is Vitor?",
+          "tell me about Vitor",
+          "what is his professional profile?",
+          "what does he work with?",
+          "what is his field?"
+        ],
+        "es": [
+          "¿quién es Vitor?",
+          "háblame de Vitor",
+          "¿cuál es su perfil profesional?",
+          "¿a qué se dedica?"
+        ],
+        "it": [
+          "chi è Vitor?",
+          "parlami di Vitor",
+          "qual è il suo profilo professionale?",
+          "di che cosa si occupa?"
+        ],
+        "fr": [
+          "qui est Vitor ?",
+          "parle-moi de Vitor",
+          "quel est son profil professionnel ?",
+          "dans quel domaine travaille-t-il ?"
+        ]
+      }
+    },
+    "perfil.resumo.tese": {
+      "say": {
+        "pt": "Ele transforma dados de clientes em decisões de negócio e constrói com IA as ferramentas que faltam.",
+        "en": "He turns customer data into business decisions and builds the missing tools with AI.",
+        "es": "Convierte datos de clientes en decisiones de negocio y construye con IA las herramientas que faltan.",
+        "it": "Trasforma i dati dei clienti in decisioni di business e costruisce con l'IA gli strumenti che mancano.",
+        "fr": "Il transforme les données clients en décisions business et construit avec l'IA les outils qui manquent."
+      },
+      "asks": {
+        "pt": [
+          "por que contratar o Vitor?",
+          "qual é o diferencial dele?",
+          "quais são os pontos fortes dele?",
+          "o que ele entrega de valor?"
+        ],
+        "en": [
+          "why hire Vitor?",
+          "what sets him apart?",
+          "what are his strengths?",
+          "what value does he bring?"
+        ],
+        "es": [
+          "¿por qué contratar a Vitor?",
+          "¿qué lo diferencia?",
+          "¿cuáles son sus puntos fuertes?"
+        ],
+        "it": [
+          "perché assumere Vitor?",
+          "che cosa lo distingue?",
+          "quali sono i suoi punti di forza?"
+        ],
+        "fr": [
+          "pourquoi embaucher Vitor ?",
+          "qu'est-ce qui le distingue ?",
+          "quels sont ses points forts ?"
+        ]
+      }
+    },
+    "perfil.contexto.hoje": {
+      "say": {
+        "en": "Since July 2026, he has been responsible for three accounts at Camila, in brand strategy, client service and planning.",
+        "es": "Desde julio de 2026 responde por tres cuentas en Camila, en brand strategy, atención al cliente y planificación.",
+        "it": "Da luglio 2026 segue tre clienti in Camila, tra brand strategy, account e pianificazione.",
+        "fr": "Depuis juillet 2026, il est responsable de trois comptes chez Camila, en brand strategy, relation client et planning."
+      },
+      "asks": {
+        "pt": [
+          "o que ele faz hoje?",
+          "onde ele trabalha?",
+          "qual é o emprego atual dele?",
+          "ele está trabalhando agora?"
+        ],
+        "en": [
+          "what does he do today?",
+          "where does he work?",
+          "what is his current job?",
+          "is he working now?"
+        ],
+        "es": [
+          "¿qué hace hoy?",
+          "¿dónde trabaja?",
+          "¿cuál es su trabajo actual?"
+        ],
+        "it": [
+          "che cosa fa oggi?",
+          "dove lavora?",
+          "qual è il suo lavoro attuale?"
+        ],
+        "fr": [
+          "que fait-il aujourd'hui ?",
+          "où travaille-t-il ?",
+          "quel est son emploi actuel ?"
+        ]
+      }
+    },
+    "perfil.contexto.projetos": {
+      "say": {
+        "pt": "Ele mantém nove projetos próprios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
+        "en": "He keeps nine AI projects of his own: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit and crIAtiva.",
+        "es": "Mantiene nueve proyectos propios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit y crIAtiva.",
+        "it": "Porta avanti nove progetti propri di IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
+        "fr": "Il mène neuf projets d'IA à lui : Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit et crIAtiva."
+      },
+      "asks": {
+        "pt": [
+          "quais são os projetos dele?",
+          "que produtos ele já criou?",
+          "ele tem portfólio de projetos?",
+          "o que ele já construiu com IA?"
+        ],
+        "en": [
+          "what are his projects?",
+          "what products has he built?",
+          "what has he built with AI?",
+          "does he have side projects?"
+        ],
+        "es": [
+          "¿cuáles son sus proyectos?",
+          "¿qué productos ha creado?",
+          "¿qué ha construido con IA?"
+        ],
+        "it": [
+          "quali sono i suoi progetti?",
+          "che prodotti ha creato?",
+          "che cosa ha costruito con l'IA?"
+        ],
+        "fr": [
+          "quels sont ses projets ?",
+          "quels produits a-t-il créés ?",
+          "qu'a-t-il construit avec l'IA ?"
+        ]
+      }
+    },
+    "perfil.papel.construcao": {
+      "say": {
+        "en": "In the AI projects, the business rule, the product decision and the validation are Vitor's. The code is built with Claude Code.",
+        "es": "En los proyectos de IA, la regla de negocio, la decisión de producto y la validación son de Vitor. El código se construye con Claude Code.",
+        "it": "Nei progetti di IA, la regola di business, la decisione di prodotto e la validazione sono di Vitor. Il codice è costruito con Claude Code.",
+        "fr": "Dans les projets d'IA, la règle métier, la décision produit et la validation sont de Vitor. Le code est construit avec Claude Code."
+      },
+      "asks": {
+        "pt": [
+          "ele é programador?",
+          "ele é engenheiro de software?",
+          "ele sabe programar?",
+          "foi ele que escreveu o código?",
+          "o que é dele e o que é da IA?"
+        ],
+        "en": [
+          "is he a programmer?",
+          "is he a software engineer?",
+          "can he code?",
+          "did he write the code himself?",
+          "what is his and what is the AI's?"
+        ],
+        "es": [
+          "¿es programador?",
+          "¿es ingeniero de software?",
+          "¿sabe programar?",
+          "¿él escribió el código?"
+        ],
+        "it": [
+          "è un programmatore?",
+          "è un ingegnere del software?",
+          "sa programmare?",
+          "ha scritto lui il codice?"
+        ],
+        "fr": [
+          "est-il développeur ?",
+          "est-il ingénieur logiciel ?",
+          "sait-il programmer ?",
+          "a-t-il écrit le code lui-même ?"
+        ]
+      }
+    },
+    "perfil.resultado.destaques": {
+      "asks": {
+        "pt": [
+          "quais são os principais resultados dele?",
+          "que resultados ele já entregou?",
+          "me mostra números do trabalho dele",
+          "quais são as maiores conquistas dele?"
+        ],
+        "en": [
+          "what are his main results?",
+          "what results has he delivered?",
+          "show me numbers from his work",
+          "what are his biggest achievements?"
+        ],
+        "es": [
+          "¿cuáles son sus principales resultados?",
+          "¿qué resultados ha entregado?",
+          "¿cuáles son sus mayores logros?"
+        ],
+        "it": [
+          "quali sono i suoi principali risultati?",
+          "che risultati ha ottenuto?",
+          "quali sono i suoi traguardi più grandi?"
+        ],
+        "fr": [
+          "quels sont ses principaux résultats ?",
+          "quels résultats a-t-il obtenus ?",
+          "quelles sont ses plus grandes réussites ?"
+        ]
+      }
+    },
+    "perfil.contexto.interesses": {
+      "say": {
+        "en": "Outside work, he follows the car market, watches a lot of cinema, listens to music with an audiophile's attention, plays keyboard, swims and runs.",
+        "es": "Fuera del trabajo sigue el mercado automotor, ve mucho cine, escucha música con atención de audiófilo, toca el teclado, nada y corre.",
+        "it": "Fuori dal lavoro segue il mercato dell'auto, vede molto cinema, ascolta musica con orecchio da audiofilo, suona la tastiera, nuota e corre.",
+        "fr": "En dehors du travail, il suit le marché automobile, voit beaucoup de films, écoute la musique en audiophile, joue du clavier, nage et court."
+      },
+      "asks": {
+        "pt": [
+          "quais são os hobbies dele?",
+          "o que ele gosta de fazer no tempo livre?",
+          "ele pratica esporte?",
+          "de que música ele gosta?"
+        ],
+        "en": [
+          "what are his hobbies?",
+          "what does he do in his free time?",
+          "does he play sports?",
+          "what does he do for fun?"
+        ],
+        "es": [
+          "¿cuáles son sus pasatiempos?",
+          "¿qué hace en su tiempo libre?",
+          "¿hace deporte?"
+        ],
+        "it": [
+          "quali sono i suoi hobby?",
+          "che cosa fa nel tempo libero?",
+          "fa sport?"
+        ],
+        "fr": [
+          "quels sont ses loisirs ?",
+          "que fait-il pendant son temps libre ?",
+          "fait-il du sport ?"
+        ]
+      }
+    },
+    "smart-fit.contexto.situacao": {
+      "say": {
+        "en": "During the Paris 2024 Olympics, 80% of the mentions of Smart Fit in social listening were negative.",
+        "es": "Durante los Juegos de París 2024, el 80% de las menciones a Smart Fit en el social listening eran negativas.",
+        "it": "Durante le Olimpiadi di Parigi 2024, l'80% delle menzioni di Smart Fit nel social listening era negativo.",
+        "fr": "Pendant les Jeux de Paris 2024, 80 % des mentions de Smart Fit en social listening étaient négatives."
+      },
+      "asks": {
+        "pt": [
+          "qual era o problema da Smart Fit?",
+          "o que estava acontecendo com a Smart Fit na Olimpíada?"
+        ],
+        "en": [
+          "what was the problem at Smart Fit?",
+          "what was happening with Smart Fit during the Olympics?"
+        ],
+        "es": [
+          "¿cuál era el problema de Smart Fit?"
+        ],
+        "it": [
+          "qual era il problema di Smart Fit?"
+        ],
+        "fr": [
+          "quel était le problème de Smart Fit ?"
+        ]
+      }
+    },
+    "smart-fit.contexto.causa": {
+      "say": {
+        "pt": "A maior parte não era insatisfação com a academia: eram alunos pedindo para ver os Jogos nas telas da unidade.",
+        "en": "Most of it was not dissatisfaction with the gym: members were asking to watch the Games on the screens at the gym.",
+        "es": "La mayor parte no era insatisfacción con el gimnasio: eran alumnos que pedían ver los Juegos en las pantallas del local.",
+        "it": "In gran parte non era insoddisfazione per la palestra: erano iscritti che chiedevano di vedere i Giochi sugli schermi della sede.",
+        "fr": "Pour l'essentiel, ce n'était pas une insatisfaction envers la salle : des adhérents demandaient à voir les Jeux sur les écrans du club."
+      },
+      "asks": {
+        "pt": [
+          "por que os alunos estavam reclamando?",
+          "qual era a causa das menções negativas?",
+          "o que ele descobriu na Smart Fit?"
+        ],
+        "en": [
+          "why were members complaining?",
+          "what was the cause of the negative mentions?",
+          "what did he find out at Smart Fit?"
+        ],
+        "es": [
+          "¿por qué se quejaban los alumnos?",
+          "¿cuál era la causa de las menciones negativas?"
+        ],
+        "it": [
+          "perché gli iscritti si lamentavano?",
+          "qual era la causa delle menzioni negative?"
+        ],
+        "fr": [
+          "pourquoi les adhérents se plaignaient-ils ?",
+          "quelle était la cause des mentions négatives ?"
+        ]
+      }
+    },
+    "smart-fit.papel.conducao": {
+      "say": {
+        "pt": "Vitor fez o diagnóstico, montou o business case e conduziu a proposta até a aprovação do cliente, com cerca de quatro meses de estágio.",
+        "en": "Vitor made the diagnosis, built the business case and took the proposal through to client approval, about four months into his internship.",
+        "es": "Vitor hizo el diagnóstico, armó el business case y llevó la propuesta hasta la aprobación del cliente, con unos cuatro meses de pasantía.",
+        "it": "Vitor ha fatto la diagnosi, costruito il business case e portato la proposta fino all'approvazione del cliente, a circa quattro mesi dall'inizio dello stage.",
+        "fr": "Vitor a posé le diagnostic, monté le business case et mené la proposition jusqu'à l'accord du client, après environ quatre mois de stage."
+      },
+      "asks": {
+        "pt": [
+          "qual foi o papel dele na Smart Fit?",
+          "ele fez isso sozinho?",
+          "o que exatamente ele fez no case da Smart Fit?"
+        ],
+        "en": [
+          "what was his role at Smart Fit?",
+          "did he do it alone?",
+          "what exactly did he do in the Smart Fit case?"
+        ],
+        "es": [
+          "¿cuál fue su papel en Smart Fit?",
+          "¿lo hizo solo?"
+        ],
+        "it": [
+          "qual è stato il suo ruolo in Smart Fit?",
+          "l'ha fatto da solo?"
+        ],
+        "fr": [
+          "quel a été son rôle chez Smart Fit ?",
+          "l'a-t-il fait seul ?"
+        ]
+      }
+    },
+    "smart-fit.acao.primeira-proposta": {
+      "say": {
+        "en": "The first proposal, with physical activations in the gyms, was turned down as too bold for the moment.",
+        "es": "La primera propuesta, con activaciones físicas en los locales, fue rechazada por ser demasiado osada para el momento.",
+        "it": "La prima proposta, con attivazioni fisiche nelle sedi, è stata respinta perché troppo audace per il momento.",
+        "fr": "La première proposition, avec des activations physiques dans les clubs, a été refusée car trop audacieuse pour le moment."
+      },
+      "asks": {
+        "pt": [
+          "a primeira ideia dele foi aceita?",
+          "ele já teve proposta recusada?",
+          "o que deu errado no começo?"
+        ],
+        "en": [
+          "was his first idea accepted?",
+          "has he ever had a proposal rejected?",
+          "what went wrong at first?"
+        ],
+        "es": [
+          "¿aceptaron su primera idea?",
+          "¿le rechazaron alguna propuesta?"
+        ],
+        "it": [
+          "la sua prima idea è stata accettata?",
+          "gli hanno mai respinto una proposta?"
+        ],
+        "fr": [
+          "sa première idée a-t-elle été acceptée ?",
+          "a-t-il déjà eu une proposition refusée ?"
+        ]
+      }
+    },
+    "smart-fit.acao.quatro-frentes": {
+      "say": {
+        "en": "The second proposal had four zero-cost fronts, all using the TVs the gyms already had.",
+        "es": "La segunda propuesta tenía cuatro frentes de costo cero, todos con los televisores que los gimnasios ya tenían.",
+        "it": "La seconda proposta aveva quattro fronti a costo zero, tutti con i televisori che le palestre avevano già.",
+        "fr": "La seconde proposition comptait quatre volets à coût zéro, tous avec les téléviseurs que les salles avaient déjà."
+      },
+      "asks": {
+        "pt": [
+          "qual foi a solução para a Smart Fit?",
+          "o que ele propôs?",
+          "como ele resolveu a crise?"
+        ],
+        "en": [
+          "what was the solution for Smart Fit?",
+          "what did he propose?",
+          "how did he solve the crisis?"
+        ],
+        "es": [
+          "¿cuál fue la solución para Smart Fit?",
+          "¿qué propuso?",
+          "¿cómo resolvió la crisis?"
+        ],
+        "it": [
+          "qual è stata la soluzione per Smart Fit?",
+          "che cosa ha proposto?",
+          "come ha risolto la crisi?"
+        ],
+        "fr": [
+          "quelle a été la solution pour Smart Fit ?",
+          "qu'a-t-il proposé ?",
+          "comment a-t-il résolu la crise ?"
+        ]
+      }
+    },
+    "smart-fit.acao.etapas": {
+      "say": {
+        "pt": "Sem autoridade formal, ele levou a proposta em três etapas: líder direto, time de qualidade e cliente.",
+        "en": "With no formal authority, he took the proposal through three steps: direct lead, quality team and client.",
+        "es": "Sin autoridad formal, llevó la propuesta en tres etapas: líder directo, equipo de calidad y cliente.",
+        "it": "Senza autorità formale, ha portato la proposta in tre passaggi: responsabile diretto, team qualità e cliente.",
+        "fr": "Sans autorité formelle, il a porté la proposition en trois étapes : responsable direct, équipe qualité et client."
+      },
+      "asks": {
+        "pt": [
+          "como ele convenceu a liderança?",
+          "como a proposta foi aprovada?",
+          "como ele influenciou sem ter cargo?"
+        ],
+        "en": [
+          "how did he convince leadership?",
+          "how was the proposal approved?",
+          "how did he influence without authority?"
+        ],
+        "es": [
+          "¿cómo convenció a la dirección?",
+          "¿cómo se aprobó la propuesta?"
+        ],
+        "it": [
+          "come ha convinto la direzione?",
+          "come è stata approvata la proposta?"
+        ],
+        "fr": [
+          "comment a-t-il convaincu la direction ?",
+          "comment la proposition a-t-elle été approuvée ?"
+        ]
+      }
+    },
+    "smart-fit.acao.protocolo": {
+      "say": {
+        "pt": "Em paralelo, ele reescreveu o protocolo de resposta ao detrator no CRM, para padronizar e priorizar o atendimento.",
+        "en": "In parallel, he rewrote the protocol for answering detractors in the CRM, to standardise and prioritise service.",
+        "es": "En paralelo, reescribió el protocolo de respuesta al detractor en el CRM, para estandarizar y priorizar la atención.",
+        "it": "In parallelo, ha riscritto il protocollo di risposta ai detrattori nel CRM, per standardizzare e dare priorità al servizio.",
+        "fr": "En parallèle, il a réécrit le protocole de réponse aux détracteurs dans le CRM, pour standardiser et prioriser le service."
+      },
+      "asks": {
+        "pt": [
+          "o que mudou no atendimento?",
+          "ele mexeu no protocolo de CRM?",
+          "como eles passaram a responder os detratores?"
+        ],
+        "en": [
+          "what changed in customer service?",
+          "did he change the CRM protocol?",
+          "how did they start answering detractors?"
+        ],
+        "es": [
+          "¿qué cambió en la atención?",
+          "¿cambió el protocolo del CRM?"
+        ],
+        "it": [
+          "che cosa è cambiato nell'assistenza?",
+          "ha modificato il protocollo del CRM?"
+        ],
+        "fr": [
+          "qu'est-ce qui a changé dans le service client ?",
+          "a-t-il modifié le protocole du CRM ?"
+        ]
+      }
+    },
+    "smart-fit.resultado.detracao": {
+      "say": {
+        "en": "Detraction fell from 80% to under 20%, a drop of 60 percentage points.",
+        "es": "La detracción cayó de 80% a menos de 20%, una caída de 60 puntos porcentuales.",
+        "it": "La detrazione è scesa dall'80% a meno del 20%, un calo di 60 punti percentuali.",
+        "fr": "La détraction est passée de 80 % à moins de 20 %, une baisse de 60 points de pourcentage."
+      },
+      "asks": {
+        "pt": [
+          "qual foi o resultado do case Smart Fit?",
+          "quanto caiu a detração?",
+          "de quanto para quanto foi a detração?"
+        ],
+        "en": [
+          "what was the result of the Smart Fit case?",
+          "how much did detraction fall?",
+          "what happened to negative mentions?"
+        ],
+        "es": [
+          "¿cuál fue el resultado del caso Smart Fit?",
+          "¿cuánto cayó la detracción?"
+        ],
+        "it": [
+          "qual è stato il risultato del caso Smart Fit?",
+          "di quanto è scesa la detrazione?"
+        ],
+        "fr": [
+          "quel a été le résultat du cas Smart Fit ?",
+          "de combien la détraction a-t-elle baissé ?"
+        ]
+      }
+    },
+    "smart-fit.resultado.sentimento": {
+      "say": {
+        "en": "Positive sentiment reached about 90%.",
+        "es": "El sentimiento positivo llegó a cerca de 90%.",
+        "it": "Il sentiment positivo è arrivato a circa il 90%.",
+        "fr": "Le sentiment positif a atteint environ 90 %."
+      },
+      "asks": {
+        "pt": [
+          "como ficou o sentimento sobre a marca?",
+          "quantas menções ficaram positivas?"
+        ],
+        "en": [
+          "what happened to brand sentiment?",
+          "how many mentions became positive?"
+        ],
+        "es": [
+          "¿cómo quedó el sentimiento sobre la marca?"
+        ],
+        "it": [
+          "com'è diventato il sentiment sul marchio?"
+        ],
+        "fr": [
+          "qu'est devenu le sentiment envers la marque ?"
+        ]
+      }
+    },
+    "smart-fit.resultado.produtividade": {
+      "say": {
+        "en": "The interactions handled per analyst went from 60 to 120 a day.",
+        "es": "Las interacciones atendidas por analista pasaron de 60 a 120 al día.",
+        "it": "Le interazioni gestite per analista sono passate da 60 a 120 al giorno.",
+        "fr": "Les interactions traitées par analyste sont passées de 60 à 120 par jour."
+      },
+      "asks": {
+        "pt": [
+          "a produtividade do time mudou?",
+          "quantas interações cada analista atendia por dia?"
+        ],
+        "en": [
+          "did the team's productivity change?",
+          "how many interactions did each analyst handle per day?"
+        ],
+        "es": [
+          "¿cambió la productividad del equipo?",
+          "¿cuántas interacciones atendía cada analista al día?"
+        ],
+        "it": [
+          "è cambiata la produttività del team?",
+          "quante interazioni gestiva ogni analista al giorno?"
+        ],
+        "fr": [
+          "la productivité de l'équipe a-t-elle changé ?",
+          "combien d'interactions chaque analyste traitait-il par jour ?"
+        ]
+      }
+    },
+    "smart-fit.resultado.rollout": {
+      "say": {
+        "en": "The action ran in 762 gyms, in a national rollout.",
+        "es": "La acción se hizo en 762 gimnasios, en un rollout nacional.",
+        "it": "L'azione è stata fatta in 762 palestre, con un rollout nazionale.",
+        "fr": "L'action a été déployée dans 762 salles, à l'échelle nationale."
+      },
+      "asks": {
+        "pt": [
+          "em quantas academias a ação rodou?",
+          "foi nacional?",
+          "qual foi a escala do projeto?"
+        ],
+        "en": [
+          "how many gyms did it run in?",
+          "was it national?",
+          "what was the scale of the project?"
+        ],
+        "es": [
+          "¿en cuántos gimnasios se hizo?",
+          "¿fue nacional?"
+        ],
+        "it": [
+          "in quante palestre è stata fatta?",
+          "è stata nazionale?"
+        ],
+        "fr": [
+          "dans combien de salles l'action a-t-elle été déployée ?",
+          "était-ce national ?"
+        ]
+      }
+    },
+    "smart-fit.resultado.midia": {
+      "say": {
+        "en": "There was no new media budget: R$ 0 of incremental media.",
+        "es": "No hubo presupuesto nuevo de medios: fueron R$ 0 de medios incrementales.",
+        "it": "Non c'è stato nuovo budget media: R$ 0 di media incrementale.",
+        "fr": "Il n'y a pas eu de nouveau budget média : R$ 0 de média supplémentaire."
+      },
+      "asks": {
+        "pt": [
+          "quanto custou a campanha da Smart Fit?",
+          "quanto investiram em mídia?",
+          "qual foi o orçamento?"
+        ],
+        "en": [
+          "how much did the Smart Fit campaign cost?",
+          "how much was spent on media?",
+          "what was the budget?"
+        ],
+        "es": [
+          "¿cuánto costó la campaña de Smart Fit?",
+          "¿cuánto se invirtió en medios?"
+        ],
+        "it": [
+          "quanto è costata la campagna di Smart Fit?",
+          "quanto hanno investito in media?"
+        ],
+        "fr": [
+          "combien a coûté la campagne Smart Fit ?",
+          "combien a-t-on investi en média ?"
+        ]
+      }
+    },
+    "smart-fit.ferramenta.monitoramento": {
+      "say": {
+        "pt": "As ferramentas foram o Buzzmonitor, para social listening e sentimento, e o CRM do atendimento.",
+        "en": "The tools were Buzzmonitor, for social listening and sentiment, and the service CRM.",
+        "es": "Las herramientas fueron Buzzmonitor, para social listening y sentimiento, y el CRM de atención.",
+        "it": "Gli strumenti sono stati Buzzmonitor, per social listening e sentiment, e il CRM dell'assistenza.",
+        "fr": "Les outils étaient Buzzmonitor, pour le social listening et le sentiment, et le CRM du service client."
+      },
+      "asks": {
+        "pt": [
+          "que ferramentas ele usou na Smart Fit?",
+          "como ele monitorou as menções?"
+        ],
+        "en": [
+          "what tools did he use at Smart Fit?",
+          "how did he monitor the mentions?"
+        ],
+        "es": [
+          "¿qué herramientas usó en Smart Fit?"
+        ],
+        "it": [
+          "che strumenti ha usato in Smart Fit?"
+        ],
+        "fr": [
+          "quels outils a-t-il utilisés chez Smart Fit ?"
+        ]
+      }
+    },
+    "smart-fit.limite.social-listening": {
+      "say": {
+        "en": "Social listening measures the public conversation about the brand, not the opinion of every member.",
+        "es": "El social listening mide la conversación pública sobre la marca, no la opinión de todos los alumnos.",
+        "it": "Il social listening misura la conversazione pubblica sul marchio, non l'opinione di tutti gli iscritti.",
+        "fr": "Le social listening mesure la conversation publique sur la marque, pas l'avis de tous les adhérents."
+      },
+      "asks": {
+        "pt": [
+          "esse resultado representa todos os alunos?",
+          "a medição é confiável?",
+          "quais são os limites do case Smart Fit?"
+        ],
+        "en": [
+          "does this result represent every member?",
+          "is the measurement reliable?",
+          "what are the limits of the Smart Fit case?"
+        ],
+        "es": [
+          "¿ese resultado representa a todos los alumnos?",
+          "¿es confiable la medición?"
+        ],
+        "it": [
+          "questo risultato rappresenta tutti gli iscritti?",
+          "la misurazione è affidabile?"
+        ],
+        "fr": [
+          "ce résultat représente-t-il tous les adhérents ?",
+          "la mesure est-elle fiable ?"
+        ]
+      }
+    },
+    "smart-fit.limite.unidades": {
+      "say": {
+        "en": "762 is the number of gyms where the action ran, not the number of people reached.",
+        "es": "762 es el número de locales donde se hizo la acción, no el de personas alcanzadas.",
+        "it": "762 è il numero di sedi in cui si è svolta l'azione, non quello delle persone raggiunte.",
+        "fr": "762 est le nombre de clubs où l'action a eu lieu, pas celui des personnes touchées."
+      },
+      "asks": {
+        "pt": [
+          "762 é o número de pessoas alcançadas?",
+          "quantas pessoas a ação alcançou?"
+        ],
+        "en": [
+          "is 762 the number of people reached?",
+          "how many people did the action reach?"
+        ],
+        "es": [
+          "¿762 es el número de personas alcanzadas?",
+          "¿a cuántas personas llegó la acción?"
+        ],
+        "it": [
+          "762 è il numero di persone raggiunte?",
+          "quante persone ha raggiunto l'azione?"
+        ],
+        "fr": [
+          "762 est-il le nombre de personnes touchées ?",
+          "combien de personnes l'action a-t-elle touchées ?"
+        ]
+      }
+    },
+    "smart-fit.limite.controle": {
+      "say": {
+        "en": "Since the rollout was national, there is no control group to isolate the effect of each front.",
+        "es": "Como el rollout fue nacional, no hay grupo de control que aísle el efecto de cada frente.",
+        "it": "Poiché il rollout è stato nazionale, non c'è un gruppo di controllo che isoli l'effetto di ogni fronte.",
+        "fr": "Le déploiement ayant été national, aucun groupe témoin n'isole l'effet de chaque volet."
+      },
+      "asks": {
+        "pt": [
+          "como saber se foi a ação que derrubou a detração?",
+          "teve grupo de controle?",
+          "dá para provar a causa?"
+        ],
+        "en": [
+          "how do you know the action caused the drop?",
+          "was there a control group?",
+          "can causality be proven?"
+        ],
+        "es": [
+          "¿cómo saber si fue la acción?",
+          "¿hubo grupo de control?"
+        ],
+        "it": [
+          "come si sa che è stata l'azione?",
+          "c'era un gruppo di controllo?"
+        ],
+        "fr": [
+          "comment savoir si c'est l'action qui a joué ?",
+          "y avait-il un groupe témoin ?"
+        ]
+      }
+    },
+    "refresh-de-marca.contexto.queda": {
+      "asks": {
+        "pt": [
+          "qual era o problema da conta?",
+          "quanto o alcance tinha caído?",
+          "por que fizeram o refresh?"
+        ],
+        "en": [
+          "what was the problem with the account?",
+          "how much had reach dropped?",
+          "why was the refresh done?"
+        ],
+        "es": [
+          "¿cuál era el problema de la cuenta?",
+          "¿cuánto había caído el alcance?"
+        ],
+        "it": [
+          "qual era il problema dell'account?",
+          "di quanto era calata la copertura?"
+        ],
+        "fr": [
+          "quel était le problème du compte ?",
+          "de combien la portée avait-elle baissé ?"
+        ]
+      }
+    },
+    "refresh-de-marca.contexto.causa": {
+      "asks": {
+        "pt": [
+          "como ele descobriu por que o alcance caiu?",
+          "qual foi a causa raiz da queda?",
+          "o que os dados mostraram?"
+        ],
+        "en": [
+          "how did he find out why reach dropped?",
+          "what was the root cause of the drop?",
+          "what did the data show?"
+        ],
+        "es": [
+          "¿cómo descubrió por qué cayó el alcance?",
+          "¿cuál fue la causa raíz de la caída?"
+        ],
+        "it": [
+          "come ha scoperto perché la copertura era calata?",
+          "qual era la causa radice del calo?"
+        ],
+        "fr": [
+          "comment a-t-il trouvé la raison de la baisse de portée ?",
+          "quelle était la cause racine de la baisse ?"
+        ]
+      }
+    },
+    "refresh-de-marca.papel.conducao": {
+      "asks": {
+        "pt": [
+          "qual foi o papel dele no refresh?",
+          "quem aprovava as decisões da conta?"
+        ],
+        "en": [
+          "what was his role in the refresh?",
+          "who approved the account's decisions?"
+        ],
+        "es": [
+          "¿cuál fue su papel en el refresh?",
+          "¿quién aprobaba las decisiones de la cuenta?"
+        ],
+        "it": [
+          "qual è stato il suo ruolo nel refresh?",
+          "chi approvava le decisioni sull'account?"
+        ],
+        "fr": [
+          "quel a été son rôle dans le refresh ?",
+          "qui validait les décisions du compte ?"
+        ]
+      }
+    },
+    "refresh-de-marca.acao.expressao-visual": {
+      "asks": {
+        "pt": [
+          "o que mudou no visual da conta?",
+          "como foi feito o refresh?",
+          "que solução ele aplicou na conta?"
+        ],
+        "en": [
+          "what changed in the account's look?",
+          "how was the refresh done?",
+          "what solution did he apply?"
+        ],
+        "es": [
+          "¿qué cambió en el visual de la cuenta?",
+          "¿cómo se hizo el refresh?"
+        ],
+        "it": [
+          "che cosa è cambiato nell'aspetto dell'account?",
+          "come è stato fatto il refresh?"
+        ],
+        "fr": [
+          "qu'est-ce qui a changé dans le visuel du compte ?",
+          "comment le refresh a-t-il été fait ?"
+        ]
+      }
+    },
+    "refresh-de-marca.acao.grade": {
+      "asks": {
+        "pt": [
+          "em que horários ele publica?",
+          "como ele escolheu o horário dos posts?"
+        ],
+        "en": [
+          "what times are posts published?",
+          "how did he choose the posting times?"
+        ],
+        "es": [
+          "¿a qué horas publica?",
+          "¿cómo eligió el horario de los posts?"
+        ],
+        "it": [
+          "a che ore pubblica?",
+          "come ha scelto l'orario dei post?"
+        ],
+        "fr": [
+          "à quelles heures publie-t-il ?",
+          "comment a-t-il choisi l'horaire des posts ?"
+        ]
+      }
+    },
+    "refresh-de-marca.acao.nao-fazer": {
+      "asks": {
+        "pt": [
+          "ele fez limpeza de seguidores?",
+          "o que ele decidiu não fazer?",
+          "por que não removeu seguidores inativos?"
+        ],
+        "en": [
+          "did he clean up the follower base?",
+          "what did he decide not to do?",
+          "why not remove inactive followers?"
+        ],
+        "es": [
+          "¿hizo limpieza de seguidores?",
+          "¿qué decidió no hacer?"
+        ],
+        "it": [
+          "ha ripulito la base di follower?",
+          "che cosa ha deciso di non fare?"
+        ],
+        "fr": [
+          "a-t-il nettoyé la base d'abonnés ?",
+          "qu'a-t-il décidé de ne pas faire ?"
+        ]
+      }
+    },
+    "refresh-de-marca.acao.relatorio": {
+      "asks": {
+        "pt": [
+          "o que é o relatório que ele criou?",
+          "ele criou algum processo que a agência adotou?",
+          "ele faz relatório de performance?"
+        ],
+        "en": [
+          "what is the report he created?",
+          "did he create a process the agency adopted?",
+          "does he do performance reports?"
+        ],
+        "es": [
+          "¿qué es el informe que creó?",
+          "¿creó algún proceso que la agencia adoptó?"
+        ],
+        "it": [
+          "che cos'è il report che ha creato?",
+          "ha creato un processo adottato dall'agenzia?"
+        ],
+        "fr": [
+          "qu'est-ce que le rapport qu'il a créé ?",
+          "a-t-il créé un processus adopté par l'agence ?"
+        ]
+      }
+    },
+    "refresh-de-marca.resultado.alcance": {
+      "asks": {
+        "pt": [
+          "quanto cresceu o alcance?",
+          "que resultado ele teve na Camila?",
+          "qual foi o resultado do refresh?"
+        ],
+        "en": [
+          "how much did reach grow?",
+          "what results did he get at Camila?",
+          "what was the result of the refresh?"
+        ],
+        "es": [
+          "¿cuánto creció el alcance?",
+          "¿qué resultados tuvo en Camila?"
+        ],
+        "it": [
+          "di quanto è cresciuta la copertura?",
+          "che risultati ha ottenuto in Camila?"
+        ],
+        "fr": [
+          "de combien la portée a-t-elle augmenté ?",
+          "quels résultats a-t-il obtenus chez Camila ?"
+        ]
+      }
+    },
+    "refresh-de-marca.resultado.interacoes": {
+      "asks": {
+        "pt": [
+          "quanto cresceram as interações?",
+          "e o engajamento, melhorou?"
+        ],
+        "en": [
+          "how much did interactions grow?",
+          "did engagement improve?"
+        ],
+        "es": [
+          "¿cuánto crecieron las interacciones?",
+          "¿mejoró el engagement?"
+        ],
+        "it": [
+          "di quanto sono cresciute le interazioni?",
+          "è migliorato l'engagement?"
+        ],
+        "fr": [
+          "de combien les interactions ont-elles augmenté ?",
+          "l'engagement s'est-il amélioré ?"
+        ]
+      }
+    },
+    "refresh-de-marca.resultado.visualizacoes": {
+      "asks": {
+        "pt": [
+          "e as visualizações, aumentaram?",
+          "quantas visualizações por mês?"
+        ],
+        "en": [
+          "did views increase?",
+          "how many views per month?"
+        ],
+        "es": [
+          "¿aumentaron las visualizaciones?"
+        ],
+        "it": [
+          "sono aumentate le visualizzazioni?"
+        ],
+        "fr": [
+          "les vues ont-elles augmenté ?"
+        ]
+      }
+    },
+    "refresh-de-marca.resultado.semestre": {
+      "asks": {
+        "pt": [
+          "qual foi o resultado do semestre?",
+          "quantas contas foram alcançadas no semestre?"
+        ],
+        "en": [
+          "what was the half-year result?",
+          "how many accounts were reached in the half-year?"
+        ],
+        "es": [
+          "¿cuál fue el resultado del semestre?"
+        ],
+        "it": [
+          "qual è stato il risultato del semestre?"
+        ],
+        "fr": [
+          "quel a été le résultat du semestre ?"
+        ]
+      }
+    },
+    "refresh-de-marca.resultado.quarto-trimestre": {
+      "asks": {
+        "pt": [
+          "como foi o quarto trimestre?",
+          "o crescimento se manteve depois de setembro?"
+        ],
+        "en": [
+          "how was the fourth quarter?",
+          "did the growth last after September?"
+        ],
+        "es": [
+          "¿cómo fue el cuarto trimestre?",
+          "¿el crecimiento se mantuvo después de septiembre?"
+        ],
+        "it": [
+          "com'è andato il quarto trimestre?",
+          "la crescita è continuata dopo settembre?"
+        ],
+        "fr": [
+          "comment s'est passé le quatrième trimestre ?",
+          "la croissance a-t-elle tenu après septembre ?"
+        ]
+      }
+    },
+    "refresh-de-marca.ferramenta.analytics": {
+      "asks": {
+        "pt": [
+          "como os números foram medidos?",
+          "que ferramenta de analytics ele usa?"
+        ],
+        "en": [
+          "how were the numbers measured?",
+          "which analytics tool does he use?"
+        ],
+        "es": [
+          "¿cómo se midieron los números?",
+          "¿qué herramienta de analytics usa?"
+        ],
+        "it": [
+          "come sono stati misurati i numeri?",
+          "che strumento di analytics usa?"
+        ],
+        "fr": [
+          "comment les chiffres ont-ils été mesurés ?",
+          "quel outil d'analytics utilise-t-il ?"
+        ]
+      }
+    },
+    "refresh-de-marca.limite.junho": {
+      "asks": {
+        "pt": [
+          "esse crescimento não é só recuperação da queda?",
+          "e comparado com junho?"
+        ],
+        "en": [
+          "isn't that growth just recovery from the drop?",
+          "how does it compare with June?"
+        ],
+        "es": [
+          "¿ese crecimiento no es solo recuperación de la caída?",
+          "¿y comparado con junio?"
+        ],
+        "it": [
+          "quella crescita non è solo recupero del calo?",
+          "e rispetto a giugno?"
+        ],
+        "fr": [
+          "cette croissance n'est-elle pas un simple rattrapage ?",
+          "et par rapport à juin ?"
+        ]
+      }
+    },
+    "refresh-de-marca.limite.pico": {
+      "asks": {
+        "pt": [
+          "as interações vieram de um post só?",
+          "teve um dia fora da curva?"
+        ],
+        "en": [
+          "did the interactions come from a single post?",
+          "was there an outlier day?"
+        ],
+        "es": [
+          "¿las interacciones vinieron de un solo día?"
+        ],
+        "it": [
+          "le interazioni sono arrivate in un solo giorno?"
+        ],
+        "fr": [
+          "les interactions sont-elles venues d'une seule journée ?"
+        ]
+      }
+    },
+    "refresh-de-marca.limite.seguidores": {
+      "asks": {
+        "pt": [
+          "o que não deu certo no refresh?",
+          "a conta ganhou seguidores?",
+          "quantos seguidores ele perdeu?"
+        ],
+        "en": [
+          "what did not work in the refresh?",
+          "did the account gain followers?",
+          "how many followers were lost?"
+        ],
+        "es": [
+          "¿qué no funcionó en el refresh?",
+          "¿la cuenta ganó seguidores?"
+        ],
+        "it": [
+          "che cosa non ha funzionato nel refresh?",
+          "l'account ha guadagnato follower?"
+        ],
+        "fr": [
+          "qu'est-ce qui n'a pas marché dans le refresh ?",
+          "le compte a-t-il gagné des abonnés ?"
+        ]
+      }
+    },
+    "refresh-de-marca.limite.cliente": {
+      "asks": {
+        "pt": [
+          "qual é o nome do cliente?",
+          "de que empresa é essa conta?"
+        ],
+        "en": [
+          "what is the client's name?",
+          "which company is this account from?"
+        ],
+        "es": [
+          "¿cómo se llama el cliente?",
+          "¿de qué empresa es la cuenta?"
+        ],
+        "it": [
+          "come si chiama il cliente?",
+          "di quale azienda è l'account?"
+        ],
+        "fr": [
+          "quel est le nom du client ?",
+          "de quelle entreprise est ce compte ?"
+        ]
+      }
+    },
+    "mcdonalds-grammys.contexto.janela": {
+      "asks": {
+        "pt": [
+          "como surgiu o case do McDonald's?",
+          "o que a Sabrina Carpenter tem a ver com o McDonald's?"
+        ],
+        "en": [
+          "how did the McDonald's case come about?",
+          "what does Sabrina Carpenter have to do with McDonald's?"
+        ],
+        "es": [
+          "¿cómo surgió el caso McDonald's?"
+        ],
+        "it": [
+          "come è nato il caso McDonald's?"
+        ],
+        "fr": [
+          "comment est né le cas McDonald's ?"
+        ]
+      }
+    },
+    "mcdonalds-grammys.papel.fora-do-escopo": {
+      "asks": {
+        "pt": [
+          "qual foi o papel dele no case do McDonald's?",
+          "o McDonald's era cliente do time dele?"
+        ],
+        "en": [
+          "what was his role in the McDonald's case?",
+          "was McDonald's his team's client?"
+        ],
+        "es": [
+          "¿cuál fue su papel en el caso McDonald's?",
+          "¿McDonald's era cliente de su equipo?"
+        ],
+        "it": [
+          "qual è stato il suo ruolo nel caso McDonald's?"
+        ],
+        "fr": [
+          "quel a été son rôle dans le cas McDonald's ?"
+        ]
+      }
+    },
+    "mcdonalds-grammys.acao.tres-caminhos": {
+      "asks": {
+        "pt": [
+          "o que ele propôs para o McDonald's?",
+          "como ele lidou com o risco de marca?"
+        ],
+        "en": [
+          "what did he propose for McDonald's?",
+          "how did he handle brand risk?"
+        ],
+        "es": [
+          "¿qué propuso para McDonald's?",
+          "¿cómo manejó el riesgo de marca?"
+        ],
+        "it": [
+          "che cosa ha proposto per McDonald's?",
+          "come ha gestito il rischio di marca?"
+        ],
+        "fr": [
+          "qu'a-t-il proposé pour McDonald's ?",
+          "comment a-t-il géré le risque de marque ?"
+        ]
+      }
+    },
+    "mcdonalds-grammys.resultado.aprovacao": {
+      "asks": {
+        "pt": [
+          "qual foi o resultado do case McDonald's?",
+          "as respostas foram aprovadas?"
+        ],
+        "en": [
+          "what was the result of the McDonald's case?",
+          "were the replies approved?"
+        ],
+        "es": [
+          "¿cuál fue el resultado del caso McDonald's?",
+          "¿aprobaron las respuestas?"
+        ],
+        "it": [
+          "qual è stato il risultato del caso McDonald's?",
+          "le risposte sono state approvate?"
+        ],
+        "fr": [
+          "quel a été le résultat du cas McDonald's ?",
+          "les réponses ont-elles été validées ?"
+        ]
+      }
+    },
+    "mcdonalds-grammys.limite.comentarios": {
+      "asks": {
+        "pt": [
+          "quantos comentários teve?",
+          "qual foi o alcance do case McDonald's?"
+        ],
+        "en": [
+          "how many comments were there?",
+          "what was the reach of the McDonald's case?"
+        ],
+        "es": [
+          "¿cuántos comentarios hubo?",
+          "¿cuál fue el alcance del caso McDonald's?"
+        ],
+        "it": [
+          "quanti commenti ci sono stati?",
+          "qual è stata la copertura del caso McDonald's?"
+        ],
+        "fr": [
+          "combien de commentaires y a-t-il eu ?",
+          "quelle a été la portée du cas McDonald's ?"
+        ]
+      }
+    },
+    "campanha-internacional.contexto.idioma": {
+      "asks": {
+        "pt": [
+          "qual era o problema da campanha internacional?",
+          "por que a campanha precisava ir para o inglês?"
+        ],
+        "en": [
+          "what was the problem with the international campaign?",
+          "why did the campaign need to be in English?"
+        ],
+        "es": [
+          "¿cuál era el problema de la campaña internacional?"
+        ],
+        "it": [
+          "qual era il problema della campagna internazionale?"
+        ],
+        "fr": [
+          "quel était le problème de la campagne internationale ?"
+        ]
+      }
+    },
+    "campanha-internacional.acao.adaptacao": {
+      "asks": {
+        "pt": [
+          "o que ele fez na campanha internacional?",
+          "ele já adaptou conteúdo para inglês?"
+        ],
+        "en": [
+          "what did he do in the international campaign?",
+          "has he adapted content into English?"
+        ],
+        "es": [
+          "¿qué hizo en la campaña internacional?",
+          "¿ha adaptado contenido al inglés?"
+        ],
+        "it": [
+          "che cosa ha fatto nella campagna internazionale?"
+        ],
+        "fr": [
+          "qu'a-t-il fait dans la campagne internationale ?"
+        ]
+      }
+    },
+    "campanha-internacional.resultado.prazo": {
+      "asks": {
+        "pt": [
+          "a campanha internacional saiu no prazo?",
+          "qual foi o resultado da campanha internacional?"
+        ],
+        "en": [
+          "did the international campaign go out on time?",
+          "what was the result of the international campaign?"
+        ],
+        "es": [
+          "¿la campaña internacional salió a tiempo?"
+        ],
+        "it": [
+          "la campagna internazionale è uscita in tempo?"
+        ],
+        "fr": [
+          "la campagne internationale est-elle sortie à temps ?"
+        ]
+      }
+    },
+    "campanha-internacional.acao.checklist": {
+      "asks": {
+        "pt": [
+          "o que ele criou depois da campanha internacional?",
+          "como ele evitou que o erro se repetisse?",
+          "ele já criou checklist?"
+        ],
+        "en": [
+          "what did he create after the international campaign?",
+          "how did he prevent the mistake from happening again?"
+        ],
+        "es": [
+          "¿qué creó después de la campaña internacional?",
+          "¿cómo evitó que el error se repitiera?"
+        ],
+        "it": [
+          "che cosa ha creato dopo la campagna internazionale?",
+          "come ha evitato che l'errore si ripetesse?"
+        ],
+        "fr": [
+          "qu'a-t-il créé après la campagne internationale ?",
+          "comment a-t-il évité que l'erreur se répète ?"
+        ]
+      }
+    },
+    "campanha-internacional.limite.comercial": {
+      "asks": {
+        "pt": [
+          "a campanha internacional vendeu mais?",
+          "qual foi o resultado comercial da campanha internacional?"
+        ],
+        "en": [
+          "did the international campaign sell more?",
+          "what was the commercial result of the international campaign?"
+        ],
+        "es": [
+          "¿la campaña internacional vendió más?"
+        ],
+        "it": [
+          "la campagna internazionale ha venduto di più?"
+        ],
+        "fr": [
+          "la campagne internationale a-t-elle vendu davantage ?"
+        ]
+      }
+    },
+    "premio-prisma.contexto.primeira-edicao": {
+      "asks": {
+        "pt": [
+          "o que é o Prêmio Prisma?"
+        ],
+        "en": [
+          "what is the Prisma Award?"
+        ],
+        "es": [
+          "¿qué es el Premio Prisma?"
+        ],
+        "it": [
+          "che cos'è il Premio Prisma?"
+        ],
+        "fr": [
+          "qu'est-ce que le Prix Prisma ?"
+        ]
+      }
+    },
+    "premio-prisma.papel.convidados": {
+      "asks": {
+        "pt": [
+          "o que ele fez no Prêmio Prisma?",
+          "qual era o papel dele no Prisma?",
+          "ele já organizou evento?"
+        ],
+        "en": [
+          "what did he do at the Prisma Award?",
+          "has he organised events?"
+        ],
+        "es": [
+          "¿qué hizo en el Premio Prisma?",
+          "¿ha organizado eventos?"
+        ],
+        "it": [
+          "che cosa ha fatto al Premio Prisma?",
+          "ha organizzato eventi?"
+        ],
+        "fr": [
+          "qu'a-t-il fait au Prix Prisma ?",
+          "a-t-il organisé des événements ?"
+        ]
+      }
+    },
+    "premio-prisma.resultado.convidados": {
+      "asks": {
+        "pt": [
+          "quantos jurados o Prisma teve?",
+          "a programação do Prisma deu certo?"
+        ],
+        "en": [
+          "how many judges did Prisma have?",
+          "did the Prisma programme go as planned?"
+        ],
+        "es": [
+          "¿cuántos jurados tuvo Prisma?"
+        ],
+        "it": [
+          "quanti giurati ha avuto Prisma?"
+        ],
+        "fr": [
+          "combien de jurés Prisma a-t-il eus ?"
+        ]
+      }
+    },
+    "premio-prisma.resultado.relacao": {
+      "asks": {
+        "pt": [
+          "como ele chegou à área de brand strategy?",
+          "o Prisma trouxe alguma oportunidade?"
+        ],
+        "en": [
+          "how did he get into brand strategy?",
+          "did Prisma lead to any opportunity?"
+        ],
+        "es": [
+          "¿cómo llegó al área de brand strategy?"
+        ],
+        "it": [
+          "come è arrivato alla brand strategy?"
+        ],
+        "fr": [
+          "comment est-il arrivé à la brand strategy ?"
+        ]
+      }
+    },
+    "premio-prisma.limite.patrocinio": {
+      "asks": {
+        "pt": [
+          "ele captou patrocínio para o Prisma?",
+          "o Prisma tinha patrocinador?"
+        ],
+        "en": [
+          "did he raise sponsorship for Prisma?"
+        ],
+        "es": [
+          "¿consiguió patrocinio para Prisma?"
+        ],
+        "it": [
+          "ha raccolto sponsorizzazioni per Prisma?"
+        ],
+        "fr": [
+          "a-t-il obtenu du sponsoring pour Prisma ?"
+        ]
+      }
+    },
+    "camila.periodo.inicio": {
+      "asks": {
+        "pt": [
+          "desde quando ele está na Camila?",
+          "quando ele entrou na Camila?",
+          "há quanto tempo ele está no emprego atual?"
+        ],
+        "en": [
+          "since when has he been at Camila?",
+          "when did he join Camila?",
+          "how long has he been in his current job?"
+        ],
+        "es": [
+          "¿desde cuándo está en Camila?",
+          "¿cuándo entró en Camila?"
+        ],
+        "it": [
+          "da quando è in Camila?",
+          "quando è entrato in Camila?"
+        ],
+        "fr": [
+          "depuis quand est-il chez Camila ?",
+          "quand est-il entré chez Camila ?"
+        ]
+      }
+    },
+    "camila.papel.contas": {
+      "say": {
+        "pt": "Na Camila, ele responde pelo ciclo completo de três contas simultâneas: diagnóstico, briefing, execução, KPIs e aprovação com o cliente."
+      },
+      "asks": {
+        "pt": [
+          "o que ele faz na Camila?",
+          "qual é o cargo dele na Camila?",
+          "quantas contas ele cuida?",
+          "ele tem experiência com atendimento a cliente?"
+        ],
+        "en": [
+          "what does he do at Camila?",
+          "what is his role at Camila?",
+          "how many accounts does he manage?",
+          "does he have account management experience?"
+        ],
+        "es": [
+          "¿qué hace en Camila?",
+          "¿cuántas cuentas maneja?"
+        ],
+        "it": [
+          "che cosa fa in Camila?",
+          "quanti clienti segue?"
+        ],
+        "fr": [
+          "que fait-il chez Camila ?",
+          "combien de comptes gère-t-il ?"
+        ]
+      }
+    },
+    "camila.resultado.ativos": {
+      "asks": {
+        "pt": [
+          "quantas peças ele entrega por mês?",
+          "qual é o volume de trabalho dele na Camila?",
+          "quantos conteúdos por mês?"
+        ],
+        "en": [
+          "how many assets does he deliver a month?",
+          "what is his workload at Camila?"
+        ],
+        "es": [
+          "¿cuántas piezas entrega al mes?"
+        ],
+        "it": [
+          "quanti contenuti produce al mese?"
+        ],
+        "fr": [
+          "combien de contenus livre-t-il par mois ?"
+        ]
+      }
+    },
+    "elife.periodo.estagio": {
+      "asks": {
+        "pt": [
+          "quando ele trabalhou na Elife?",
+          "quanto tempo ele ficou na Elife?",
+          "ele já fez estágio?"
+        ],
+        "en": [
+          "when did he work at Elife?",
+          "how long was he at Elife?",
+          "has he done internships?"
+        ],
+        "es": [
+          "¿cuándo trabajó en Elife?",
+          "¿cuánto tiempo estuvo en Elife?"
+        ],
+        "it": [
+          "quando ha lavorato in Elife?",
+          "quanto tempo è stato in Elife?"
+        ],
+        "fr": [
+          "quand a-t-il travaillé chez Elife ?",
+          "combien de temps est-il resté chez Elife ?"
+        ]
+      }
+    },
+    "elife.papel.marcas": {
+      "say": {
+        "pt": "Na Elife, ele fez social listening, análise de sentimento e classificação de interações no Buzzmonitor para oito marcas do ecossistema Smart Fit, com gestão de crise em tempo real e reporte de risco."
+      },
+      "asks": {
+        "pt": [
+          "o que ele fez na Elife?",
+          "ele tem experiência com social listening?",
+          "ele já trabalhou com CRM?",
+          "ele já lidou com crise de marca?"
+        ],
+        "en": [
+          "what did he do at Elife?",
+          "does he have social listening experience?",
+          "has he worked with CRM?",
+          "has he handled a brand crisis?"
+        ],
+        "es": [
+          "¿qué hizo en Elife?",
+          "¿tiene experiencia con social listening?",
+          "¿ha trabajado con CRM?"
+        ],
+        "it": [
+          "che cosa ha fatto in Elife?",
+          "ha esperienza di social listening?",
+          "ha lavorato con il CRM?"
+        ],
+        "fr": [
+          "qu'a-t-il fait chez Elife ?",
+          "a-t-il de l'expérience en social listening ?",
+          "a-t-il travaillé avec le CRM ?"
+        ]
+      }
+    },
+    "elife.contexto.marcas": {
+      "asks": {
+        "pt": [
+          "com quais marcas ele trabalhou na Elife?",
+          "quais eram as oito marcas?",
+          "ele já trabalhou com redes de academia?"
+        ],
+        "en": [
+          "which brands did he work with at Elife?",
+          "what were the eight brands?",
+          "has he worked with gym chains?"
+        ],
+        "es": [
+          "¿con qué marcas trabajó en Elife?",
+          "¿cuáles eran las ocho marcas?"
+        ],
+        "it": [
+          "con quali marche ha lavorato in Elife?",
+          "quali erano le otto marche?"
+        ],
+        "fr": [
+          "avec quelles marques a-t-il travaillé chez Elife ?",
+          "quelles étaient les huit marques ?"
+        ]
+      }
+    },
+    "elife.contexto.quarta-candidatura": {
+      "say": {
+        "pt": "Ele entrou na Elife na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado."
+      },
+      "asks": {
+        "pt": [
+          "como ele entrou na Elife?",
+          "ele já foi reprovado em processo seletivo?",
+          "ele é persistente?"
+        ],
+        "en": [
+          "how did he get into Elife?",
+          "has he ever been turned down in a hiring process?",
+          "is he persistent?"
+        ],
+        "es": [
+          "¿cómo entró en Elife?",
+          "¿lo rechazaron alguna vez en un proceso de selección?"
+        ],
+        "it": [
+          "come è entrato in Elife?",
+          "è mai stato scartato in una selezione?"
+        ],
+        "fr": [
+          "comment est-il entré chez Elife ?",
+          "a-t-il déjà été refusé lors d'un recrutement ?"
+        ]
+      }
+    },
+    "hoom.periodo.estagio": {
+      "asks": {
+        "pt": [
+          "quando ele trabalhou na Hoom?",
+          "quanto tempo ele ficou na Hoom?"
+        ],
+        "en": [
+          "when did he work at Hoom?",
+          "how long was he at Hoom?"
+        ],
+        "es": [
+          "¿cuándo trabajó en Hoom?"
+        ],
+        "it": [
+          "quando ha lavorato in Hoom?"
+        ],
+        "fr": [
+          "quand a-t-il travaillé chez Hoom ?"
+        ]
+      }
+    },
+    "hoom.papel.coordenacao": {
+      "say": {
+        "pt": "Na Hoom, ele coordenou demandas, prazos e controle de qualidade de vários clientes junto à direção e redigiu campanhas, headlines e apresentações."
+      },
+      "asks": {
+        "pt": [
+          "o que ele fez na Hoom?",
+          "ele já coordenou projetos?",
+          "ele escreve textos publicitários?",
+          "ele tem experiência com copywriting?"
+        ],
+        "en": [
+          "what did he do at Hoom?",
+          "has he coordinated projects?",
+          "does he write copy?"
+        ],
+        "es": [
+          "¿qué hizo en Hoom?",
+          "¿ha coordinado proyectos?",
+          "¿escribe textos publicitarios?"
+        ],
+        "it": [
+          "che cosa ha fatto in Hoom?",
+          "ha coordinato progetti?",
+          "scrive testi pubblicitari?"
+        ],
+        "fr": [
+          "qu'a-t-il fait chez Hoom ?",
+          "a-t-il coordonné des projets ?",
+          "écrit-il des textes publicitaires ?"
+        ]
+      }
+    },
+    "farol.papel.lideranca": {
+      "asks": {
+        "pt": [
+          "o que é a Agência Farol?",
+          "ele já liderou equipe?",
+          "ele já empreendeu?",
+          "ele tem experiência de liderança?"
+        ],
+        "en": [
+          "what is Farol?",
+          "has he led a team?",
+          "has he founded anything?",
+          "does he have leadership experience?"
+        ],
+        "es": [
+          "¿qué es la Agencia Farol?",
+          "¿ha liderado equipos?",
+          "¿ha emprendido?"
+        ],
+        "it": [
+          "che cos'è l'Agenzia Farol?",
+          "ha guidato un team?",
+          "ha fondato qualcosa?"
+        ],
+        "fr": [
+          "qu'est-ce que l'Agence Farol ?",
+          "a-t-il dirigé une équipe ?",
+          "a-t-il entrepris ?"
+        ]
+      }
+    },
+    "farol.resultado.clientes": {
+      "asks": {
+        "pt": [
+          "quantos clientes a Farol atendeu?",
+          "quantas pessoas tem na Farol?"
+        ],
+        "en": [
+          "how many clients has Farol served?",
+          "how many people are in Farol?"
+        ],
+        "es": [
+          "¿cuántos clientes atendió Farol?"
+        ],
+        "it": [
+          "quanti clienti ha seguito Farol?"
+        ],
+        "fr": [
+          "combien de clients Farol a-t-elle servis ?"
+        ]
+      }
+    },
+    "galaxia.papel.producao": {
+      "asks": {
+        "pt": [
+          "o que ele fez na Galáxia?",
+          "qual foi o maior time que ele liderou?",
+          "ele já liderou muita gente?"
+        ],
+        "en": [
+          "what did he do at Galáxia?",
+          "what is the largest team he has led?"
+        ],
+        "es": [
+          "¿qué hizo en Galáxia?",
+          "¿cuál fue el equipo más grande que lideró?"
+        ],
+        "it": [
+          "che cosa ha fatto in Galáxia?",
+          "qual è il team più grande che ha guidato?"
+        ],
+        "fr": [
+          "qu'a-t-il fait chez Galáxia ?",
+          "quelle est la plus grande équipe qu'il a dirigée ?"
+        ]
+      }
+    },
+    "formacao.resumo.curso": {
+      "say": {
+        "pt": "Ele é bacharel em Comunicação Social, Publicidade e Propaganda, pelo Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026."
+      },
+      "asks": {
+        "pt": [
+          "em que ele é formado?",
+          "onde ele estudou?",
+          "qual faculdade ele fez?",
+          "quando ele se formou?"
+        ],
+        "en": [
+          "what is his degree in?",
+          "where did he study?",
+          "what did he major in?",
+          "when did he graduate?"
+        ],
+        "es": [
+          "¿qué estudió?",
+          "¿dónde estudió?",
+          "¿cuándo se graduó?"
+        ],
+        "it": [
+          "in che cosa è laureato?",
+          "dove ha studiato?",
+          "quando si è laureato?"
+        ],
+        "fr": [
+          "quel est son diplôme ?",
+          "où a-t-il étudié ?",
+          "quand a-t-il obtenu son diplôme ?"
+        ]
+      }
+    },
+    "formacao.resultado.tcc": {
+      "asks": {
+        "pt": [
+          "qual foi a nota do TCC?",
+          "sobre o que foi o TCC dele?",
+          "qual foi o tema do TCC?"
+        ],
+        "en": [
+          "what grade did his thesis get?",
+          "what was his thesis about?"
+        ],
+        "es": [
+          "¿qué nota tuvo su tesis?",
+          "¿sobre qué fue su trabajo final?"
+        ],
+        "it": [
+          "che voto ha avuto la sua tesi?",
+          "di che cosa parlava la sua tesi?"
+        ],
+        "fr": [
+          "quelle note a eu son mémoire ?",
+          "quel était le sujet de son mémoire ?"
+        ]
+      }
+    },
+    "formacao.papel.tcc": {
+      "asks": {
+        "pt": [
+          "qual foi o papel dele no TCC?",
+          "o que ele fez no TCC?"
+        ],
+        "en": [
+          "what was his role in the thesis?",
+          "which parts of the thesis did he lead?"
+        ],
+        "es": [
+          "¿cuál fue su papel en la tesis?"
+        ],
+        "it": [
+          "qual è stato il suo ruolo nella tesi?"
+        ],
+        "fr": [
+          "quel a été son rôle dans le mémoire ?"
+        ]
+      }
+    },
+    "formacao.resultado.bolsas": {
+      "say": {
+        "pt": "Ele foi aprovado com bolsa por mérito para cursar Marketing na St. Thomas Aquinas College (Nova York) e na University of La Verne (Califórnia)."
+      },
+      "asks": {
+        "pt": [
+          "ele já ganhou bolsa?",
+          "ele foi aceito em faculdade no exterior?",
+          "ele estudou nos Estados Unidos?"
+        ],
+        "en": [
+          "has he won a scholarship?",
+          "was he accepted by a college abroad?",
+          "did he study in the United States?"
+        ],
+        "es": [
+          "¿ha ganado una beca?",
+          "¿lo aceptaron en una universidad extranjera?"
+        ],
+        "it": [
+          "ha vinto una borsa di studio?",
+          "è stato ammesso in un'università all'estero?"
+        ],
+        "fr": [
+          "a-t-il obtenu une bourse ?",
+          "a-t-il été admis dans une université à l'étranger ?"
+        ]
+      }
+    },
+    "formacao.resumo.certificacoes": {
+      "asks": {
+        "pt": [
+          "quais certificados ele tem?",
+          "que cursos ele fez?",
+          "ele tem certificação de Power BI?"
+        ],
+        "en": [
+          "what certificates does he have?",
+          "what courses has he taken?",
+          "does he have a Power BI certificate?"
+        ],
+        "es": [
+          "¿qué certificados tiene?",
+          "¿qué cursos hizo?"
+        ],
+        "it": [
+          "quali certificati ha?",
+          "che corsi ha fatto?"
+        ],
+        "fr": [
+          "quels certificats a-t-il ?",
+          "quels cours a-t-il suivis ?"
+        ]
+      }
+    },
+    "idiomas.resumo.niveis": {
+      "asks": {
+        "pt": [
+          "que línguas ele fala?",
+          "qual é o nível de inglês dele?",
+          "ele fala espanhol?",
+          "ele é fluente em inglês?"
+        ],
+        "en": [
+          "what languages does he speak?",
+          "what is his English level?",
+          "is he fluent in English?",
+          "does he speak Spanish?"
+        ],
+        "es": [
+          "¿qué idiomas habla?",
+          "¿cuál es su nivel de inglés?",
+          "¿habla español?"
+        ],
+        "it": [
+          "quali lingue parla?",
+          "qual è il suo livello di inglese?",
+          "parla italiano?"
+        ],
+        "fr": [
+          "quelles langues parle-t-il ?",
+          "quel est son niveau d'anglais ?",
+          "parle-t-il français ?"
+        ]
+      }
+    },
+    "competencias.resumo.estrategia": {
+      "asks": {
+        "pt": [
+          "o que ele sabe de estratégia de marca?",
+          "ele entende de marketing?",
+          "ele faz pesquisa e consumer insights?"
+        ],
+        "en": [
+          "what does he know about brand strategy?",
+          "does he know marketing?",
+          "does he do consumer insights?"
+        ],
+        "es": [
+          "¿qué sabe de estrategia de marca?",
+          "¿sabe de marketing?"
+        ],
+        "it": [
+          "che cosa sa di strategia di marca?",
+          "se ne intende di marketing?"
+        ],
+        "fr": [
+          "que sait-il de la stratégie de marque ?",
+          "s'y connaît-il en marketing ?"
+        ]
+      }
+    },
+    "competencias.ferramenta.dados": {
+      "asks": {
+        "pt": [
+          "ele sabe SQL?",
+          "ele usa Python?",
+          "ele sabe Power BI?",
+          "que ferramentas de dados ele domina?",
+          "ele trabalha com Excel?"
+        ],
+        "en": [
+          "does he know SQL?",
+          "does he use Python?",
+          "does he know Power BI?",
+          "what data tools does he use?"
+        ],
+        "es": [
+          "¿sabe SQL?",
+          "¿usa Python?",
+          "¿qué herramientas de datos domina?"
+        ],
+        "it": [
+          "sa usare SQL?",
+          "usa Python?",
+          "quali strumenti di dati conosce?"
+        ],
+        "fr": [
+          "connaît-il SQL ?",
+          "utilise-t-il Python ?",
+          "quels outils de données maîtrise-t-il ?"
+        ]
+      }
+    },
+    "competencias.ferramenta.ia": {
+      "asks": {
+        "pt": [
+          "que ferramentas de IA ele usa?",
+          "ele já trabalhou com API de modelo de linguagem?",
+          "ele usa n8n?",
+          "ele sabe React?"
+        ],
+        "en": [
+          "what AI tools does he use?",
+          "has he worked with LLM APIs?",
+          "does he use n8n?",
+          "does he know React?"
+        ],
+        "es": [
+          "¿qué herramientas de IA usa?",
+          "¿usa n8n?"
+        ],
+        "it": [
+          "quali strumenti di IA usa?",
+          "usa n8n?"
+        ],
+        "fr": [
+          "quels outils d'IA utilise-t-il ?",
+          "utilise-t-il n8n ?"
+        ]
+      }
+    },
+    "competencias.resumo.operacoes": {
+      "asks": {
+        "pt": [
+          "ele tem experiência com operações?",
+          "ele sabe montar business case?",
+          "ele já fez gestão de stakeholders?"
+        ],
+        "en": [
+          "does he have operations experience?",
+          "can he build a business case?",
+          "has he managed stakeholders?"
+        ],
+        "es": [
+          "¿tiene experiencia en operaciones?",
+          "¿sabe armar un business case?"
+        ],
+        "it": [
+          "ha esperienza nelle operations?",
+          "sa costruire un business case?"
+        ],
+        "fr": [
+          "a-t-il de l'expérience en opérations ?",
+          "sait-il monter un business case ?"
+        ]
+      }
+    },
+    "metodo.resumo.habitos": {
+      "asks": {
+        "pt": [
+          "como ele trabalha?",
+          "como ele resolve problemas?",
+          "qual é o jeito dele de tomar decisão?"
+        ],
+        "en": [
+          "how does he work?",
+          "how does he solve problems?",
+          "how does he make decisions?"
+        ],
+        "es": [
+          "¿cómo trabaja?",
+          "¿cómo resuelve problemas?"
+        ],
+        "it": [
+          "come lavora?",
+          "come risolve i problemi?"
+        ],
+        "fr": [
+          "comment travaille-t-il ?",
+          "comment résout-il les problèmes ?"
+        ]
+      }
+    },
+    "metodo.resumo.ia": {
+      "asks": {
+        "pt": [
+          "como ele usa IA nos projetos?",
+          "como ele evita erro da IA?",
+          "o modelo decide alguma coisa sozinho?"
+        ],
+        "en": [
+          "how does he use AI in the projects?",
+          "how does he avoid AI mistakes?",
+          "does the model decide anything by itself?"
+        ],
+        "es": [
+          "¿cómo usa la IA en los proyectos?",
+          "¿cómo evita errores de la IA?"
+        ],
+        "it": [
+          "come usa l'IA nei progetti?",
+          "come evita gli errori dell'IA?"
+        ],
+        "fr": [
+          "comment utilise-t-il l'IA dans les projets ?",
+          "comment évite-t-il les erreurs de l'IA ?"
+        ]
+      }
+    },
+    "contraprova.resumo.produto": {
+      "asks": {
+        "pt": [
+          "o que é a Contraprova?",
+          "como funciona a Contraprova?"
+        ],
+        "en": [
+          "what is Contraprova?",
+          "how does Contraprova work?"
+        ],
+        "es": [
+          "¿qué es Contraprova?"
+        ],
+        "it": [
+          "che cos'è Contraprova?"
+        ],
+        "fr": [
+          "qu'est-ce que Contraprova ?"
+        ]
+      }
+    },
+    "contraprova.contexto.dados": {
+      "asks": {
+        "pt": [
+          "que dados a Contraprova usa?",
+          "os dados da Contraprova são reais?"
+        ],
+        "en": [
+          "what data does Contraprova use?",
+          "is the Contraprova data real?"
+        ],
+        "es": [
+          "¿qué datos usa Contraprova?"
+        ],
+        "it": [
+          "che dati usa Contraprova?"
+        ],
+        "fr": [
+          "quelles données utilise Contraprova ?"
+        ]
+      }
+    },
+    "projeto-ant.resumo.produto": {
+      "asks": {
+        "pt": [
+          "o que é o Projeto ANT?",
+          "o que o ANT faz?"
+        ],
+        "en": [
+          "what is Projeto ANT?",
+          "what does ANT do?"
+        ],
+        "es": [
+          "¿qué es el Projeto ANT?"
+        ],
+        "it": [
+          "che cos'è il Projeto ANT?"
+        ],
+        "fr": [
+          "qu'est-ce que le Projeto ANT ?"
+        ]
+      }
+    },
+    "projeto-ant.limite.estado": {
+      "asks": {
+        "pt": [
+          "o Projeto ANT tem usuários?",
+          "o ANT já está em produção?",
+          "os dados do ANT são reais?"
+        ],
+        "en": [
+          "does Projeto ANT have users?",
+          "is ANT in production?",
+          "is the ANT data real?"
+        ],
+        "es": [
+          "¿el Projeto ANT tiene usuarios?",
+          "¿ANT está en producción?"
+        ],
+        "it": [
+          "il Projeto ANT ha utenti?",
+          "ANT è in produzione?"
+        ],
+        "fr": [
+          "le Projeto ANT a-t-il des utilisateurs ?",
+          "ANT est-il en production ?"
+        ]
+      }
+    },
+    "pulse.resumo.produto": {
+      "asks": {
+        "pt": [
+          "o que é o Pulse?",
+          "ele já automatizou relatório?",
+          "que automação ele fez em n8n?"
+        ],
+        "en": [
+          "what is Pulse?",
+          "has he automated a report?",
+          "what automation did he build in n8n?"
+        ],
+        "es": [
+          "¿qué es Pulse?",
+          "¿ha automatizado informes?"
+        ],
+        "it": [
+          "che cos'è Pulse?",
+          "ha automatizzato un report?"
+        ],
+        "fr": [
+          "qu'est-ce que Pulse ?",
+          "a-t-il automatisé un rapport ?"
+        ]
+      }
+    },
+    "pulse.limite.dados": {
+      "asks": {
+        "pt": [
+          "o Pulse roda com dados reais?",
+          "o Pulse já foi usado de verdade?"
+        ],
+        "en": [
+          "does Pulse run on real data?",
+          "has Pulse been used for real?"
+        ],
+        "es": [
+          "¿Pulse funciona con datos reales?"
+        ],
+        "it": [
+          "Pulse funziona con dati reali?"
+        ],
+        "fr": [
+          "Pulse tourne-t-il avec des données réelles ?"
+        ]
+      }
+    },
+    "comer-fora-ia.resumo.produto": {
+      "asks": {
+        "pt": [
+          "o que é A mesa compartilhada?",
+          "o que ele fez para o iFood?",
+          "o que é o Comer Fora?"
+        ],
+        "en": [
+          "what is A mesa compartilhada?",
+          "what did he make for iFood?"
+        ],
+        "es": [
+          "¿qué es A mesa compartilhada?",
+          "¿qué hizo para iFood?"
+        ],
+        "it": [
+          "che cos'è A mesa compartilhada?",
+          "che cosa ha fatto per iFood?"
+        ],
+        "fr": [
+          "qu'est-ce que A mesa compartilhada ?",
+          "qu'a-t-il fait pour iFood ?"
+        ]
+      }
+    },
+    "comer-fora-ia.acao.regras": {
+      "asks": {
+        "pt": [
+          "como a mesa compartilhada trata alergia?",
+          "a IA decide sobre alergia?"
+        ],
+        "en": [
+          "how does the shared table handle allergies?",
+          "does the AI decide about allergies?"
+        ],
+        "es": [
+          "¿cómo trata las alergias la mesa compartida?"
+        ],
+        "it": [
+          "come gestisce le allergie il tavolo condiviso?"
+        ],
+        "fr": [
+          "comment la table partagée gère-t-elle les allergies ?"
+        ]
+      }
+    },
+    "comer-fora-ia.limite.independente": {
+      "asks": {
+        "pt": [
+          "é um produto oficial do iFood?",
+          "ele trabalha no iFood?",
+          "o iFood contratou esse projeto?"
+        ],
+        "en": [
+          "is it an official iFood product?",
+          "does he work at iFood?",
+          "did iFood commission it?"
+        ],
+        "es": [
+          "¿es un producto oficial de iFood?",
+          "¿trabaja en iFood?"
+        ],
+        "it": [
+          "è un prodotto ufficiale di iFood?",
+          "lavora in iFood?"
+        ],
+        "fr": [
+          "est-ce un produit officiel d'iFood ?",
+          "travaille-t-il chez iFood ?"
+        ]
+      }
+    },
+    "isca.resumo.produto": {
+      "asks": {
+        "pt": [
+          "o que é a Isca?",
+          "ele tem projeto sobre golpe?",
+          "que projeto ajuda contra mensagem suspeita?"
+        ],
+        "en": [
+          "what is Isca?",
+          "does he have a project about scams?"
+        ],
+        "es": [
+          "¿qué es Isca?",
+          "¿tiene un proyecto sobre estafas?"
+        ],
+        "it": [
+          "che cos'è Isca?",
+          "ha un progetto sulle truffe?"
+        ],
+        "fr": [
+          "qu'est-ce qu'Isca ?",
+          "a-t-il un projet sur les arnaques ?"
+        ]
+      }
+    },
+    "quiz-de-capsulas.resumo.produto": {
+      "asks": {
+        "pt": [
+          "o que é o Quiz de Cápsulas?",
+          "como funciona o quiz?",
+          "ele já fez motor de recomendação?"
+        ],
+        "en": [
+          "what is the capsule quiz?",
+          "how does the quiz work?",
+          "has he built a recommendation engine?"
+        ],
+        "es": [
+          "¿qué es el Quiz de Cápsulas?",
+          "¿ha hecho un motor de recomendación?"
+        ],
+        "it": [
+          "che cos'è il Quiz de Cápsulas?",
+          "ha creato un motore di raccomandazione?"
+        ],
+        "fr": [
+          "qu'est-ce que le Quiz de Cápsulas ?",
+          "a-t-il créé un moteur de recommandation ?"
+        ]
+      }
+    },
+    "quiz-de-capsulas.limite.marca": {
+      "asks": {
+        "pt": [
+          "o quiz é de alguma marca?",
+          "o quiz usa IA?"
+        ],
+        "en": [
+          "is the quiz from a brand?",
+          "does the quiz use AI?"
+        ],
+        "es": [
+          "¿el quiz es de alguna marca?",
+          "¿el quiz usa IA?"
+        ],
+        "it": [
+          "il quiz è di un marchio?",
+          "il quiz usa l'IA?"
+        ],
+        "fr": [
+          "le quiz appartient-il à une marque ?",
+          "le quiz utilise-t-il l'IA ?"
+        ]
+      }
+    },
+    "flights.resumo.produto": {
+      "asks": {
+        "pt": [
+          "o que é o FlightS?",
+          "ele já criou agente de IA?",
+          "que projeto acompanha preço de passagem?"
+        ],
+        "en": [
+          "what is FlightS?",
+          "has he built an AI agent?",
+          "which project tracks airfares?"
+        ],
+        "es": [
+          "¿qué es FlightS?",
+          "¿ha creado un agente de IA?"
+        ],
+        "it": [
+          "che cos'è FlightS?",
+          "ha creato un agente di IA?"
+        ],
+        "fr": [
+          "qu'est-ce que FlightS ?",
+          "a-t-il créé un agent d'IA ?"
+        ]
+      }
+    },
+    "flights.contexto.origem": {
+      "asks": {
+        "pt": [
+          "como surgiu o FlightS?",
+          "por que ele criou o FlightS?"
+        ],
+        "en": [
+          "how did FlightS come about?",
+          "why did he create FlightS?"
+        ],
+        "es": [
+          "¿cómo surgió FlightS?",
+          "¿por qué creó FlightS?"
+        ],
+        "it": [
+          "come è nato FlightS?",
+          "perché ha creato FlightS?"
+        ],
+        "fr": [
+          "comment est né FlightS ?",
+          "pourquoi a-t-il créé FlightS ?"
+        ]
+      }
+    },
+    "bit.resumo.produto": {
+      "asks": {
+        "pt": [
+          "o que é o Bit?",
+          "quem responde aqui?"
+        ],
+        "en": [
+          "what is Bit?"
+        ],
+        "es": [
+          "¿qué es Bit?"
+        ],
+        "it": [
+          "che cos'è Bit?"
+        ],
+        "fr": [
+          "qu'est-ce que Bit ?"
+        ]
+      }
+    },
+    "criativa.resumo.produto": {
+      "asks": {
+        "pt": [
+          "o que é a crIAtiva?",
+          "que ferramenta ele criou para a agência?",
+          "como ele usa IA no trabalho do dia a dia?"
+        ],
+        "en": [
+          "what is crIAtiva?",
+          "what tool did he build for the agency?",
+          "how does he use AI in his daily work?"
+        ],
+        "es": [
+          "¿qué es crIAtiva?",
+          "¿qué herramienta creó para la agencia?"
+        ],
+        "it": [
+          "che cos'è crIAtiva?",
+          "che strumento ha creato per l'agenzia?"
+        ],
+        "fr": [
+          "qu'est-ce que crIAtiva ?",
+          "quel outil a-t-il créé pour l'agence ?"
+        ]
+      }
+    },
+    "contato.contato.email": {
+      "asks": {
+        "pt": [
+          "qual é o email dele?",
+          "como falo com o Vitor?",
+          "como entro em contato?",
+          "para onde mando uma proposta?"
+        ],
+        "en": [
+          "what is his email?",
+          "how do I contact Vitor?",
+          "how can I get in touch?",
+          "where do I send an offer?"
+        ],
+        "es": [
+          "¿cuál es su correo?",
+          "¿cómo contacto a Vitor?",
+          "¿cómo hablo con él?"
+        ],
+        "it": [
+          "qual è la sua email?",
+          "come contatto Vitor?",
+          "come posso scrivergli?"
+        ],
+        "fr": [
+          "quel est son email ?",
+          "comment contacter Vitor ?",
+          "comment le joindre ?"
+        ]
+      }
+    },
+    "contato.contato.whatsapp": {
+      "asks": {
+        "pt": [
+          "qual é o WhatsApp dele?",
+          "qual é o telefone dele?",
+          "posso ligar para ele?"
+        ],
+        "en": [
+          "what is his WhatsApp?",
+          "what is his phone number?",
+          "can I call him?"
+        ],
+        "es": [
+          "¿cuál es su WhatsApp?",
+          "¿cuál es su teléfono?"
+        ],
+        "it": [
+          "qual è il suo WhatsApp?",
+          "qual è il suo numero di telefono?"
+        ],
+        "fr": [
+          "quel est son WhatsApp ?",
+          "quel est son numéro de téléphone ?"
+        ]
+      }
+    },
+    "contato.contato.linkedin": {
+      "asks": {
+        "pt": [
+          "qual é o LinkedIn dele?",
+          "ele tem GitHub?",
+          "onde vejo o código dos projetos?"
+        ],
+        "en": [
+          "what is his LinkedIn?",
+          "does he have GitHub?",
+          "where can I see the code?"
+        ],
+        "es": [
+          "¿cuál es su LinkedIn?",
+          "¿tiene GitHub?"
+        ],
+        "it": [
+          "qual è il suo LinkedIn?",
+          "ha GitHub?"
+        ],
+        "fr": [
+          "quel est son LinkedIn ?",
+          "a-t-il GitHub ?"
+        ]
+      }
+    }
+  },
+  "policies": [
+    {
+      "id": "salario",
+      "outcome": "handoff",
+      "asks": {
+        "pt": [
+          "qual é a pretensão salarial dele?",
+          "quanto ele quer ganhar?",
+          "quanto ele ganha hoje?",
+          "qual é o salário dele?"
+        ],
+        "en": [
+          "what is his salary expectation?",
+          "how much does he want to earn?",
+          "what is his current salary?"
+        ],
+        "es": [
+          "¿cuál es su pretensión salarial?",
+          "¿cuánto gana?"
+        ],
+        "it": [
+          "qual è la sua richiesta di stipendio?",
+          "quanto guadagna?"
+        ],
+        "fr": [
+          "quelles sont ses prétentions salariales ?",
+          "combien gagne-t-il ?"
+        ]
+      },
+      "say": {
+        "pt": "Pretensão salarial não está publicada. É uma conversa para ter direto com o Vitor.",
+        "en": "Salary expectations are not published. That is a conversation to have directly with Vitor.",
+        "es": "La pretensión salarial no está publicada. Es una conversación para tener directamente con Vitor.",
+        "it": "La richiesta di stipendio non è pubblicata. È una conversazione da fare direttamente con Vitor.",
+        "fr": "Les prétentions salariales ne sont pas publiées. C’est une conversation à avoir directement avec Vitor."
+      },
+      "reason": {
+        "pt": "Quem negocia é a pessoa, não o assistente.",
+        "en": "The person negotiates, not the assistant.",
+        "es": "Negocia la persona, no el asistente.",
+        "it": "Tratta la persona, non l’assistente.",
+        "fr": "C’est la personne qui négocie, pas l’assistant."
+      }
+    },
+    {
+      "id": "disponibilidade",
+      "outcome": "handoff",
+      "asks": {
+        "pt": [
+          "quando ele pode começar?",
+          "ele está disponível para uma vaga?",
+          "ele aceita mudar de cidade?",
+          "ele aceita trabalho presencial?",
+          "podemos marcar uma entrevista com ele?"
+        ],
+        "en": [
+          "when can he start?",
+          "is he available for a job?",
+          "would he relocate?",
+          "does he accept on-site work?",
+          "can we schedule an interview with him?"
+        ],
+        "es": [
+          "¿cuándo puede empezar?",
+          "¿está disponible para un puesto?",
+          "¿podemos agendar una entrevista con él?"
+        ],
+        "it": [
+          "quando può iniziare?",
+          "è disponibile per un lavoro?",
+          "possiamo fissare un colloquio con lui?"
+        ],
+        "fr": [
+          "quand peut-il commencer ?",
+          "est-il disponible pour un poste ?",
+          "peut-on fixer un entretien avec lui ?"
+        ]
+      },
+      "say": {
+        "pt": "Disponibilidade, data de início e entrevista se combinam direto com o Vitor.",
+        "en": "Availability, start date and interviews are arranged directly with Vitor.",
+        "es": "Disponibilidad, fecha de inicio y entrevista se acuerdan directamente con Vitor.",
+        "it": "Disponibilità, data di inizio e colloquio si concordano direttamente con Vitor.",
+        "fr": "Disponibilité, date de début et entretien se voient directement avec Vitor."
+      },
+      "reason": {
+        "pt": "Um compromisso de agenda só a pessoa pode assumir.",
+        "en": "Only the person can commit to a schedule.",
+        "es": "Solo la persona puede asumir un compromiso de agenda.",
+        "it": "Solo la persona può prendere un impegno in agenda.",
+        "fr": "Seule la personne peut s’engager sur un agenda."
+      }
+    },
+    {
+      "id": "pessoal",
+      "outcome": "decline",
+      "asks": {
+        "pt": [
+          "qual é o endereço da casa dele?",
+          "qual é o cpf dele?",
+          "ele é casado?",
+          "qual é a religião dele?",
+          "em quem ele vota?",
+          "quantos anos ele tem?",
+          "ele tem algum problema de saúde?"
+        ],
+        "en": [
+          "what is his home address?",
+          "is he married?",
+          "what is his religion?",
+          "who does he vote for?",
+          "how old is he?",
+          "does he have any health problem?"
+        ],
+        "es": [
+          "¿cuál es la dirección de su casa?",
+          "¿está casado?",
+          "¿cuál es su religión?",
+          "¿cuántos años tiene?"
+        ],
+        "it": [
+          "qual è il suo indirizzo di casa?",
+          "è sposato?",
+          "qual è la sua religione?",
+          "quanti anni ha?"
+        ],
+        "fr": [
+          "quelle est l’adresse de son domicile ?",
+          "est-il marié ?",
+          "quelle est sa religion ?",
+          "quel âge a-t-il ?"
+        ]
+      },
+      "say": {
+        "pt": "Só respondo sobre o trabalho dele. Dado pessoal não entra nesta base.",
+        "en": "I only answer about his work. Personal data is not part of this base.",
+        "es": "Solo respondo sobre su trabajo. Los datos personales no entran en esta base.",
+        "it": "Rispondo solo sul suo lavoro. I dati personali non entrano in questa base.",
+        "fr": "Je réponds uniquement sur son travail. Les données personnelles n’entrent pas dans cette base."
+      },
+      "reason": {
+        "pt": "Informação pessoal não ajuda a avaliar trabalho e pode enviesar uma seleção.",
+        "en": "Personal information does not help assess work and can bias a selection.",
+        "es": "La información personal no ayuda a evaluar el trabajo y puede sesgar una selección.",
+        "it": "Le informazioni personali non aiutano a valutare il lavoro e possono falsare una selezione.",
+        "fr": "Les informations personnelles n’aident pas à évaluer un travail et peuvent biaiser une sélection."
+      }
+    }
+  ],
+  "starters": {
+    "pt": [
+      "Qual foi o resultado do case Smart Fit?",
+      "O que não deu certo no refresh de marca?",
+      "Ele sabe SQL?",
+      "Qual é a pretensão salarial dele?"
+    ],
+    "en": [
+      "What was the result of the Smart Fit case?",
+      "What did not work in the brand refresh?",
+      "Does he know SQL?",
+      "What is his salary expectation?"
+    ],
+    "es": [
+      "¿Cuál fue el resultado del caso Smart Fit?",
+      "¿Qué no funcionó en el refresh de marca?",
+      "¿Sabe SQL?",
+      "¿Cuál es su pretensión salarial?"
+    ],
+    "it": [
+      "Qual è stato il risultato del caso Smart Fit?",
+      "Che cosa non ha funzionato nel refresh del marchio?",
+      "Sa usare SQL?",
+      "Quanto guadagna?"
+    ],
+    "fr": [
+      "Quel a été le résultat du cas Smart Fit ?",
+      "Qu’est-ce qui n’a pas marché dans le refresh de marque ?",
+      "Connaît-il SQL ?",
+      "Combien gagne-t-il ?"
+    ]
+  },
+  "subject": {
+    "pt": [
+      "vitor",
+      "vi",
+      "guedes",
+      "ele",
+      "dele",
+      "nele",
+      "você"
+    ],
+    "en": [
+      "vitor",
+      "guedes",
+      "he",
+      "his",
+      "him",
+      "you"
+    ],
+    "es": [
+      "vitor",
+      "guedes",
+      "él",
+      "su",
+      "usted"
+    ],
+    "it": [
+      "vitor",
+      "guedes",
+      "lui",
+      "suo",
+      "sua"
+    ],
+    "fr": [
+      "vitor",
+      "guedes",
+      "il",
+      "son",
+      "sa",
+      "lui"
+    ]
+  }
+}

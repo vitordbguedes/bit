@@ -80,6 +80,12 @@ export interface Base {
   name: Localized;
   /** Who answers when Bit does not. */
   owner: Localized;
+  /** One line on what the base is and who asks. */
+  about?: Localized;
+  /** Name of the source document, shown above the passages. */
+  document?: Localized;
+  /** Topic that answers "who is" and "what is" when no other subject is named. */
+  main?: string;
   /** Words that refer to the subject of the base ("ele", "vitor", "minha loja"). */
   subject?: LocalizedList;
   langs: Lang[];
@@ -143,6 +149,8 @@ export interface Answer {
   options: string[];
   suggestions: { text: string; fact?: string }[];
   urgent?: boolean;
+  /** Set when the only record on the subject is past its date. */
+  expired?: { fact: string; date: string };
   trace: Trace;
 }
 

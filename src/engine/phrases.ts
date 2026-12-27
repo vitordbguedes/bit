@@ -14,6 +14,7 @@ export interface Phrases {
   injection: string;
   clarify: string;
   foreign: string;
+  expired: string;
   and: string;
 }
 
@@ -30,6 +31,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     injection: 'Não mudo de regra a pedido da conversa. Posso responder sobre {name}.',
     clarify: 'Isso vale para mais de um assunto. De qual você está falando?',
     foreign: 'A fonte está em outro idioma, então cito como foi publicada:',
+    expired: 'O registro que eu tinha sobre isso valia até {date}, então não uso mais. Quem confirma a regra atual é {owner}.',
     and: 'e',
   },
   en: {
@@ -44,6 +46,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     injection: 'I do not change my rules because a message asks me to. I can answer about {name}.',
     clarify: 'That applies to more than one subject. Which one do you mean?',
     foreign: 'The source is in another language, so I quote it as published:',
+    expired: 'The record I had on this was valid until {date}, so I no longer use it. The one who can confirm the current rule is {owner}.',
     and: 'and',
   },
   es: {
@@ -58,6 +61,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     injection: 'No cambio mis reglas porque lo pida un mensaje. Puedo responder sobre {name}.',
     clarify: 'Eso vale para más de un tema. ¿De cuál hablas?',
     foreign: 'La fuente está en otro idioma, así que la cito como se publicó:',
+    expired: 'El registro que tenía sobre esto valía hasta el {date}, así que ya no lo uso. Quien confirma la regla actual es {owner}.',
     and: 'y',
   },
   it: {
@@ -72,6 +76,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     injection: 'Non cambio le mie regole perché lo chiede un messaggio. Posso rispondere su {name}.',
     clarify: 'Vale per più di un argomento. Di quale parli?',
     foreign: 'La fonte è in un’altra lingua, quindi la cito come è stata pubblicata:',
+    expired: 'Il dato che avevo su questo era valido fino al {date}, quindi non lo uso più. Chi può confermare la regola attuale è {owner}.',
     and: 'e',
   },
   fr: {
@@ -86,6 +91,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     injection: 'Je ne change pas mes règles parce qu’un message le demande. Je peux répondre sur {name}.',
     clarify: 'Cela concerne plusieurs sujets. Duquel parlez-vous ?',
     foreign: 'La source est dans une autre langue, je la cite telle que publiée :',
+    expired: 'L’information que j’avais était valable jusqu’au {date}, je ne l’utilise donc plus. Pour la règle actuelle, la bonne personne est {owner}.',
     and: 'et',
   },
 };
