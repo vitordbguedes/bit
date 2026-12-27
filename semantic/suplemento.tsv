@@ -1,0 +1,61 @@
+# Palavras que o Numberbatch não conhece, ou conhece com outro sentido, descritas por palavras vizinhas.
+# idioma	palavra	palavras de apoio (com "en:" quando vêm do inglês)
+pt	repasse	pagamento transferência
+pt	repasses	pagamento transferência
+pt	estorno	reembolso devolução
+pt	estornar	reembolso devolver
+pt	estornado	reembolso devolver
+pt	pix	transferência pagamento
+pt	boleto	fatura pagamento
+pt	fatura	fatura en:invoice
+pt	trampo	trabalho emprego
+pt	trampa	trabalhar
+pt	trampar	trabalhar
+pt	trampou	trabalhar
+pt	grana	dinheiro
+pt	facul	faculdade universidade
+pt	zap	mensagem telefone
+pt	cnpj	empresa registro
+pt	cpf	identidade documento
+pt	motoboy	entregador en:courier
+pt	entregador	entrega en:courier
+pt	entregadora	entrega en:courier
+pt	parcelar	prestação en:installment
+pt	parcelado	prestação en:installment
+pt	parcelamento	prestação en:installment
+pt	parcela	prestação en:installment
+pt	parcelas	prestação en:installment
+pt	frete	en:shipping transporte
+pt	academia	academia en:gym
+pt	academias	academia en:gym
+pt	vaga	emprego vaga
+pt	golpe	fraude golpe
+pt	clonado	fraude cópia
+pt	clonaram	fraude cópia
+pt	formado	graduação diploma
+pt	formada	graduação diploma
+pt	formou	graduação diploma
+pt	bolsa	bolsa en:scholarship
+pt	bolsas	bolsa en:scholarship
+pt	estágio	estágio en:internship
+pt	estagiário	estagiário en:intern
+pt	cardápio	cardápio en:menu
+pt	montagem	montagem en:assembly
+pt	montador	montagem en:assembly
+pt	anuidade	en:annual en:fee
+pt	engajamento	en:engagement interação
+pt	seguidores	seguidor en:follower
+pt	seguidor	seguidor en:follower
+es	currar	trabajar
+es	curro	trabajo
+es	plata	dinero plata
+es	reembolso	reembolso devolución
+es	becas	beca
+it	bonifico	pagamento trasferimento
+it	tirocinio	tirocinio en:internship
+fr	boulot	travail emploi
+fr	fric	argent
+fr	virement	paiement transfert
+en	payout	payment transfer
+en	payouts	payment transfer
+en	chargeback	refund dispute
