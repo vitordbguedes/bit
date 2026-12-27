@@ -10,3 +10,4 @@ coverage/
 semantic/.work/
 test-results/
 public/bases/
+public/eval/

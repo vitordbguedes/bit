@@ -90,10 +90,9 @@ interface Case {
  * hidden from the index and asked, and then its whole fact is hidden, which turns the same
  * question into one Bit should not answer. The dev questions, written by hand, weigh more.
  */
-export function cases(questions: Question[], model: EngineModel) {
-  const tables = loadTables();
+export function cases(questions: Question[], model: EngineModel, tables = loadTables(), bases: readonly string[] = BASE_IDS) {
   const today = new Date(DAY);
-  const bits = new Map(BASE_IDS.map((id) => [id as string, new Bit(loadBase(id), { tables, model, today })]));
+  const bits = new Map(bases.map((id) => [id, new Bit(loadBase(id as (typeof BASE_IDS)[number]), { tables, model, today })]));
   const known: Case[] = [];
   const hidden: Case[] = [];
   const rules: { reading: Reading; index: BaseIndex; policy?: string }[] = [];
@@ -118,7 +117,8 @@ export function cases(questions: Question[], model: EngineModel) {
   }
   const dev: Case[] = [];
   for (const q of questions) {
-    const bit = bits.get(q.base)!;
+    const bit = bits.get(q.base);
+    if (!bit) continue;
     let memory = emptyMemory();
     for (const earlier of q.before ?? []) memory = bit.ask(earlier, memory, { lang: q.lang }).memory;
     const index = bit.index(detectLang(q.question, q.lang).lang);
@@ -131,8 +131,8 @@ export function cases(questions: Question[], model: EngineModel) {
   return { known, hidden, dev, rules };
 }
 
-export function train(questions: Question[], start: EngineModel): EngineModel {
-  const { known, hidden, dev, rules } = cases(questions, start);
+export function train(questions: Question[], start: EngineModel, tables = loadTables(), bases: readonly string[] = BASE_IDS): EngineModel {
+  const { known, hidden, dev, rules } = cases(questions, start, tables, bases);
   let model = start;
   for (let round = 0; round < 2; round++) {
     const pairs: Sample[] = [];
