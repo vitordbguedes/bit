@@ -42,7 +42,7 @@ npm run avaliar
 
 ## Tabelas de palavras
 
-As tabelas em `public/vectors/` vêm do ConceptNet Numberbatch 19.08, licença CC BY-SA 4.0. O código é MIT. Ver [NOTICE](NOTICE).
+As tabelas em `public/vectors/` vêm do ConceptNet Numberbatch 19.08, licença CC BY-SA 4.0. A fonte Instrument Serif da assinatura, em `public/fonts/`, tem licença SIL Open Font License 1.1. O código é MIT. Ver [NOTICE](NOTICE).
 
 ## Autoria
 

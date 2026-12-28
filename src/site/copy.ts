@@ -40,6 +40,9 @@ export interface Copy {
   pasteName: string;
   pasteGo: string;
   credit: string;
+  by: string;
+  copyright: string;
+  portfolio: string;
   model: {
     label: string;
     legend: string;
@@ -92,6 +95,9 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Nome da base',
     pasteGo: 'Usar este texto',
     credit: 'Tabelas de palavras derivadas do ConceptNet Numberbatch 19.08, licença CC BY-SA 4.0.',
+    by: 'por',
+    copyright: '© 2026 Vitor Guedes · Bit, projeto autoral. Todos os direitos reservados.',
+    portfolio: 'Portfólio',
     model: {
       label: 'Maquete da base de fatos. Cada quarteirão é um tema e cada coluna é um fato publicado.',
       legend:
@@ -150,6 +156,9 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Base name',
     pasteGo: 'Use this text',
     credit: 'Word tables derived from ConceptNet Numberbatch 19.08, license CC BY-SA 4.0.',
+    by: 'by',
+    copyright: '© 2026 Vitor Guedes · Bit, an original project. All rights reserved.',
+    portfolio: 'Portfolio',
     model: {
       label: 'Scale model of the facts base. Each block is a topic and each column is a published fact.',
       legend:
@@ -208,6 +217,9 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Nombre de la base',
     pasteGo: 'Usar este texto',
     credit: 'Tablas de palabras derivadas de ConceptNet Numberbatch 19.08, licencia CC BY-SA 4.0.',
+    by: 'de',
+    copyright: '© 2026 Vitor Guedes · Bit, proyecto de autoría propia. Todos los derechos reservados.',
+    portfolio: 'Portafolio',
     model: {
       label: 'Maqueta de la base de hechos. Cada manzana es un tema y cada columna es un hecho publicado.',
       legend:
@@ -266,6 +278,9 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Nome della base',
     pasteGo: 'Usa questo testo',
     credit: 'Tabelle di parole derivate da ConceptNet Numberbatch 19.08, licenza CC BY-SA 4.0.',
+    by: 'di',
+    copyright: '© 2026 Vitor Guedes · Bit, progetto originale. Tutti i diritti riservati.',
+    portfolio: 'Portfolio',
     model: {
       label: 'Plastico della base di fatti. Ogni isolato è un tema e ogni colonna è un fatto pubblicato.',
       legend:
@@ -324,6 +339,9 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Nom de la base',
     pasteGo: 'Utiliser ce texte',
     credit: 'Tables de mots dérivées de ConceptNet Numberbatch 19.08, licence CC BY-SA 4.0.',
+    by: 'par',
+    copyright: '© 2026 Vitor Guedes · Bit, projet original. Tous droits réservés.',
+    portfolio: 'Portfolio',
     model: {
       label: 'Maquette de la base de faits. Chaque îlot est un thème et chaque colonne est un fait publié.',
       legend:

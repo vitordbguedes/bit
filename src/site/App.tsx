@@ -9,6 +9,7 @@ import { siteBase } from './assets';
 import { COPY } from './copy';
 import { loadBase, loadIndex, loadTables, type BaseCard } from './load';
 import { Maquete } from './model/Maquete';
+import { ByLine, SigFooter } from './Signature';
 
 type Page = 'ask' | 'method' | 'measure' | 'paste';
 
@@ -160,7 +161,10 @@ export function App({ embed = false, langHint, origem, onClose }: AppProps) {
               </div>
             </div>
             <div className="top-text">
-              <h1>{copy.title}</h1>
+              <div className="title-row">
+                <h1>{copy.title}</h1>
+                <ByLine copy={copy} />
+              </div>
               <p className="lede">{copy.lede}</p>
             </div>
             <p className="legend">{copy.model.legend}</p>
@@ -229,7 +233,7 @@ export function App({ embed = false, langHint, origem, onClose }: AppProps) {
             </button>
           </section>
         )}
-        {!embed && <p className="credit">{copy.credit}</p>}
+        {!embed && (base || error) && <SigFooter copy={copy} />}
       </div>
     </div>
   );
