@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import report from '../../eval/report.json';
 import { Bit } from '../engine/engine';
 import { baseFromText } from '../engine/paste';
@@ -8,6 +8,7 @@ import type { VectorTable } from '../engine/vectors';
 import { siteBase } from './assets';
 import { COPY } from './copy';
 import { loadBase, loadIndex, loadTables, type BaseCard } from './load';
+import { Maquete } from './model/Maquete';
 
 type Page = 'ask' | 'method' | 'measure' | 'paste';
 
@@ -116,6 +117,12 @@ export function App({ embed = false, langHint, origem, onClose }: AppProps) {
     setDraft('');
   };
 
+  const questions = useMemo(() => base?.starters?.[lang] ?? base?.starters?.pt ?? [], [base, lang]);
+  const askDemo = useCallback(
+    (text: string) => engine.current?.ask(text, emptyMemory(), { lang, fixedLang: true, ...(base?.kind === 'visitante' ? { threshold: 0.5 } : {}) }).answer,
+    [base, lang],
+  );
+
   const usePaste = () => {
     if (!tables || paste.trim().length < 8) return;
     const next = baseFromText(paste, pasteName ? { name: pasteName, lang } : { lang });
@@ -140,20 +147,24 @@ export function App({ embed = false, langHint, origem, onClose }: AppProps) {
       <div className={embed ? undefined : 'wrap'}>
         {!embed && (
           <header className="top">
-            <div>
+            <div className="top-bar">
               <p className="brand">
                 <a href="https://vitordbguedes.github.io/vitor-guedes-portfolio/">Vitor Guedes</a>
               </p>
+              <div className="lang" role="group" aria-label={copy.lang}>
+                {(['pt', 'en', 'es'] as Lang[]).map((id) => (
+                  <button key={id} type="button" className={lang === id ? 'on' : undefined} aria-pressed={lang === id} onClick={() => setLang(id)}>
+                    {id.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="top-text">
               <h1>{copy.title}</h1>
-              <p>{copy.lede}</p>
+              <p className="lede">{copy.lede}</p>
             </div>
-            <div className="lang" role="group" aria-label={copy.lang}>
-              {(['pt', 'en', 'es'] as Lang[]).map((id) => (
-                <button key={id} type="button" className={lang === id ? 'on' : undefined} aria-pressed={lang === id} onClick={() => setLang(id)}>
-                  {id.toUpperCase()}
-                </button>
-              ))}
-            </div>
+            <p className="legend">{copy.model.legend}</p>
+            <Maquete base={base} lang={lang} copy={copy} questions={questions} ask={askDemo} focus={turns.at(-1)} />
           </header>
         )}
         {!embed && (

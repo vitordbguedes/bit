@@ -40,6 +40,15 @@ export interface Copy {
   pasteName: string;
   pasteGo: string;
   credit: string;
+  model: {
+    label: string;
+    legend: string;
+    example: string;
+    yours: string;
+    confidence: string;
+    threshold: string;
+    facts: (n: number) => string;
+  };
   outcomes: Record<Outcome, string>;
   kinds: Record<string, string>;
 }
@@ -83,6 +92,16 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Nome da base',
     pasteGo: 'Usar este texto',
     credit: 'Tabelas de palavras derivadas do ConceptNet Numberbatch 19.08, licença CC BY-SA 4.0.',
+    model: {
+      label: 'Maquete da base de fatos. Cada quarteirão é um tema e cada coluna é um fato publicado.',
+      legend:
+        'A maquete é a própria base: cada quarteirão é um tema, cada coluna é um fato publicado. Quando chega uma pergunta, as colunas que o motor considerou sobem até a nota que ele deu a cada uma. As que sustentam a resposta acendem em azul, e a altura delas é a confiança da resposta. Abaixo do limiar de 0,6, o Bit não dá a resposta como certa: responde em parte, pergunta de volta ou passa para uma pessoa. Enquanto você não pergunta, a maquete percorre as perguntas de exemplo da base. A posição dos quarteirões no tabuleiro só organiza o desenho.',
+      example: 'Pergunta de exemplo da base',
+      yours: 'Sua pergunta',
+      confidence: 'confiança',
+      threshold: 'limiar',
+      facts: (n) => (n === 1 ? '1 fato' : `${n} fatos`),
+    },
     outcomes: {
       answer: 'Respondeu',
       partial: 'Respondeu em parte',
@@ -131,6 +150,16 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Base name',
     pasteGo: 'Use this text',
     credit: 'Word tables derived from ConceptNet Numberbatch 19.08, license CC BY-SA 4.0.',
+    model: {
+      label: 'Scale model of the facts base. Each block is a topic and each column is a published fact.',
+      legend:
+        'The model is the base itself: each block is a topic, each column a published fact. When a question arrives, the columns the engine considered rise to the score it gave each one. The ones that support the answer light up in blue, and their height is the confidence of the answer. Below the 0.6 threshold, Bit does not treat the answer as settled: it answers in part, asks back or hands off to a person. Until you ask, the model goes through the example questions of the base. Where a block sits on the board only organizes the drawing.',
+      example: 'Example question from the base',
+      yours: 'Your question',
+      confidence: 'confidence',
+      threshold: 'threshold',
+      facts: (n) => (n === 1 ? '1 fact' : `${n} facts`),
+    },
     outcomes: {
       answer: 'Answered',
       partial: 'Partial answer',
@@ -179,6 +208,16 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Nombre de la base',
     pasteGo: 'Usar este texto',
     credit: 'Tablas de palabras derivadas de ConceptNet Numberbatch 19.08, licencia CC BY-SA 4.0.',
+    model: {
+      label: 'Maqueta de la base de hechos. Cada manzana es un tema y cada columna es un hecho publicado.',
+      legend:
+        'La maqueta es la propia base: cada manzana es un tema, cada columna un hecho publicado. Cuando llega una pregunta, las columnas que el motor consideró suben hasta la nota que les dio. Las que sostienen la respuesta se encienden en azul, y su altura es la confianza de la respuesta. Por debajo del umbral de 0,6, Bit no da la respuesta por segura: responde en parte, pregunta de vuelta o pasa a una persona. Mientras no preguntes, la maqueta recorre las preguntas de ejemplo de la base. El lugar de cada manzana en el tablero solo ordena el dibujo.',
+      example: 'Pregunta de ejemplo de la base',
+      yours: 'Tu pregunta',
+      confidence: 'confianza',
+      threshold: 'umbral',
+      facts: (n) => (n === 1 ? '1 hecho' : `${n} hechos`),
+    },
     outcomes: {
       answer: 'Respondió',
       partial: 'Respondió en parte',
@@ -227,6 +266,16 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Nome della base',
     pasteGo: 'Usa questo testo',
     credit: 'Tabelle di parole derivate da ConceptNet Numberbatch 19.08, licenza CC BY-SA 4.0.',
+    model: {
+      label: 'Plastico della base di fatti. Ogni isolato è un tema e ogni colonna è un fatto pubblicato.',
+      legend:
+        'Il plastico è la base stessa: ogni isolato è un tema, ogni colonna un fatto pubblicato. Quando arriva una domanda, le colonne che il motore ha considerato salgono fino al punteggio che ha dato a ciascuna. Quelle che sostengono la risposta si accendono in blu, e la loro altezza è la confidenza della risposta. Sotto la soglia di 0,6, Bit non dà la risposta per certa: risponde in parte, richiede o passa a una persona. Finché non chiedi, il plastico scorre le domande di esempio della base. La posizione degli isolati sul tavolo serve solo a ordinare il disegno.',
+      example: 'Domanda di esempio della base',
+      yours: 'La tua domanda',
+      confidence: 'confidenza',
+      threshold: 'soglia',
+      facts: (n) => (n === 1 ? '1 fatto' : `${n} fatti`),
+    },
     outcomes: {
       answer: 'Ha risposto',
       partial: 'Ha risposto in parte',
@@ -275,6 +324,16 @@ export const COPY: Record<Lang, Copy> = {
     pasteName: 'Nom de la base',
     pasteGo: 'Utiliser ce texte',
     credit: 'Tables de mots dérivées de ConceptNet Numberbatch 19.08, licence CC BY-SA 4.0.',
+    model: {
+      label: 'Maquette de la base de faits. Chaque îlot est un thème et chaque colonne est un fait publié.',
+      legend:
+        'La maquette est la base elle-même : chaque îlot est un thème, chaque colonne un fait publié. Quand une question arrive, les colonnes que le moteur a considérées montent jusqu’à la note qu’il a donnée à chacune. Celles qui soutiennent la réponse s’allument en bleu, et leur hauteur est la confiance de la réponse. Sous le seuil de 0,6, Bit ne tient pas la réponse pour acquise : il répond en partie, redemande ou passe à une personne. Tant que vous ne demandez rien, la maquette parcourt les questions d’exemple de la base. La place des îlots sur le plateau sert seulement à ordonner le dessin.',
+      example: 'Question d’exemple de la base',
+      yours: 'Votre question',
+      confidence: 'confiance',
+      threshold: 'seuil',
+      facts: (n) => (n === 1 ? '1 fait' : `${n} faits`),
+    },
     outcomes: {
       answer: 'A répondu',
       partial: 'A répondu en partie',
