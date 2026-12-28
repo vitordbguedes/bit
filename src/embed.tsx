@@ -14,11 +14,18 @@ function open(options: { lang?: string; origem?: string } = {}) {
   if (!host) {
     host = document.createElement('div');
     host.id = 'bit-embed-root';
+    // Bit's stylesheet styles html and body, so it stays inside a shadow root and the host page keeps its look.
+    const shadow = host.attachShadow({ mode: 'open' });
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = new URL('bit.css', base).href;
+    const mount = document.createElement('div');
+    shadow.append(link, mount);
     document.body.append(host);
+    root = createRoot(mount);
   }
   host.hidden = false;
-  root ??= createRoot(host);
-  root.render(
+  root?.render(
     <StrictMode>
       <App embed langHint={options.lang} origem={options.origem} onClose={() => { if (host) host.hidden = true; }} />
     </StrictMode>,
