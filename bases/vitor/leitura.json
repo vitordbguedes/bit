@@ -49,7 +49,53 @@
       "overview": [
         "perfil.resumo.atuacao",
         "perfil.resumo.tese",
-        "perfil.contexto.hoje"
+        "perfil.contexto.projetos"
+      ]
+    },
+    "foco": {
+      "name": {
+        "pt": "Foco profissional",
+        "en": "Professional focus",
+        "es": "Enfoque profesional",
+        "it": "Focus professionale",
+        "fr": "Positionnement professionnel"
+      },
+      "aliases": {
+        "pt": [
+          "foco",
+          "posicionamento",
+          "frentes de atuação",
+          "especialidade",
+          "pilares"
+        ],
+        "en": [
+          "focus",
+          "positioning",
+          "specialty",
+          "pillars",
+          "areas of focus"
+        ],
+        "es": [
+          "enfoque",
+          "posicionamiento",
+          "especialidad",
+          "pilares"
+        ],
+        "it": [
+          "focus",
+          "posizionamento",
+          "specializzazione",
+          "pilastri"
+        ],
+        "fr": [
+          "positionnement",
+          "spécialité",
+          "piliers",
+          "axes"
+        ]
+      },
+      "overview": [
+        "foco.resumo.frentes"
       ]
     },
     "smart-fit": {
@@ -1111,12 +1157,6 @@
   },
   "facts": {
     "perfil.resumo.atuacao": {
-      "say": {
-        "en": "Vitor Guedes is a marketing professional who works with MarTech, brand strategy, operations and AI products.",
-        "es": "Vitor Guedes es profesional de marketing y trabaja con MarTech, brand strategy, operaciones y producto con IA.",
-        "it": "Vitor Guedes è un professionista del marketing e lavora con MarTech, brand strategy, operations e prodotti con l'IA.",
-        "fr": "Vitor Guedes est un professionnel du marketing et travaille en MarTech, brand strategy, opérations et produits avec l'IA."
-      },
       "asks": {
         "pt": [
           "quem é o Vitor?",
@@ -1205,12 +1245,6 @@
       }
     },
     "perfil.contexto.hoje": {
-      "say": {
-        "en": "Since July 2026, he has been responsible for three accounts at Camila, in brand strategy, client service and planning.",
-        "es": "Desde julio de 2026 responde por tres cuentas en Camila, en brand strategy, atención al cliente y planificación.",
-        "it": "Da luglio 2026 segue tre clienti in Camila, tra brand strategy, account e pianificazione.",
-        "fr": "Depuis juillet 2026, il est responsable de trois comptes chez Camila, en brand strategy, relation client et planning."
-      },
       "asks": {
         "pt": [
           "o que ele faz hoje?",
@@ -1249,13 +1283,6 @@
       }
     },
     "perfil.contexto.projetos": {
-      "say": {
-        "pt": "Ele mantém nove projetos próprios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
-        "en": "He keeps nine AI projects of his own: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit and crIAtiva.",
-        "es": "Mantiene nueve proyectos propios de IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit y crIAtiva.",
-        "it": "Porta avanti nove progetti propri di IA: Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit e crIAtiva.",
-        "fr": "Il mène neuf projets d'IA à lui : Contraprova, Projeto ANT, Pulse, A mesa compartilhada, Isca, Quiz de Cápsulas, FlightS, Bit et crIAtiva."
-      },
       "asks": {
         "pt": [
           "quais são os projetos dele?",
@@ -1348,7 +1375,7 @@
           "me mostra números do trabalho dele",
           "quais são as maiores conquistas dele?",
           "quais números ele tem para mostrar?",
-          "qual foi o maior impacto dele?",
+          "qual foi o maior resultado dele?",
           "ele tem resultado comprovado?"
         ],
         "en": [
@@ -1356,7 +1383,7 @@
           "what results has he delivered?",
           "show me numbers from his work",
           "what are his biggest achievements?",
-          "what impact has he had?",
+          "what is his biggest result?",
           "what numbers can he show?"
         ],
         "es": [
@@ -1416,6 +1443,210 @@
           "quels sont ses loisirs ?",
           "que fait-il pendant son temps libre ?",
           "fait-il du sport ?"
+        ]
+      }
+    },
+    "foco.resumo.frentes": {
+      "asks": {
+        "pt": [
+          "qual é o foco dele?",
+          "qual é o posicionamento dele?",
+          "em que frentes ele atua?",
+          "qual é a especialidade dele?",
+          "ele é especialista em quê?",
+          "quais são os pilares do trabalho dele?"
+        ],
+        "en": [
+          "what is his focus?",
+          "what is his positioning?",
+          "what are his areas of focus?",
+          "what does he specialize in?",
+          "what are the pillars of his work?"
+        ],
+        "es": [
+          "¿cuál es su enfoque?",
+          "¿cuál es su posicionamiento?",
+          "¿en qué se especializa?"
+        ],
+        "it": [
+          "qual è il suo focus?",
+          "qual è il suo posizionamento?",
+          "in che cosa è specializzato?"
+        ],
+        "fr": [
+          "quel est son positionnement ?",
+          "sur quels axes travaille-t-il ?",
+          "quelle est sa spécialité ?"
+        ]
+      }
+    },
+    "foco.acao.produto": {
+      "asks": {
+        "pt": [
+          "ele entende de produto digital?",
+          "ele sabe tirar um produto do papel?",
+          "como ele trabalha com tecnologia e produto?",
+          "ele coloca os próprios produtos no ar?"
+        ],
+        "en": [
+          "does he understand digital product?",
+          "can he take a product from idea to launch?",
+          "how does he work with technology and product?",
+          "does he ship his own products?"
+        ],
+        "es": [
+          "¿entiende de producto digital?",
+          "¿cómo trabaja con tecnología y producto?"
+        ],
+        "it": [
+          "capisce di prodotto digitale?",
+          "come lavora con tecnologia e prodotto?"
+        ],
+        "fr": [
+          "s'y connaît-il en produit digital ?",
+          "comment travaille-t-il la technologie et le produit ?"
+        ]
+      }
+    },
+    "foco.acao.ia": {
+      "asks": {
+        "pt": [
+          "como são os produtos dele com IA?",
+          "como ele usa LLMs nos produtos?",
+          "o que acontece quando o modelo falha?",
+          "ele constrói produtos com IA?"
+        ],
+        "en": [
+          "what are his AI products like?",
+          "how does he use LLMs in his products?",
+          "what happens when the model fails?",
+          "does he build products with AI?"
+        ],
+        "es": [
+          "¿cómo son sus productos con IA?",
+          "¿qué pasa cuando el modelo falla?"
+        ],
+        "it": [
+          "come sono i suoi prodotti con l'IA?",
+          "che cosa succede quando il modello sbaglia?"
+        ],
+        "fr": [
+          "comment sont ses produits avec IA ?",
+          "que se passe-t-il quand le modèle échoue ?"
+        ]
+      }
+    },
+    "foco.ferramenta.martech": {
+      "asks": {
+        "pt": [
+          "ele entende de MarTech?",
+          "qual é a experiência dele com MarTech e CRM?",
+          "ele sabe usar CRM?",
+          "ele faz automação de marketing?",
+          "que ferramentas de MarTech ele usa?"
+        ],
+        "en": [
+          "does he know MarTech?",
+          "what is his experience with MarTech and CRM?",
+          "can he use a CRM?",
+          "does he do marketing automation?",
+          "which MarTech tools does he use?"
+        ],
+        "es": [
+          "¿sabe de MarTech?",
+          "¿qué experiencia tiene con MarTech y CRM?"
+        ],
+        "it": [
+          "conosce il MarTech?",
+          "che esperienza ha con MarTech e CRM?"
+        ],
+        "fr": [
+          "connaît-il la MarTech ?",
+          "quelle expérience a-t-il en MarTech et CRM ?"
+        ]
+      }
+    },
+    "foco.acao.dados": {
+      "asks": {
+        "pt": [
+          "como ele usa dados para decidir?",
+          "ele toma decisão com base em dados?",
+          "ele é orientado a dados?",
+          "como ele acha a causa de um problema?"
+        ],
+        "en": [
+          "how does he use data to decide?",
+          "does he make data-driven decisions?",
+          "is he data driven?",
+          "how does he find the root cause of a problem?"
+        ],
+        "es": [
+          "¿cómo usa los datos para decidir?",
+          "¿decide con base en datos?"
+        ],
+        "it": [
+          "come usa i dati per decidere?",
+          "decide in base ai dati?"
+        ],
+        "fr": [
+          "comment utilise-t-il les données pour décider ?",
+          "décide-t-il à partir des données ?"
+        ]
+      }
+    },
+    "foco.acao.negocio": {
+      "asks": {
+        "pt": [
+          "ele tem visão de negócio?",
+          "ele pensa em negócio?",
+          "como ele convence quem decide?",
+          "ele entende de custo e risco?"
+        ],
+        "en": [
+          "does he have business sense?",
+          "does he think about the business?",
+          "how does he win over decision makers?",
+          "does he understand cost and risk?"
+        ],
+        "es": [
+          "¿tiene visión de negocio?",
+          "¿cómo convence a quien decide?"
+        ],
+        "it": [
+          "ha visione di business?",
+          "come convince chi decide?"
+        ],
+        "fr": [
+          "a-t-il le sens du business ?",
+          "comment convainc-t-il ceux qui décident ?"
+        ]
+      }
+    },
+    "foco.resultado.pessoas": {
+      "asks": {
+        "pt": [
+          "qual é o impacto do trabalho dele nas pessoas?",
+          "como o trabalho dele afeta as pessoas?",
+          "ele pensa no cliente final?",
+          "que impacto ele teve em times?"
+        ],
+        "en": [
+          "what impact does his work have on people?",
+          "how does his work affect people?",
+          "does he think about the end customer?",
+          "what impact has he had on teams?"
+        ],
+        "es": [
+          "¿qué impacto tiene su trabajo en las personas?",
+          "¿piensa en el cliente final?"
+        ],
+        "it": [
+          "che impatto ha il suo lavoro sulle persone?",
+          "pensa al cliente finale?"
+        ],
+        "fr": [
+          "quel impact son travail a-t-il sur les personnes ?",
+          "pense-t-il au client final ?"
         ]
       }
     },
@@ -4483,33 +4714,33 @@
   ],
   "starters": {
     "pt": [
+      "Qual é o foco dele?",
       "Qual foi o resultado do case Smart Fit?",
       "O que não deu certo no refresh de marca?",
-      "Ele sabe SQL?",
       "Qual é a pretensão salarial dele?"
     ],
     "en": [
+      "What is his focus?",
       "What was the result of the Smart Fit case?",
       "What did not work in the brand refresh?",
-      "Does he know SQL?",
       "What is his salary expectation?"
     ],
     "es": [
+      "¿Cuál es su enfoque?",
       "¿Cuál fue el resultado del caso Smart Fit?",
       "¿Qué no funcionó en el refresh de marca?",
-      "¿Sabe SQL?",
       "¿Cuál es su pretensión salarial?"
     ],
     "it": [
+      "Qual è il suo focus?",
       "Qual è stato il risultato del caso Smart Fit?",
       "Che cosa non ha funzionato nel refresh del marchio?",
-      "Sa usare SQL?",
       "Quanto guadagna?"
     ],
     "fr": [
+      "Quel est son positionnement ?",
       "Quel a été le résultat du cas Smart Fit ?",
       "Qu’est-ce qui n’a pas marché dans le refresh de marque ?",
-      "Connaît-il SQL ?",
       "Combien gagne-t-il ?"
     ]
   },
