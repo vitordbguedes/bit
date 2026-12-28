@@ -8,3 +8,8 @@ https://github.com/commonsense/conceptnet-numberbatch
 License: Creative Commons Attribution-ShareAlike 4.0
 https://creativecommons.org/licenses/by-sa/4.0/
 These tables are not covered by the MIT license of the code.
+
+Font in public/fonts/
+Instrument Serif, from the npm package @fontsource/instrument-serif
+Copyright 2022 The Instrument Serif Project Authors
+License: SIL Open Font License 1.1 (see public/fonts/OFL.txt)
