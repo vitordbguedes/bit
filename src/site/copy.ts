@@ -25,6 +25,16 @@ export interface Copy {
   method: string[];
   measureTitle: string;
   measureLead: string;
+  measureNote: string;
+  measure: {
+    n: string;
+    accuracy: string;
+    answered: string;
+    risk: string;
+    invention: string;
+    threshold: string;
+    method: string;
+  };
   pasteTitle: string;
   pasteLead: string;
   pasteName: string;
@@ -66,6 +76,8 @@ export const COPY: Record<Lang, Copy> = {
     ],
     measureTitle: 'O que a medida mostrou',
     measureLead: '303 perguntas reservadas, que o treino não viu. Os números abaixo saem de eval/report.json.',
+    measureNote: 'A tabela de métodos usa só as 249 perguntas simples, uma de cada vez. Por isso a acurácia dela não é a mesma do resumo.',
+    measure: { n: 'perguntas', accuracy: 'acurácia', answered: 'respondidas', risk: 'risco', invention: 'invenção', threshold: 'limiar', method: 'método' },
     pasteTitle: 'Perguntar sobre o seu texto',
     pasteLead: 'Cole um regulamento, um FAQ ou notas de reunião. O Bit cita o trecho. Não inventa o que o texto não diz.',
     pasteName: 'Nome da base',
@@ -112,6 +124,8 @@ export const COPY: Record<Lang, Copy> = {
     ],
     measureTitle: 'What the measurement showed',
     measureLead: '303 reserved questions, never used in training. The numbers below come from eval/report.json.',
+    measureNote: 'The method table uses only the 249 single questions, one at a time. That is why its accuracy is not the same as the summary.',
+    measure: { n: 'questions', accuracy: 'accuracy', answered: 'answered', risk: 'risk', invention: 'invention', threshold: 'threshold', method: 'method' },
     pasteTitle: 'Ask about your own text',
     pasteLead: 'Paste a policy, a FAQ or meeting notes. Bit quotes the passage. It does not invent what the text does not say.',
     pasteName: 'Base name',
@@ -158,6 +172,8 @@ export const COPY: Record<Lang, Copy> = {
     ],
     measureTitle: 'Lo que mostró la medida',
     measureLead: '303 preguntas reservadas, que el entrenamiento no vio. Los números salen de eval/report.json.',
+    measureNote: 'La tabla de métodos usa solo las 249 preguntas simples, una por vez. Por eso su exactitud no es la misma del resumen.',
+    measure: { n: 'preguntas', accuracy: 'exactitud', answered: 'respondidas', risk: 'riesgo', invention: 'invención', threshold: 'umbral', method: 'método' },
     pasteTitle: 'Preguntar sobre tu texto',
     pasteLead: 'Pega un reglamento, un FAQ o notas de reunión. Bit cita el fragmento. No inventa lo que el texto no dice.',
     pasteName: 'Nombre de la base',
@@ -204,6 +220,8 @@ export const COPY: Record<Lang, Copy> = {
     ],
     measureTitle: 'Cosa ha mostrato la misura',
     measureLead: '303 domande riservate, mai usate nell addestramento. I numeri escono da eval/report.json.',
+    measureNote: 'La tabella dei metodi usa solo le 249 domande semplici, una alla volta. Per questo la sua accuratezza non è quella del riepilogo.',
+    measure: { n: 'domande', accuracy: 'accuratezza', answered: 'risposte', risk: 'rischio', invention: 'invenzione', threshold: 'soglia', method: 'metodo' },
     pasteTitle: 'Chiedere sul tuo testo',
     pasteLead: 'Incolla un regolamento, una FAQ o note di riunione. Bit cita il brano. Non inventa ciò che il testo non dice.',
     pasteName: 'Nome della base',
@@ -250,6 +268,8 @@ export const COPY: Record<Lang, Copy> = {
     ],
     measureTitle: 'Ce que la mesure a montré',
     measureLead: '303 questions réservées, jamais vues à l entraînement. Les chiffres viennent de eval/report.json.',
+    measureNote: 'Le tableau des méthodes utilise seulement les 249 questions simples, une à la fois. C est pourquoi son exactitude n est pas celle du résumé.',
+    measure: { n: 'questions', accuracy: 'exactitude', answered: 'répondues', risk: 'risque', invention: 'invention', threshold: 'seuil', method: 'méthode' },
     pasteTitle: 'Demander sur votre texte',
     pasteLead: 'Collez un règlement, une FAQ ou des notes de réunion. Bit cite l extrait. Il n invente pas ce que le texte ne dit pas.',
     pasteName: 'Nom de la base',

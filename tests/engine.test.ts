@@ -55,5 +55,11 @@ describe('texto colado', () => {
     const { answer } = bit.ask('Qual o horário da loja?', emptyMemory(), { lang: 'pt', fixedLang: true, threshold: 0.5 });
     expect(answer.outcome).toBe('answer');
     expect(answer.sentences.some((s) => s.text.includes('9h'))).toBe(true);
+    const hours = bit.ask('Horário de funcionamento', emptyMemory(), { lang: 'pt', fixedLang: true, threshold: 0.5 });
+    expect(hours.answer.outcome).toBe('answer');
+    expect(hours.answer.sentences.some((s) => s.text.includes('9h'))).toBe(true);
+    const price = bit.ask('Qual o preço?', emptyMemory(), { lang: 'pt', fixedLang: true, threshold: 0.5 });
+    expect(price.answer.outcome).not.toBe('answer');
+    expect(price.answer.sentences.some((s) => s.text.includes('9h'))).toBe(false);
   });
 });

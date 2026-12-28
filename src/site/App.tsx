@@ -383,6 +383,7 @@ function Ask(props: {
 
 function Measure({ copy }: { copy: (typeof COPY)[Lang] }) {
   const test = report.test;
+  const label = copy.measure;
   return (
     <section className="page">
       <h2>{copy.measureTitle}</h2>
@@ -390,27 +391,27 @@ function Measure({ copy }: { copy: (typeof COPY)[Lang] }) {
       <table>
         <tbody>
           <tr>
-            <th>n</th>
+            <th>{label.n}</th>
             <td>{test.n}</td>
           </tr>
           <tr>
-            <th>accuracy</th>
+            <th>{label.accuracy}</th>
             <td>{pct(test.accuracy)}</td>
           </tr>
           <tr>
-            <th>answered</th>
+            <th>{label.answered}</th>
             <td>{pct(test.answered)}</td>
           </tr>
           <tr>
-            <th>risk</th>
+            <th>{label.risk}</th>
             <td>{pct(test.risk)}</td>
           </tr>
           <tr>
-            <th>invention</th>
+            <th>{label.invention}</th>
             <td>{pct(test.invention)}</td>
           </tr>
           <tr>
-            <th>threshold</th>
+            <th>{label.threshold}</th>
             <td>{report.threshold}</td>
           </tr>
           <tr>
@@ -419,13 +420,14 @@ function Measure({ copy }: { copy: (typeof COPY)[Lang] }) {
           </tr>
         </tbody>
       </table>
+      <p>{copy.measureNote}</p>
       <table>
         <thead>
           <tr>
-            <th>method</th>
-            <th>accuracy</th>
-            <th>risk</th>
-            <th>invention</th>
+            <th>{label.method}</th>
+            <th>{label.accuracy}</th>
+            <th>{label.risk}</th>
+            <th>{label.invention}</th>
           </tr>
         </thead>
         <tbody>

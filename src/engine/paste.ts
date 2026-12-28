@@ -62,7 +62,18 @@ export function baseFromText(input: string, options: { name?: string; lang?: Lan
       topic ??= open(clean(name));
       for (const p of passages(body)) {
         const id = `${topic.id}.${facts.length + 1}`;
-        facts.push({ id, topic: topic.id, aspect: 'regra', text: { [lang]: p }, state: 'declarado', ...(question ? { asks: { [lang]: [question] } } : {}) });
+        const heading = topic.name[lang];
+        // The heading is how people ask. It is an example, not a sentence to quote.
+        const examples = [...new Set([heading, question].filter((item): item is string => Boolean(item)))];
+        const firstOfTopic = !facts.some((f) => f.topic === topic!.id);
+        facts.push({
+          id,
+          topic: topic.id,
+          aspect: 'regra',
+          text: { [lang]: p },
+          state: 'declarado',
+          ...(firstOfTopic && examples.length ? { asks: { [lang]: examples } } : question ? { asks: { [lang]: [question] } } : {}),
+        });
         if (topic.overview!.length < 3) topic.overview!.push(id);
       }
       question = undefined;
