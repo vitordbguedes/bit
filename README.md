@@ -10,6 +10,7 @@ Assistente que responde só com o que está registrado, mostra o trecho ao lado 
 - Busca o fato na base, mede a confiança e escolhe uma saída: responde, responde em parte, pergunta de volta, passa para uma pessoa, ou recusa.
 - Cita o trecho publicado. Não escreve frase nova.
 - Nesta versão nenhum modelo de linguagem entra na resposta.
+- No topo, uma maquete da base: cada tema é um quarteirão e cada fato, uma coluna. A cada pergunta, as colunas que o motor considerou sobem até a nota dele, e as que sustentam a resposta acendem na altura da confiança.
 
 Há quatro bases: o trabalho de Vitor Guedes, tirado do portfólio, e três bases fictícias (Tamarim Entregas, Casa Murici, Cartão Aroeira). Também dá para colar um texto e perguntar sobre ele.
 
