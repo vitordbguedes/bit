@@ -29,7 +29,12 @@ function passages(text: string, limit = 260): string[] {
  */
 export function baseFromText(input: string, options: { name?: string; lang?: Lang } = {}): Base {
   const text = input.replace(/\r\n?/g, '\n').slice(0, 200_000);
-  const lang = detectLang(text.slice(0, 4000), options.lang ?? 'pt').lang;
+  const fallback = options.lang ?? 'pt';
+  const guess = detectLang(text.slice(0, 4000), fallback);
+  // "a", "as" and "à" also appear in Portuguese, so a short PT paste can look French.
+  const frenchMarks = /[çœ]/i.test(text) || /\b(le|les|une|des|dans|avec|pour|est-ce)\b/i.test(text);
+  const falseFrench = guess.lang === 'fr' && fallback !== 'fr' && !frenchMarks;
+  const lang = guess.confident && !falseFrench ? guess.lang : fallback;
   const name = options.name ?? { pt: 'o seu texto', en: 'your text', es: 'tu texto', it: 'il tuo testo', fr: 'votre texte' }[lang];
   const topics: Topic[] = [];
   const facts: Fact[] = [];
@@ -49,10 +54,26 @@ export function baseFromText(input: string, options: { name?: string; lang?: Lan
       const body = clean(paragraph.join(' '));
       paragraph = [];
       if (body.length < 3) return;
+      // A short label such as "Horário" names the topic. It is not a passage to quote.
+      if (!/[.!?]/.test(body) && !/\d/.test(body) && body.split(/\s+/).length <= 4) {
+        topic = open(body);
+        return;
+      }
       topic ??= open(clean(name));
       for (const p of passages(body)) {
         const id = `${topic.id}.${facts.length + 1}`;
-        facts.push({ id, topic: topic.id, aspect: 'regra', text: { [lang]: p }, state: 'declarado', ...(question ? { asks: { [lang]: [question] } } : {}) });
+        const heading = topic.name[lang];
+        // The heading is how people ask. It is an example, not a sentence to quote.
+        const examples = [...new Set([heading, question].filter((item): item is string => Boolean(item)))];
+        const firstOfTopic = !facts.some((f) => f.topic === topic!.id);
+        facts.push({
+          id,
+          topic: topic.id,
+          aspect: 'regra',
+          text: { [lang]: p },
+          state: 'declarado',
+          ...(firstOfTopic && examples.length ? { asks: { [lang]: examples } } : question ? { asks: { [lang]: [question] } } : {}),
+        });
         if (topic.overview!.length < 3) topic.overview!.push(id);
       }
       question = undefined;
