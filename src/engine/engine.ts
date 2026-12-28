@@ -1,6 +1,6 @@
 import { decide, domainFit, matchPolicy, type Decision, type EngineModel } from './decide';
 import { buildIndex, pick, wording, type BaseIndex } from './index';
-import { MODEL } from './model';
+import { MODEL, PASTED, WORDS_ONLY } from './model';
 import { PHRASES, fill, looksLikeInjection, socialAct } from './phrases';
 import { readQuestion, type Reading } from './read';
 import { detectLang, fold } from './text';
@@ -28,6 +28,9 @@ export interface Turn {
   memory: Memory;
 }
 
+/** Rank from which a fact is worth showing next to a question it does not settle. */
+const NEAR = 0.35;
+
 const now = () => (typeof performance === 'undefined' ? Date.now() : performance.now());
 
 const JOIN: Record<Lang, RegExp> = {
@@ -48,7 +51,7 @@ export class Bit {
   constructor(base: Base, options: BitOptions = {}) {
     this.base = base;
     this.tables = options.tables ?? {};
-    this.model = options.model ?? MODEL;
+    this.model = options.model ?? (base.kind === 'visitante' ? PASTED : Object.keys(this.tables).length ? MODEL : WORDS_ONLY);
     this.today = options.today ?? new Date();
   }
 
@@ -109,9 +112,10 @@ export class Bit {
       evidence: [...new Set(sentences.flatMap((s) => s.facts))],
       confidence: 0,
       threshold,
+      near: [],
       missing: [],
       options: [],
-      suggestions: this.suggest(index, lang, memory, []),
+      suggestions: this.suggest(index, lang, memory, [], undefined, text),
       trace: trace(),
       ...extra,
     });
@@ -194,7 +198,7 @@ export class Bit {
         confidence: Math.min(...good.map((d) => d.confidence)),
         missing,
         trace: tracing(good[0]!),
-        suggestions: this.suggest(index, lang, state, selected, good[0]!.topic),
+        suggestions: this.suggest(index, lang, state, selected, good[0]!.topic, text),
       });
       return { answer, memory: this.remember(state, good.map((d) => d.topic), reading.aspects, selected) };
     }
@@ -212,7 +216,7 @@ export class Bit {
           confidence: decision.confidence,
           missing: decision.missing,
           trace: tracing(decision),
-          suggestions: this.suggest(index, lang, state, facts, topic.id),
+          suggestions: this.suggest(index, lang, state, facts, topic.id, text),
         }),
         memory: this.remember(state, [topic.id], reading.aspects, facts),
       };
@@ -220,8 +224,11 @@ export class Bit {
 
     const named = [...reading.topics].filter(([, t]) => t.via === 'alias').map(([id]) => id);
     const inside = reading.mentionsSubject || top !== undefined || domainFit(reading, index.facts) >= 0.55;
+    const best = decision.candidates[0]?.score ?? 0;
+    const near = decision.candidates.filter((c) => c.score >= NEAR && c.score >= best * 0.7 && !index.expired.has(c.fact)).slice(0, 2).map((c) => c.fact);
     return {
-      answer: reply(inside ? 'handoff' : 'decline', [plain(inside ? say.handoff : say.outside)], {
+      answer: reply(inside || near.length ? 'handoff' : 'decline', [plain(near.length ? say.unsure : inside ? say.handoff : say.outside)], {
+        near,
         confidence: decision.confidence,
         missing: decision.missing,
         trace: tracing(decision),
@@ -269,6 +276,8 @@ export class Bit {
   private ambiguity(r: Reading, d: Decision, index: BaseIndex): string[] {
     const top = d.candidates[0];
     if (!top || !index.topicById.get(top.topic)?.thing || r.topics.has(top.topic)) return [];
+    // The owner wrote this very question for one fact only: that settles which one is meant.
+    if (top.features['literal'] === 1 && d.candidates.filter((c) => c.features['literal'] === 1).length === 1) return [];
     const seen: string[] = [];
     for (const c of d.candidates) {
       if (seen.length >= 4 || c.score < top.score * 0.75) break;
@@ -289,12 +298,17 @@ export class Bit {
   }
 
   /** Follow-up questions the base can answer, starting with what was just discussed. */
-  private suggest(index: BaseIndex, lang: Lang, memory: Memory, used: string[], topic?: string): Answer['suggestions'] {
+  private suggest(index: BaseIndex, lang: Lang, memory: Memory, used: string[], topic?: string, asked = ''): Answer['suggestions'] {
     const seen = new Set([...memory.shown, ...used]);
     const asksOf = (id: string) => index.factById.get(id)?.asks?.[lang]?.[0];
     const near = index.facts.filter((f) => f.fact.topic === topic && !f.expired && !seen.has(f.fact.id)).flatMap((f) => (asksOf(f.fact.id) ? [{ text: asksOf(f.fact.id)!, fact: f.fact.id }] : []));
     const starters = (this.base.starters?.[lang] ?? []).map((text) => ({ text }));
-    return [...near.slice(0, 2), ...starters].filter((s, i, all) => all.findIndex((o) => o.text === s.text) === i).slice(0, 3);
+    const same = (a: string, b: string) => fold(a).replace(/[^a-z0-9]/g, '') === fold(b).replace(/[^a-z0-9]/g, '');
+    const upper = (s: string) => s.replace(/\p{L}/u, (c) => c.toUpperCase());
+    return [...near.slice(0, 2), ...starters]
+      .filter((s, i, all) => !same(s.text, asked) && all.findIndex((o) => same(o.text, s.text)) === i)
+      .slice(0, 3)
+      .map((s) => ({ ...s, text: upper(s.text) }));
   }
 
   policy(id: string): Policy | undefined {

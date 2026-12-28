@@ -1,5 +1,5 @@
 import { detectLang } from './text';
-import type { Base, Fact, Lang, Topic } from './types';
+import type { Aspect, Base, Fact, Lang, Topic } from './types';
 
 const HEADING = /^(#{1,6}\s+.+|[^.!?]{3,70}:|\d+(?:\.\d+)*[.)]?\s+\p{Lu}[^.!?]{2,70})$/u;
 const BULLET = /^\s*(?:[-*\u2022\u2013]|\d+[.)])\s+/;
@@ -7,21 +7,29 @@ const QUESTION = /^(?:[PQ]\s*[:.)]\s*)?(.{6,160}\?)$/;
 
 const clean = (s: string) => s.replace(/[*_`]{1,3}/g, '').replace(/\s+/g, ' ').trim();
 
-/** Breaks a paragraph into passages short enough to be quoted whole. */
-function passages(text: string, limit = 260): string[] {
+/** Sentences that lean on the one before ("In that case...", "Ela vale...") are quoted together with it. */
+const LEANS = /^(?:el[ea]s?|iss[oa]|ess[ea]s?|nes[st][ea]s?|também|além disso|por[ée]m|mas|caso contrário|it|they|this|that|these|those|in that case|but|also|otherwise|however|ellos?|ellas?|es[oa]s?|est[oa]s?|también|pero|en ese caso|quest[oaie]|quell[oaie]|anche|ma|in tal caso|ils?|elles?|ce(?:la|ci|tte|s)?|aussi|mais|dans ce cas)(?![\p{L}])/iu;
+
+/** Breaks a paragraph into passages: one sentence each, unless it only makes sense with the previous one. */
+function passages(text: string): string[] {
   const sentences = text.match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]*(?:\s+|$)/g) ?? [text];
   const out: string[] = [];
-  let current = '';
-  for (const s of sentences) {
-    if (current && (current + s).length > limit) {
-      out.push(current.trim());
-      current = '';
-    }
-    current += s;
+  for (const raw of sentences) {
+    const s = raw.trim();
+    if (!s) continue;
+    const last = out.length - 1;
+    if (last >= 0 && (LEANS.test(s) || s.length < 18 || out[last]!.length < 18) && out[last]!.length + s.length < 320) out[last] += ` ${s}`;
+    else out.push(s);
   }
-  if (current.trim()) out.push(current.trim());
   return out;
 }
+
+const MONEY = /(?:R\$|US\$|€|£|\$)\s?\d|\d\s?(?:%|reais|euros?|d[oó]lar|dollars?)|\bgr[aá]tis\b|\bgratuit|\bfree\b|\bgratis\b/i;
+const TIME = /\b\d+\s?(?:h\b|:\d\d|horas?|hours?|heures?|ore\b|dias?|d[ií]as?|days?|jours?|giorni|semanas?|weeks?|semaines?|settimane|mes(?:es)?|months?|mois|minut\w*|anos?|years?)|\b(?:segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|mi[eé]rcoles|jueves|viernes|lun[eé]d[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b/i;
+const CONTACT = /@[\w-]+\.|\+?\d[\d\s().-]{7,}\d|https?:/i;
+
+/** What a passage gives: a contact, a price, a deadline or a rule. */
+const aspectOf = (text: string): Aspect => (CONTACT.test(text) ? 'contato' : MONEY.test(text) ? 'valor' : TIME.test(text) ? 'prazo' : 'regra');
 
 /**
  * Turns pasted text (a policy, a FAQ, meeting notes) into a base. Headings become
@@ -49,13 +57,14 @@ export function baseFromText(input: string, options: { name?: string; lang?: Lan
 
   for (const block of text.split(/\n{2,}/)) {
     const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    const alone = lines.length === 1 && !BULLET.test(block);
     let paragraph: string[] = [];
     const flush = () => {
       const body = clean(paragraph.join(' '));
       paragraph = [];
       if (body.length < 3) return;
-      // A short label such as "Horário" names the topic. It is not a passage to quote.
-      if (!/[.!?]/.test(body) && !/\d/.test(body) && body.split(/\s+/).length <= 4) {
+      // A line alone and without a full stop, such as "Horário", is a title. It is not a passage to quote.
+      if (alone && !/[.!?;:]$/.test(body) && !/\d/.test(body) && body.split(/\s+/).length <= 8) {
         topic = open(body);
         return;
       }
@@ -69,7 +78,7 @@ export function baseFromText(input: string, options: { name?: string; lang?: Lan
         facts.push({
           id,
           topic: topic.id,
-          aspect: 'regra',
+          aspect: aspectOf(p),
           text: { [lang]: p },
           state: 'declarado',
           ...(firstOfTopic && examples.length ? { asks: { [lang]: examples } } : question ? { asks: { [lang]: [question] } } : {}),

@@ -1,0 +1,52 @@
+{
+  "version": "2.1.0",
+  "rank": {
+    "bias": -3.454,
+    "weights": {
+      "lex": 2.037,
+      "soft": 1.029,
+      "ask": 3.118,
+      "sent": -0.277,
+      "literal": 2.412,
+      "topic": 0.96,
+      "rival": -2.314,
+      "aspect": 0.348,
+      "aspectMiss": -0.593,
+      "overview": 0.979
+    }
+  },
+  "decide": {
+    "bias": -3.622,
+    "weights": {
+      "top": 0.009,
+      "margin": 5.749,
+      "gap": 1.098,
+      "coverage": 3.223,
+      "worst": 0.917,
+      "topic": 0.131,
+      "ask": -0.567,
+      "sent": 0.37,
+      "literal": 0.246,
+      "lex": 0.963,
+      "focus": -0.318,
+      "amiss": -2.05
+    }
+  },
+  "policy": {
+    "bias": -2.982,
+    "weights": {
+      "ask": 1.12,
+      "sent": 0,
+      "word": 7.411,
+      "factAsk": -1.792,
+      "factSent": -4.315
+    }
+  },
+  "threshold": 0.6,
+  "trainedOn": {
+    "examples": 3052,
+    "hidden": 3052,
+    "questions": 331,
+    "split": "dev"
+  }
+}

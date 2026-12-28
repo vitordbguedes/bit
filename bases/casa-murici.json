@@ -558,14 +558,19 @@
           "não tem elevador no meu prédio",
           "precisa içar pela janela",
           "moro no quarto andar sem elevador",
-          "o móvel não cabe no elevador"
+          "o móvel não cabe no elevador",
+          "dá para içar o móvel pela varanda?",
+          "fazem içamento?",
+          "vocês sobem o sofá pela escada?"
         ],
         "en": [
           "my building has no lift, do you carry it up?",
           "how much is it to carry it up the stairs?",
           "my building has no elevator",
           "do you carry it upstairs?",
-          "what if it does not fit in the elevator?"
+          "what if it does not fit in the elevator?",
+          "can you hoist it through the balcony?",
+          "do you carry it up the stairs?"
         ]
       },
       "state": "ficticio"
@@ -590,13 +595,43 @@
           "onde acompanho a entrega?",
           "como sei se já saiu para entrega?",
           "meu móvel está a caminho?",
-          "cadê minha compra?"
+          "cadê minha compra?",
+          "cadê meu móvel?",
+          "meu sofá já saiu?",
+          "onde vejo o andamento da entrega?"
         ],
         "en": [
           "how do I track my order?",
           "where is my order?",
           "how do I follow the delivery?",
-          "has my furniture shipped?"
+          "has my furniture shipped?",
+          "where is my sofa?",
+          "has my order left yet?"
+        ]
+      },
+      "state": "ficticio"
+    },
+    {
+      "id": "entrega.limite.pais",
+      "topic": "entrega",
+      "aspect": "limite",
+      "text": {
+        "pt": "A Casa Murici entrega só no Brasil. Não há envio para outros países.",
+        "en": "Casa Murici delivers only in Brazil. There is no shipping to other countries."
+      },
+      "asks": {
+        "pt": [
+          "vocês entregam fora do Brasil?",
+          "mandam para o exterior?",
+          "posso pedir de outro país?",
+          "fazem envio internacional?",
+          "entregam na Argentina?"
+        ],
+        "en": [
+          "do you ship abroad?",
+          "do you ship internationally?",
+          "can I order from another country?",
+          "do you deliver outside Brazil?"
         ]
       },
       "state": "ficticio"
@@ -622,7 +657,11 @@
           "não gostei, e agora?",
           "quero devolver o móvel",
           "ficou feio na sala, dá para devolver?",
-          "posso me arrepender?"
+          "posso me arrepender?",
+          "posso trocar por outro modelo?",
+          "quero trocar o móvel",
+          "não combinou com a sala, posso trocar?",
+          "tem prazo para desistir?"
         ],
         "en": [
           "can I return it if I don't like it?",
@@ -630,7 +669,9 @@
           "how many days do I have to return it?",
           "I changed my mind",
           "I do not like it, can I return it?",
-          "how many days do I have to send it back?"
+          "how many days do I have to send it back?",
+          "can I exchange it for another model?",
+          "it does not match my room, can I send it back?"
         ]
       },
       "state": "ficticio"
@@ -655,7 +696,11 @@
           "chegou com uma peça rachada",
           "o pé da mesa veio torto",
           "recebi o móvel danificado",
-          "faltou um parafuso"
+          "faltou um parafuso",
+          "o produto veio com avaria",
+          "a estante chegou trincada",
+          "uma parte veio quebrada, vocês trocam?",
+          "veio faltando peça"
         ],
         "en": [
           "the furniture arrived broken",
@@ -663,7 +708,10 @@
           "the table arrived scratched",
           "it arrived damaged",
           "there is a crack in the wood",
-          "the piece came broken, what do I do?"
+          "the piece came broken, what do I do?",
+          "one part came cracked",
+          "it came with a broken shelf",
+          "a piece is missing"
         ]
       },
       "state": "ficticio"
@@ -840,12 +888,15 @@
           "qual é o preço do Juçara?",
           "quanto está o sofá?",
           "qual é o valor do sofá?",
-          "o sofá é caro?"
+          "o sofá é caro?",
+          "por quanto sai o sofá Juçara?",
+          "qual é o preço do sofá de três lugares?"
         ],
         "en": [
           "how much is the sofa?",
           "what is the price of the Juçara?",
-          "what is the price of the couch?"
+          "what is the price of the couch?",
+          "what does the three seat sofa cost?"
         ]
       },
       "state": "ficticio"
@@ -1098,14 +1149,18 @@
           "moro em outro estado, quem monta?",
           "vem com ferramentas?",
           "é difícil montar?",
-          "quanto custa o montador na minha cidade?"
+          "quanto custa o montador na minha cidade?",
+          "moro no Nordeste, quem faz a montagem?",
+          "aqui na minha cidade tem montador?",
+          "não sou de São Paulo, vocês montam?"
         ],
         "en": [
           "how much is assembly outside São Paulo?",
           "can I assemble it myself?",
           "who assembles it outside São Paulo?",
           "does it come with tools?",
-          "how much is assembly in other cities?"
+          "how much is assembly in other cities?",
+          "I do not live in São Paulo, who assembles it?"
         ]
       },
       "state": "ficticio"

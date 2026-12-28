@@ -3,12 +3,13 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DECISION_FEATURES, POLICY_FEATURES, decide, policyFeatures, type EngineModel } from '../src/engine/decide';
 import { Bit } from '../src/engine/engine';
+import { baseFromText } from '../src/engine/paste';
 import type { Question } from '../src/engine/evaluate';
 import { RANK_FEATURES, featuresOf, score, type Linear } from '../src/engine/rank';
 import type { BaseIndex } from '../src/engine/index';
 import { readQuestion, type Reading } from '../src/engine/read';
 import { detectLang } from '../src/engine/text';
-import { emptyMemory } from '../src/engine/types';
+import { emptyMemory, type Base, type Lang } from '../src/engine/types';
 import { BASE_IDS, loadBase, loadTables } from './load';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -131,8 +132,48 @@ export function cases(questions: Question[], model: EngineModel, tables = loadTa
   return { known, hidden, dev, rules };
 }
 
-export function train(questions: Question[], start: EngineModel, tables = loadTables(), bases: readonly string[] = BASE_IDS): EngineModel {
-  const { known, hidden, dev, rules } = cases(questions, start, tables, bases);
+/** The base as if someone had pasted its document: titles and sentences, no examples and no other names. */
+function asPasted(base: Base, lang: Lang): { base: Base; from: Map<string, string[]> } {
+  const text = base.topics
+    .map((t) => [`# ${t.name[lang] ?? t.name.pt}`, ...base.facts.filter((f) => f.topic === t.id).map((f) => f.text[lang] ?? '')].join('\n\n'))
+    .join('\n\n');
+  const pasted = baseFromText(text, { lang });
+  const from = new Map(base.facts.map((f) => [f.id, pasted.facts.filter((p) => f.text[lang]?.includes(p.text[lang] ?? '#')).map((p) => p.id)]));
+  return { base: pasted, from };
+}
+
+/** Same teacher as `cases`, for text nobody prepared: the examples ask, but the index never sees them. */
+export function pastedCases(questions: Question[], tables = loadTables(), bases: readonly string[] = BASE_IDS): ReturnType<typeof cases> {
+  const known: Case[] = [];
+  const hidden: Case[] = [];
+  const dev: Case[] = [];
+  for (const id of bases) {
+    const full = loadBase(id);
+    for (const lang of full.langs) {
+      const { base, from } = asPasted(full, lang);
+      const index = new Bit(base, { tables, today: new Date(DAY) }).index(lang);
+      for (const f of full.facts) {
+        const wanted = from.get(f.id) ?? [];
+        if (!wanted.length) continue;
+        const without = wanted.reduce(withoutFact, index);
+        for (const a of f.asks?.[lang] ?? []) {
+          const reading = readQuestion(a, lang, index, emptyMemory());
+          known.push({ reading, index, wanted: new Set(wanted), weight: 1 });
+          hidden.push({ reading, index: without, wanted: new Set(), weight: 0.6 });
+        }
+      }
+      for (const q of questions) {
+        if (q.base !== id || q.lang !== lang || q.before || !['answer', 'none', 'outside'].includes(q.expect.outcome) || q.category === 'double') continue;
+        const wanted = 'facts' in q.expect ? q.expect.facts.flat().flatMap((x) => from.get(x) ?? []) : [];
+        dev.push({ reading: readQuestion(q.question, lang, index, emptyMemory()), index, wanted: new Set(wanted), weight: 4 });
+      }
+    }
+  }
+  return { known, hidden, dev, rules: [] };
+}
+
+export function train(questions: Question[], start: EngineModel, tables = loadTables(), bases: readonly string[] = BASE_IDS, source?: ReturnType<typeof cases>): EngineModel {
+  const { known, hidden, dev, rules } = source ?? cases(questions, start, tables, bases);
   let model = start;
   for (let round = 0; round < 2; round++) {
     const pairs: Sample[] = [];
@@ -164,7 +205,7 @@ export function train(questions: Question[], start: EngineModel, tables = loadTa
   return {
     ...model,
     decide: decision,
-    policy: fit(ruled, POLICY_FEATURES, 1),
+    policy: ruled.length ? fit(ruled, POLICY_FEATURES, 1) : start.policy,
     trainedOn: { examples: known.length, hidden: hidden.length, questions: questions.length, split: 'dev' },
   };
 }
@@ -173,7 +214,12 @@ if (import.meta.main) {
   const path = join(ROOT, 'src', 'engine', 'model.json');
   const start = JSON.parse(readFileSync(path, 'utf8')) as EngineModel;
   const dev = loadQuestions().filter((q) => q.split === 'dev');
-  const model = { ...train(dev, start), version: '2.0.0' };
-  writeFileSync(path, JSON.stringify(model, null, 2) + '\n');
+  const save = (file: string, model: EngineModel) => writeFileSync(join(ROOT, 'src', 'engine', file), JSON.stringify({ ...model, version: '2.1.0' }, null, 2) + '\n');
+  const model = train(dev, start);
+  save('model.json', model);
   console.log(JSON.stringify(model));
+  // The same engine without word vectors: used while they load, or when they cannot be loaded.
+  save('model.words.json', train(dev, start, {}));
+  // And for pasted text, where nobody wrote examples.
+  save('model.paste.json', train(dev, start, undefined, undefined, pastedCases(dev)));
 }

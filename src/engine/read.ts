@@ -1,5 +1,5 @@
 import { readAspects, whClass, type WhClass } from './aspects';
-import { phraseWeight, salienceOf, vectorOf, type BaseIndex } from './index';
+import { phraseWeight, salienceOf, vectorOf, wordsOf, type BaseIndex } from './index';
 import { STOP, editDistance, fold, singular, tokenize, typoBudget, type Token } from './text';
 import type { Aspect, Lang, Memory } from './types';
 import { addVec, cosine, findWord, unit, type Vec } from './vectors';
@@ -24,6 +24,8 @@ export interface Reading {
   text: string;
   lang: Lang;
   terms: QueryTerm[];
+  /** Every word, little ones included. See `wordsOf`. */
+  wording: string[];
   /** Meaning of the question without the name of a topic, comparable with the phrases of the base. */
   meaning: (topic: string | undefined) => Float32Array | undefined;
   /** Position of the word that says what is wanted: "how many _users_", "which _city_". */
@@ -181,6 +183,7 @@ export function readQuestion(text: string, lang: Lang, index: BaseIndex, memory:
     text,
     lang,
     terms,
+    wording: wordsOf(tokens, index.subject),
     meaning,
     ...(focus === undefined ? {} : { focus }),
     aspects,

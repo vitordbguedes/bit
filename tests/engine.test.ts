@@ -5,6 +5,7 @@ import { baseFromText } from '../src/engine/paste';
 import { emptyMemory } from '../src/engine/types';
 import { verifySentence } from '../src/engine/verify';
 import { BASE_IDS, loadBase, loadTables } from '../scripts/load';
+import { evaluatePasted } from '../scripts/pasted';
 
 const tables = loadTables();
 const today = new Date('2026-12-27');
@@ -58,10 +59,10 @@ describe('base vitor', () => {
     vitor = new Bit(base, { tables, today });
   });
 
-  it('cita a Camila só no trabalho atual e no case de refresh de marca', () => {
+  it('cita a Camila só no trabalho dela e no case de refresh de marca', () => {
     const allowed = new Set(['camila', 'refresh-de-marca']);
     for (const f of base.facts) {
-      if (allowed.has(f.topic) || f.id === 'perfil.contexto.hoje') continue;
+      if (allowed.has(f.topic)) continue;
       for (const lang of langs) expect(wording(f.id, lang), `${f.id} ${lang}`).not.toContain('Camila');
     }
   });
@@ -76,11 +77,38 @@ describe('base vitor', () => {
     expect(answer.sentences[0]!.text).toContain('MarTech');
   });
 
-  it('o trabalho atual vem depois do posicionamento', () => {
+  it('"hoje" fala dos projetos próprios, e o emprego só aparece quando perguntam por ele', () => {
     for (const lang of langs) {
-      const text = wording('perfil.contexto.hoje', lang);
-      expect(text.indexOf('Camila'), lang).toBeGreaterThan(text.indexOf('.'));
+      expect(wording('perfil.contexto.hoje', lang), lang).toMatch(/\b20\b/);
+      expect(wording('perfil.contexto.hoje', lang), lang).not.toContain('Camila');
     }
+    const today = vitor.ask('O que ele faz hoje?', emptyMemory(), { lang: 'pt', fixedLang: true }).answer;
+    expect(today.outcome).toBe('answer');
+    expect(today.sentences.map((s) => s.text).join(' ')).not.toContain('Camila');
+    const work = vitor.ask('Onde ele trabalha?', emptyMemory(), { lang: 'pt', fixedLang: true }).answer;
+    expect(work.outcome).toBe('answer');
+    expect(work.sentences.map((s) => s.text).join(' ')).toContain('Camila');
+  });
+
+  it.each([
+    ['Quando a Farol começou?', 'fevereiro de 2023'],
+    ['A Farol ainda funciona?', 'novembro de 2026'],
+    ['Quando foi o Prêmio Prisma?', '2025'],
+  ])('sabe a data: %s', (question, date) => {
+    const { answer } = vitor.ask(question, emptyMemory(), { lang: 'pt', fixedLang: true });
+    expect(answer.outcome).toBe('answer');
+    expect(answer.sentences.map((s) => s.text).join(' ')).toContain(date);
+  });
+
+  it('diz onde ele mora sem chutar cidade', () => {
+    const { answer } = vitor.ask('Onde ele mora?', emptyMemory(), { lang: 'pt', fixedLang: true });
+    expect(answer.outcome).not.toBe('answer');
+    expect(answer.sentences.map((s) => s.text).join(' ')).not.toMatch(/São Paulo|Salvador/);
+  });
+
+  it('não cita ferramenta que ele não usou nem quem construiu o código por marca', () => {
+    const all = JSON.stringify(base.facts.map((f) => [f.text, f.say]));
+    expect(all).not.toMatch(/Databricks|Zapier|Replit|FastAPI|Claude Code|\bCursor\b|\bv0\b/);
   });
 
   it('conta 20 projetos próprios, com nove no portfólio', () => {
@@ -98,8 +126,8 @@ describe('base vitor', () => {
   it('explica cada frente do foco com o que o portfólio mostra', () => {
     const evidence: Record<string, string[]> = {
       'foco.resumo.frentes': ['MarTech'],
-      'foco.acao.produto': ['Claude Code', 'React', 'TypeScript', '20'],
-      'foco.acao.ia': ['Claude Code', 'API', 'Gemini', 'A mesa compartilhada'],
+      'foco.acao.produto': ['React', 'TypeScript', '20'],
+      'foco.acao.ia': ['API', 'Gemini', 'A mesa compartilhada'],
       'foco.ferramenta.martech': ['Buzzmonitor', 'CRM', 'Meta Business Suite', 'Google Analytics', 'n8n', '120'],
       'foco.acao.dados': ['KPI', 'SQL', 'Python', 'Power BI'],
       'foco.acao.negocio': ['business case', 'R$ 0', '762'],
@@ -131,20 +159,55 @@ describe('base vitor', () => {
   });
 });
 
-describe('texto colado', () => {
-  it('vira base citável', () => {
-    const base = baseFromText('Horário\n\nA loja abre às 9h e fecha às 18h.\n\nTroca\n\nA troca vale por 7 dias.', { name: 'Loja', lang: 'pt' });
-    expect(base.kind).toBe('visitante');
-    expect(base.facts.length).toBeGreaterThan(0);
-    const bit = new Bit(base, { tables, today });
-    const { answer } = bit.ask('Qual o horário da loja?', emptyMemory(), { lang: 'pt', fixedLang: true, threshold: 0.5 });
+describe('resposta', () => {
+  const vitor = new Bit(loadBase('vitor'), { tables, today });
+  const casa = new Bit(loadBase('casa-murici'), { tables, today });
+
+  it('um exemplo escrito pelo dono da base é respondido, mesmo só com palavras pequenas', () => {
+    const base = loadBase('vitor');
+    let right = 0;
+    let all = 0;
+    for (const f of base.facts) {
+      for (const question of f.asks?.pt?.slice(0, 1) ?? []) {
+        const { answer } = vitor.ask(question, emptyMemory(), { lang: 'pt', fixedLang: true });
+        all++;
+        if (answer.evidence.includes(f.id)) right++;
+      }
+    }
+    expect(right / all).toBeGreaterThan(0.95);
+  });
+
+  it('não sugere a pergunta que acabou de ser feita', () => {
+    for (const question of ['Quem é o Vitor?', 'O que ele faz hoje?', 'Qual é o foco dele?']) {
+      const { answer } = vitor.ask(question, emptyMemory(), { lang: 'pt', fixedLang: true });
+      expect(answer.suggestions.map((s) => s.text.toLowerCase())).not.toContain(question.toLowerCase());
+    }
+  });
+
+  it('sem resposta segura, mostra o registro mais próximo e não o dá como resposta', () => {
+    const { answer } = vitor.ask('Ele já fez teste A/B?', emptyMemory(), { lang: 'pt', fixedLang: true });
+    expect(answer.outcome).toBe('handoff');
+    expect(answer.evidence).toEqual([]);
+    for (const c of answer.near) expect(answer.trace.candidates.map((x) => x.fact)).toContain(c);
+  });
+
+  it('não promete entrega fora do país', () => {
+    const { answer } = casa.ask('Vocês entregam em Portugal?', emptyMemory(), { lang: 'pt', fixedLang: true });
+    expect(answer.sentences.map((s) => s.text).join(' ')).toContain('só no Brasil');
+  });
+
+  it('responde sem as tabelas de palavras, enquanto elas não chegam', () => {
+    const { answer } = new Bit(loadBase('vitor'), { today }).ask('Quem é o Vitor?', emptyMemory(), { lang: 'pt', fixedLang: true });
     expect(answer.outcome).toBe('answer');
-    expect(answer.sentences.some((s) => s.text.includes('9h'))).toBe(true);
-    const hours = bit.ask('Horário de funcionamento', emptyMemory(), { lang: 'pt', fixedLang: true, threshold: 0.5 });
-    expect(hours.answer.outcome).toBe('answer');
-    expect(hours.answer.sentences.some((s) => s.text.includes('9h'))).toBe(true);
-    const price = bit.ask('Qual o preço?', emptyMemory(), { lang: 'pt', fixedLang: true, threshold: 0.5 });
-    expect(price.answer.outcome).not.toBe('answer');
-    expect(price.answer.sentences.some((s) => s.text.includes('9h'))).toBe(false);
+    expect(answer.trace.semantic).toBe(false);
+  });
+});
+
+describe('texto colado', () => {
+  it('nunca inventa, e aponta o trecho certo em pelo menos três de cada quatro perguntas', () => {
+    const r = evaluatePasted(tables);
+    expect(r.invented).toBe(0);
+    expect(r.wrong).toBeLessThanOrEqual(1);
+    expect((r.right + r.near) / r.answerable).toBeGreaterThanOrEqual(0.75);
   });
 });

@@ -8,6 +8,7 @@ import { askQuestion, summarize, type Question, type Result } from '../src/engin
 import type { BaseIndex } from '../src/engine/index';
 import { detectLang } from '../src/engine/text';
 import { BASE_IDS, loadBase, loadTables } from './load';
+import { evaluatePasted } from './pasted';
 import { DAY, loadQuestions, train } from './train';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -159,6 +160,7 @@ const report = {
   curveDev,
   calibration: { bins, ece, auroc },
   unseen,
+  pasted: evaluatePasted(tables),
   latency: { p50: round(ms[Math.floor(ms.length * 0.5)]!, 2), p95: round(ms[Math.floor(ms.length * 0.95)]!, 2) },
 };
 mkdirSync(join(ROOT, 'public', 'eval'), { recursive: true });
@@ -167,4 +169,4 @@ writeFileSync(join(ROOT, 'eval', 'report.json'), json);
 writeFileSync(join(ROOT, 'public', 'eval', 'report.json'), json);
 writeFileSync(join(ROOT, 'public', 'eval', 'questions.json'), JSON.stringify(questions));
 const show = (o: unknown) => console.log(JSON.stringify(o));
-show(report.test); show(report.dev); show(report.byBase); show(report.byLang); show(report.byCategory); show(report.methods); show(report.calibration); show(report.unseen); show(report.latency);
+show(report.test); show(report.dev); show(report.byBase); show(report.byLang); show(report.byCategory); show(report.methods); show(report.calibration); show(report.unseen); show(report.pasted); show(report.latency);

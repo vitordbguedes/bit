@@ -3,7 +3,7 @@ import type { Reading } from './read';
 import type { Candidate } from './types';
 import { dot } from './vectors';
 
-export const RANK_FEATURES = ['lex', 'soft', 'ask', 'sent', 'topic', 'rival', 'aspect', 'aspectMiss', 'overview'] as const;
+export const RANK_FEATURES = ['lex', 'soft', 'ask', 'sent', 'literal', 'topic', 'rival', 'aspect', 'aspectMiss', 'overview'] as const;
 export type RankFeature = (typeof RANK_FEATURES)[number];
 
 export interface Linear {
@@ -71,6 +71,22 @@ export function sentenceMatch(r: Reading, phrase: Phrase, given?: string): numbe
   return m && phrase.meaning ? Math.max(0, dot(m, phrase.meaning)) : 0;
 }
 
+/** Share of words two phrasings have in common, 0..1. One means the same question, word for word. */
+export function literalMatch(a: string[], b: string[]): number {
+  if (!a.length || !b.length) return 0;
+  const left = new Map<string, number>();
+  for (const w of b) left.set(w, (left.get(w) ?? 0) + 1);
+  let same = 0;
+  for (const w of a) {
+    const n = left.get(w) ?? 0;
+    if (n) {
+      same++;
+      left.set(w, n - 1);
+    }
+  }
+  return (2 * same) / (a.length + b.length);
+}
+
 export function featuresOf(r: Reading, f: IndexedFact, index: BaseIndex): Record<RankFeature, number> {
   const top = r.topics.get(f.fact.topic);
   const topic = top?.strength ?? 0;
@@ -80,7 +96,7 @@ export function featuresOf(r: Reading, f: IndexedFact, index: BaseIndex): Record
   let rival = 0;
   for (const [id, t] of r.topics) {
     if (id === f.fact.topic || t.strength <= rival) continue;
-    if (t.via === 'context' ? r.followUp : thing && index.topicById.get(id)?.thing) rival = t.strength;
+    if (t.via === 'context' ? r.followUp : index.topicById.get(id)?.thing) rival = t.strength;
   }
   if (topic >= rival) rival = 0;
 
@@ -103,14 +119,19 @@ export function featuresOf(r: Reading, f: IndexedFact, index: BaseIndex): Record
   }
   let ask = 0;
   let sent = 0;
+  let literal = 0;
   for (const a of f.asks) {
-    ask = Math.max(ask, phraseMatch(r, a, index, given));
-    sent = Math.max(sent, sentenceMatch(r, a, given));
+    const same = literalMatch(r.wording, a.wording);
+    literal = Math.max(literal, same);
+    // The same words are the same question, even when all of them are little ones ("what does he do now?").
+    ask = Math.max(ask, same === 1 ? 1 : phraseMatch(r, a, index, given));
+    sent = Math.max(sent, same === 1 ? 1 : sentenceMatch(r, a, given));
   }
 
   let asked = 0;
   for (const v of r.aspects.values()) asked = Math.max(asked, v);
-  const aspect = r.aspects.get(f.fact.aspect) ?? 0;
+  // In a text where nearly everything is a rule, being a rule says nothing.
+  const aspect = (r.aspects.get(f.fact.aspect) ?? 0) * (1 - (index.aspectShare.get(f.fact.aspect) ?? 0));
   // "Smart Fit?" wants the overview; "Smart Fit, first proposal?" wants something in particular.
   const extra = r.terms.reduce((sum, t) => (t.role === 'content' ? sum + t.salience : sum), 0);
   const overview = index.topicById.get(f.fact.topic)?.overview ?? [];
@@ -121,6 +142,7 @@ export function featuresOf(r: Reading, f: IndexedFact, index: BaseIndex): Record
     soft: softMax ? soft / softMax : 0,
     ask,
     sent,
+    literal,
     topic,
     rival,
     aspect,

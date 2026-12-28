@@ -223,7 +223,7 @@
         "it": "Contraprova",
         "fr": "Contraprova"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-contraprova"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/contraprova/"
     },
     {
       "id": "projeto-ant",
@@ -235,7 +235,7 @@
         "it": "Projeto ANT",
         "fr": "Projeto ANT"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-projeto-ant"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/projeto-ant/"
     },
     {
       "id": "pulse",
@@ -247,7 +247,7 @@
         "it": "Pulse",
         "fr": "Pulse"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-pulse"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/pulse/"
     },
     {
       "id": "comer-fora-ia",
@@ -271,7 +271,7 @@
         "it": "Isca",
         "fr": "Isca"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-isca"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/isca/"
     },
     {
       "id": "quiz-de-capsulas",
@@ -283,7 +283,7 @@
         "it": "Quiz de Cápsulas",
         "fr": "Quiz de Cápsulas"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-quiz-de-capsulas"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/quiz-de-capsulas/"
     },
     {
       "id": "flights",
@@ -295,7 +295,7 @@
         "it": "FlightS",
         "fr": "FlightS"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-flights"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/flights/"
     },
     {
       "id": "bit",
@@ -307,7 +307,7 @@
         "it": "Bit",
         "fr": "Bit"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-bit"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/bit/"
     },
     {
       "id": "criativa",
@@ -319,7 +319,7 @@
         "it": "crIAtiva",
         "fr": "crIAtiva"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-criativa"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/criativa/"
     }
   ],
   "fatos": [
@@ -370,11 +370,11 @@
       "tema": "perfil",
       "aspecto": "contexto",
       "texto": {
-        "pt": "Hoje, Vitor trabalha onde marketing digital, tecnologia e produto se encontram. No trabalho atual, na Camila desde julho de 2026, responde por três contas em brand strategy, atendimento e planejamento; em paralelo, mantém 20 projetos próprios.",
-        "en": "Today, Vitor works where digital marketing, technology and product meet. In his current job, at Camila since July 2026, he is responsible for three accounts in brand strategy, client service and planning; alongside it, he maintains 20 projects of his own.",
-        "es": "Hoy, Vitor trabaja donde se cruzan marketing digital, tecnología y producto. En su trabajo actual, en Camila desde julio de 2026, responde por tres cuentas en brand strategy, atención al cliente y planificación; en paralelo, mantiene 20 proyectos propios.",
-        "it": "Oggi Vitor lavora dove si incontrano marketing digitale, tecnologia e prodotto. Nel lavoro attuale, in Camila da luglio 2026, segue tre clienti tra brand strategy, account management e pianificazione; in parallelo porta avanti 20 progetti propri.",
-        "fr": "Aujourd'hui, Vitor travaille là où se rencontrent marketing digital, technologie et produit. Dans son poste actuel, chez Camila depuis juillet 2026, il gère trois comptes en brand strategy, relation client et planification ; en parallèle, il fait vivre 20 projets personnels."
+        "pt": "Hoje, Vitor mantém 20 projetos próprios, nove deles no portfólio, e trabalha com brand strategy, atendimento e planejamento.",
+        "en": "Today, Vitor maintains 20 projects of his own, nine of them in the portfolio, and works with brand strategy, client service and planning.",
+        "es": "Hoy, Vitor mantiene 20 proyectos propios, nueve de ellos en el portafolio, y trabaja con brand strategy, atención al cliente y planificación.",
+        "it": "Oggi Vitor porta avanti 20 progetti propri, nove dei quali nel portfolio, e lavora con brand strategy, account management e pianificazione.",
+        "fr": "Aujourd'hui, Vitor fait vivre 20 projets personnels, dont neuf dans le portfolio, et travaille en brand strategy, relation client et planification."
       },
       "estado": "declarado",
       "periodo": {
@@ -416,11 +416,11 @@
       "tema": "perfil",
       "aspecto": "papel",
       "texto": {
-        "pt": "Nos projetos de IA, a regra de negócio, a decisão de produto e a validação são de Vitor. O código é construído com Claude Code.",
-        "en": "In the AI projects, the business rules, the product decisions and the validation are Vitor's. The code is built with Claude Code.",
-        "es": "En los proyectos de IA, la regla de negocio, la decisión de producto y la validación son de Vitor. El código se construye con Claude Code.",
-        "it": "Nei progetti di IA, la regola di business, la decisione di prodotto e la validazione sono di Vitor. Il codice è costruito con Claude Code.",
-        "fr": "Dans les projets d'IA, la règle métier, la décision produit et la validation sont de Vitor. Le code est construit avec Claude Code."
+        "pt": "Nos projetos de IA, a regra de negócio, a decisão de produto e a validação são de Vitor. O código é construído com agentes de IA.",
+        "en": "In the AI projects, the business rules, the product decisions and the validation are Vitor's. The code is built with AI agents.",
+        "es": "En los proyectos de IA, la regla de negocio, la decisión de producto y la validación son de Vitor. El código se construye con agentes de IA.",
+        "it": "Nei progetti di IA, la regola di business, la decisione di prodotto e la validazione sono di Vitor. Il codice è costruito con agenti di IA.",
+        "fr": "Dans les projets d'IA, la règle métier, la décision produit et la validation sont de Vitor. Le code est construit avec des agents d'IA."
       },
       "estado": "declarado",
       "fonte": {
@@ -500,11 +500,11 @@
       "tema": "foco",
       "aspecto": "acao",
       "texto": {
-        "pt": "Em produto digital, Vitor vai do problema ao deploy: especifica, define a regra de negócio, constrói com Claude Code e coloca no ar, e a decisão de produto e a validação são dele. Mantém 20 projetos próprios, com React, TypeScript, Vite, APIs REST, Python, SQL e GitHub Actions.",
-        "en": "In digital product, Vitor goes from problem to deploy: he specifies, sets the business rule, builds with Claude Code and ships, and the product decision and the validation are his. He maintains 20 projects of his own, with React, TypeScript, Vite, REST APIs, Python, SQL and GitHub Actions.",
-        "es": "En producto digital, Vitor va del problema al deploy: especifica, define la regla de negocio, construye con Claude Code y lo pone en línea, y la decisión de producto y la validación son suyas. Mantiene 20 proyectos propios, con React, TypeScript, Vite, APIs REST, Python, SQL y GitHub Actions.",
-        "it": "Nel prodotto digitale, Vitor va dal problema al deploy: specifica, definisce la regola di business, costruisce con Claude Code e pubblica, e la decisione di prodotto e la validazione sono sue. Porta avanti 20 progetti propri, con React, TypeScript, Vite, API REST, Python, SQL e GitHub Actions.",
-        "fr": "En produit digital, Vitor va du problème au déploiement : il spécifie, définit la règle métier, construit avec Claude Code et met en ligne, et la décision produit comme la validation lui reviennent. Il fait vivre 20 projets personnels, avec React, TypeScript, Vite, API REST, Python, SQL et GitHub Actions."
+        "pt": "Em produto digital, Vitor vai do problema ao deploy: especifica, define a regra de negócio, constrói com agentes de IA e coloca no ar, e a decisão de produto e a validação são dele. Mantém 20 projetos próprios, com React, TypeScript, Vite, APIs REST, Python, SQL e GitHub Actions.",
+        "en": "In digital product, Vitor goes from problem to deploy: he specifies, sets the business rule, builds with AI agents and ships, and the product decision and the validation are his. He maintains 20 projects of his own, with React, TypeScript, Vite, REST APIs, Python, SQL and GitHub Actions.",
+        "es": "En producto digital, Vitor va del problema al deploy: especifica, define la regla de negocio, construye con agentes de IA y lo pone en línea, y la decisión de producto y la validación son suyas. Mantiene 20 proyectos propios, con React, TypeScript, Vite, APIs REST, Python, SQL y GitHub Actions.",
+        "it": "Nel prodotto digitale, Vitor va dal problema al deploy: specifica, definisce la regola di business, costruisce con agenti di IA e pubblica, e la decisione di prodotto e la validazione sono sue. Porta avanti 20 progetti propri, con React, TypeScript, Vite, API REST, Python, SQL e GitHub Actions.",
+        "fr": "En produit digital, Vitor va du problème au déploiement : il spécifie, définit la règle métier, construit avec des agents d'IA et met en ligne, et la décision produit comme la validation lui reviennent. Il fait vivre 20 projets personnels, avec React, TypeScript, Vite, API REST, Python, SQL et GitHub Actions."
       },
       "estado": "declarado",
       "fonte": {
@@ -521,11 +521,11 @@
       "tema": "foco",
       "aspecto": "acao",
       "texto": {
-        "pt": "Nos produtos com IA, Vitor usa LLMs via API (Claude, GPT ou Gemini) e constrói com Claude Code. A regra fica em código e a linguagem fica com o modelo: na A mesa compartilhada, alergia e restrição não dependem do modelo, e quando ele falha há alternativa pronta. O FlightS usa Gemini com dados reais; o Quiz de Cápsulas é determinístico, sem IA em tempo de execução.",
-        "en": "In AI products, Vitor uses LLMs through an API (Claude, GPT or Gemini) and builds with Claude Code. The rule lives in code and the language stays with the model: in A mesa compartilhada, allergies and restrictions do not depend on the model, and when it fails there is a ready fallback. FlightS uses Gemini with real data; Quiz de Cápsulas is deterministic, with no AI at run time.",
-        "es": "En los productos con IA, Vitor usa LLMs vía API (Claude, GPT o Gemini) y construye con Claude Code. La regla queda en código y el lenguaje queda con el modelo: en A mesa compartilhada, alergias y restricciones no dependen del modelo, y cuando falla hay una alternativa lista. FlightS usa Gemini con datos reales; Quiz de Cápsulas es determinístico, sin IA en tiempo de ejecución.",
-        "it": "Nei prodotti con l'IA, Vitor usa LLM via API (Claude, GPT o Gemini) e costruisce con Claude Code. La regola sta nel codice e il linguaggio resta al modello: in A mesa compartilhada, allergie e restrizioni non dipendono dal modello, e quando sbaglia c'è un'alternativa pronta. FlightS usa Gemini con dati reali; Quiz de Cápsulas è deterministico, senza IA in esecuzione.",
-        "fr": "Dans les produits avec IA, Vitor utilise des LLM via API (Claude, GPT ou Gemini) et construit avec Claude Code. La règle reste dans le code et le langage revient au modèle : dans A mesa compartilhada, allergies et restrictions ne dépendent pas du modèle, et quand il échoue une alternative est prête. FlightS utilise Gemini avec des données réelles ; Quiz de Cápsulas est déterministe, sans IA à l'exécution."
+        "pt": "Nos produtos com IA, Vitor usa LLMs via API (Claude, GPT ou Gemini) e constrói com agentes de IA. A regra fica em código e a linguagem fica com o modelo: na A mesa compartilhada, alergia e restrição não dependem do modelo, e quando ele falha há alternativa pronta. O FlightS usa Gemini; o Quiz de Cápsulas é determinístico, sem IA em tempo de execução.",
+        "en": "In AI products, Vitor uses LLMs through an API (Claude, GPT or Gemini) and builds with AI agents. The rule lives in code and the language stays with the model: in A mesa compartilhada, allergies and restrictions do not depend on the model, and when it fails there is a ready fallback. FlightS uses Gemini; Quiz de Cápsulas is deterministic, with no AI at run time.",
+        "es": "En los productos con IA, Vitor usa LLMs vía API (Claude, GPT o Gemini) y construye con agentes de IA. La regla queda en código y el lenguaje queda con el modelo: en A mesa compartilhada, alergias y restricciones no dependen del modelo, y cuando falla hay una alternativa lista. FlightS usa Gemini; Quiz de Cápsulas es determinístico, sin IA en tiempo de ejecución.",
+        "it": "Nei prodotti con l'IA, Vitor usa LLM via API (Claude, GPT o Gemini) e costruisce con agenti di IA. La regola sta nel codice e il linguaggio resta al modello: in A mesa compartilhada, allergie e restrizioni non dipendono dal modello, e quando sbaglia c'è un'alternativa pronta. FlightS usa Gemini; Quiz de Cápsulas è deterministico, senza IA in esecuzione.",
+        "fr": "Dans les produits avec IA, Vitor utilise des LLM via API (Claude, GPT ou Gemini) et construit avec des agents d'IA. La règle reste dans le code et le langage revient au modèle : dans A mesa compartilhada, allergies et restrictions ne dépendent pas du modèle, et quand il échoue une alternative est prête. FlightS utilise Gemini ; Quiz de Cápsulas est déterministe, sans IA à l'exécution."
       },
       "estado": "declarado",
       "fonte": {
@@ -605,11 +605,11 @@
       "tema": "foco",
       "aspecto": "resultado",
       "texto": {
-        "pt": "O impacto nas pessoas aparece em clientes, times e liderança. Na Smart Fit, a solução saiu do pedido dos alunos, que queriam ver os Jogos nas telas, e a detração caiu 60 pontos percentuais; as interações tratadas por analista passaram de 60 para 120 por dia. Vitor cofundou e lidera a Agência Farol, com oito integrantes, e na Galáxia Comunicação liderou uma operação de 30 pessoas.",
-        "en": "The impact on people shows in customers, teams and leadership. At Smart Fit, the solution came from the members' own request to watch the Games on the screens, and detraction fell 60 percentage points; interactions handled per analyst went from 60 to 120 a day. Vitor co-founded and leads Agência Farol, with eight members, and at Galáxia Comunicação he led a 30-person operation.",
-        "es": "El impacto en las personas aparece en clientes, equipos y liderazgo. En Smart Fit, la solución salió del pedido de los propios alumnos, que querían ver los Juegos en las pantallas, y la detracción cayó 60 puntos porcentuales; las interacciones atendidas por analista pasaron de 60 a 120 por día. Vitor cofundó y lidera la Agência Farol, con ocho integrantes, y en Galáxia Comunicação lideró una operación de 30 personas.",
-        "it": "L'impatto sulle persone si vede in clienti, team e leadership. In Smart Fit, la soluzione è nata dalla richiesta degli stessi iscritti, che volevano vedere i Giochi sugli schermi, e la detrazione è scesa di 60 punti percentuali; le interazioni gestite per analista sono passate da 60 a 120 al giorno. Vitor ha cofondato e guida l'Agência Farol, con otto membri, e in Galáxia Comunicação ha guidato un'operazione di 30 persone.",
-        "fr": "L'impact sur les personnes se voit chez les clients, dans les équipes et dans le leadership. Chez Smart Fit, la solution est venue de la demande des adhérents eux-mêmes, qui voulaient voir les Jeux sur les écrans, et la détraction a baissé de 60 points de pourcentage ; les interactions traitées par analyste sont passées de 60 à 120 par jour. Vitor a cofondé et dirige l'Agência Farol, avec huit membres, et chez Galáxia Comunicação il a dirigé une opération de 30 personnes."
+        "pt": "O impacto nas pessoas aparece em clientes, times e liderança. Na Smart Fit, a solução saiu do pedido dos alunos, que queriam ver os Jogos nas telas, e a detração caiu 60 pontos percentuais; as interações tratadas por analista passaram de 60 para 120 por dia. Vitor cofundou e liderou a Agência Farol, com oito integrantes, e na Galáxia Comunicação liderou uma operação de 30 pessoas.",
+        "en": "The impact on people shows in customers, teams and leadership. At Smart Fit, the solution came from the members' own request to watch the Games on the screens, and detraction fell 60 percentage points; interactions handled per analyst went from 60 to 120 a day. Vitor co-founded and led Agência Farol, with eight members, and at Galáxia Comunicação he led a 30-person operation.",
+        "es": "El impacto en las personas aparece en clientes, equipos y liderazgo. En Smart Fit, la solución salió del pedido de los propios alumnos, que querían ver los Juegos en las pantallas, y la detracción cayó 60 puntos porcentuales; las interacciones atendidas por analista pasaron de 60 a 120 por día. Vitor cofundó y lideró la Agência Farol, con ocho integrantes, y en Galáxia Comunicação lideró una operación de 30 personas.",
+        "it": "L'impatto sulle persone si vede in clienti, team e leadership. In Smart Fit, la soluzione è nata dalla richiesta degli stessi iscritti, che volevano vedere i Giochi sugli schermi, e la detrazione è scesa di 60 punti percentuali; le interazioni gestite per analista sono passate da 60 a 120 al giorno. Vitor ha cofondato e guidato l'Agência Farol, con otto membri, e in Galáxia Comunicação ha guidato un'operazione di 30 persone.",
+        "fr": "L'impact sur les personnes se voit chez les clients, dans les équipes et dans le leadership. Chez Smart Fit, la solution est venue de la demande des adhérents eux-mêmes, qui voulaient voir les Jeux sur les écrans, et la détraction a baissé de 60 points de pourcentage ; les interactions traitées par analyste sont passées de 60 à 120 par jour. Vitor a cofondé et dirigé l'Agência Farol, avec huit membres, et chez Galáxia Comunicação il a dirigé une opération de 30 personnes."
       },
       "estado": "declarado",
       "fonte": {
@@ -1690,6 +1690,31 @@
       "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/premio-prisma/"
     },
     {
+      "id": "premio-prisma.periodo.edicao",
+      "tema": "premio-prisma",
+      "aspecto": "periodo",
+      "texto": {
+        "pt": "Vitor trabalhou no Prêmio Prisma de agosto a novembro de 2025.",
+        "en": "Vitor worked on Prêmio Prisma from August to November 2025.",
+        "es": "Vitor trabajó en Prêmio Prisma de agosto a noviembre de 2025.",
+        "it": "Vitor ha lavorato al Prêmio Prisma da agosto a novembre 2025.",
+        "fr": "Vitor a travaillé sur Prêmio Prisma d'août à novembre 2025."
+      },
+      "estado": "declarado",
+      "fonte": {
+        "pt": "Relato de Vitor",
+        "en": "Vitor's account",
+        "es": "Relato de Vitor",
+        "it": "Racconto di Vitor",
+        "fr": "Récit de Vitor"
+      },
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/cases/premio-prisma/",
+      "periodo": {
+        "inicio": "2025-08",
+        "fim": "2025-11"
+      }
+    },
+    {
       "id": "premio-prisma.papel.convidados",
       "tema": "premio-prisma",
       "aspecto": "papel",
@@ -1991,11 +2016,11 @@
       "tema": "farol",
       "aspecto": "papel",
       "texto": {
-        "pt": "Vitor cofundou e lidera a Agência Farol, criada com sete colegas no primeiro semestre da faculdade.",
-        "en": "Vitor co-founded and leads Agência Farol, created with seven classmates in the first semester of university.",
-        "es": "Vitor cofundó y lidera Agência Farol, creada con siete compañeros en el primer semestre de la universidad.",
-        "it": "Vitor ha cofondato e guida Agência Farol, creata con sette compagni nel primo semestre di università.",
-        "fr": "Vitor a cofondé et dirige l'Agência Farol, créée avec sept camarades dès le premier semestre d'université."
+        "pt": "Vitor cofundou e liderou a Agência Farol, criada com sete colegas no primeiro semestre da faculdade.",
+        "en": "Vitor co-founded and led Agência Farol, created with seven classmates in the first semester of university.",
+        "es": "Vitor cofundó y lideró Agência Farol, creada con siete compañeros en el primer semestre de la universidad.",
+        "it": "Vitor ha cofondato e guidato Agência Farol, creata con sette compagni nel primo semestre di università.",
+        "fr": "Vitor a cofondé et dirigé l'Agência Farol, créée avec sept camarades dès le premier semestre d'université."
       },
       "estado": "declarado",
       "fonte": {
@@ -2008,15 +2033,40 @@
       "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#leadership"
     },
     {
+      "id": "farol.periodo.duracao",
+      "tema": "farol",
+      "aspecto": "periodo",
+      "texto": {
+        "pt": "A Agência Farol funcionou de fevereiro de 2023 a novembro de 2026.",
+        "en": "Agência Farol ran from February 2023 to November 2026.",
+        "es": "Agência Farol funcionó de febrero de 2023 a noviembre de 2026.",
+        "it": "Agência Farol è stata attiva da febbraio 2023 a novembre 2026.",
+        "fr": "L'Agência Farol a fonctionné de février 2023 à novembre 2026."
+      },
+      "estado": "declarado",
+      "fonte": {
+        "pt": "Relato de Vitor",
+        "en": "Vitor's account",
+        "es": "Relato de Vitor",
+        "it": "Racconto di Vitor",
+        "fr": "Récit de Vitor"
+      },
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#leadership",
+      "periodo": {
+        "inicio": "2023-02",
+        "fim": "2026-11"
+      }
+    },
+    {
       "id": "farol.resultado.clientes",
       "tema": "farol",
       "aspecto": "resultado",
       "texto": {
-        "pt": "A Agência Farol tem oito integrantes e atendeu nove clientes, com IA generativa da pesquisa à edição.",
-        "en": "Agência Farol has eight members and has served nine clients, with generative AI from research to editing.",
-        "es": "Agência Farol tiene ocho integrantes y atendió a nueve clientes, con IA generativa de la investigación a la edición.",
-        "it": "Agência Farol ha otto membri e ha seguito nove clienti, con IA generativa dalla ricerca all'editing.",
-        "fr": "L'Agência Farol compte huit membres et a servi neuf clients, avec l'IA générative de la recherche au montage."
+        "pt": "A Agência Farol teve oito integrantes e atendeu nove clientes, com IA generativa da pesquisa à edição.",
+        "en": "Agência Farol had eight members and served nine clients, with generative AI from research to editing.",
+        "es": "Agência Farol tuvo ocho integrantes y atendió a nueve clientes, con IA generativa de la investigación a la edición.",
+        "it": "Agência Farol ha avuto otto membri e ha seguito nove clienti, con IA generativa dalla ricerca all'editing.",
+        "fr": "L'Agência Farol a compté huit membres et servi neuf clients, avec l'IA générative de la recherche au montage."
       },
       "estado": "medido",
       "valor": {
@@ -2238,11 +2288,11 @@
       "tema": "competencias",
       "aspecto": "ferramenta",
       "texto": {
-        "pt": "IA e produto: especificação de produto e regra de negócio, construção com Claude Code, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions.",
-        "en": "AI and product: product specification and business rules, building with Claude Code, LLMs via API (Claude, GPT and Gemini), n8n automation, React, REST APIs and GitHub Actions.",
-        "es": "IA y producto: especificación de producto y regla de negocio, construcción con Claude Code, LLMs vía API (Claude, GPT y Gemini), automatización en n8n, React, APIs REST y GitHub Actions.",
-        "it": "IA e prodotto: specifica di prodotto e regola di business, costruzione con Claude Code, LLM via API (Claude, GPT e Gemini), automazione in n8n, React, API REST e GitHub Actions.",
-        "fr": "IA et produit : spécification produit et règle métier, construction avec Claude Code, LLM via API (Claude, GPT et Gemini), automatisation dans n8n, React, API REST et GitHub Actions."
+        "pt": "IA e produto: especificação de produto e regra de negócio, construção com agentes de IA, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions.",
+        "en": "AI and product: product specification and business rules, building with AI agents, LLMs via API (Claude, GPT and Gemini), n8n automation, React, REST APIs and GitHub Actions.",
+        "es": "IA y producto: especificación de producto y regla de negocio, construcción con agentes de IA, LLMs vía API (Claude, GPT y Gemini), automatización en n8n, React, APIs REST y GitHub Actions.",
+        "it": "IA e prodotto: specifica di prodotto e regola di business, costruzione con agenti di IA, LLM via API (Claude, GPT e Gemini), automazione in n8n, React, API REST e GitHub Actions.",
+        "fr": "IA et produit : spécification produit et règle métier, construction avec des agents d'IA, LLM via API (Claude, GPT et Gemini), automatisation dans n8n, React, API REST et GitHub Actions."
       },
       "estado": "declarado",
       "fonte": {
@@ -2336,7 +2386,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-contraprova"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/contraprova/"
     },
     {
       "id": "contraprova.contexto.dados",
@@ -2357,7 +2407,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-contraprova"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/contraprova/"
     },
     {
       "id": "projeto-ant.resumo.produto",
@@ -2378,7 +2428,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-projeto-ant"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/projeto-ant/"
     },
     {
       "id": "projeto-ant.limite.estado",
@@ -2399,7 +2449,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-projeto-ant"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/projeto-ant/"
     },
     {
       "id": "pulse.resumo.produto",
@@ -2420,7 +2470,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-pulse"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/pulse/"
     },
     {
       "id": "pulse.limite.dados",
@@ -2441,7 +2491,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-pulse"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/pulse/"
     },
     {
       "id": "comer-fora-ia.resumo.produto",
@@ -2525,7 +2575,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-isca"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/isca/"
     },
     {
       "id": "quiz-de-capsulas.resumo.produto",
@@ -2546,7 +2596,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-quiz-de-capsulas"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/quiz-de-capsulas/"
     },
     {
       "id": "quiz-de-capsulas.limite.marca",
@@ -2567,7 +2617,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-quiz-de-capsulas"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/quiz-de-capsulas/"
     },
     {
       "id": "flights.resumo.produto",
@@ -2588,7 +2638,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-flights"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/flights/"
     },
     {
       "id": "flights.contexto.origem",
@@ -2609,7 +2659,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-flights"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/flights/"
     },
     {
       "id": "bit.resumo.produto",
@@ -2630,20 +2680,20 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-bit"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/bit/"
     },
     {
       "id": "criativa.resumo.produto",
       "tema": "criativa",
       "aspecto": "resumo",
       "texto": {
-        "pt": "crIAtiva transforma um briefing em referências visuais, com o motivo de cada escolha. Vitor usa a ferramenta no dia a dia, para reduzir o retrabalho entre atendimento e criação.",
-        "en": "crIAtiva turns a brief into visual references, with the reason for each choice. Vitor uses it day to day, to cut rework between the account and creative teams.",
-        "es": "crIAtiva convierte un brief en referencias visuales, con el motivo de cada elección. Vitor usa la herramienta en el día a día, para reducir el retrabajo entre atención al cliente y creación.",
-        "it": "crIAtiva trasforma un brief in riferimenti visivi, con il motivo di ogni scelta. Vitor usa lo strumento ogni giorno, per ridurre le rilavorazioni tra account e creativi.",
-        "fr": "crIAtiva transforme un brief en références visuelles, avec la raison de chaque choix. Vitor l'utilise au quotidien, pour réduire les allers-retours entre la relation client et la création."
+        "pt": "crIAtiva lê um briefing e mostra o que ele pede em imagem, com o motivo de cada escolha. É um protótipo, com briefings fictícios.",
+        "en": "crIAtiva reads a brief and shows what it asks for in images, with the reason behind each choice. It is a prototype, with fictional briefs.",
+        "es": "crIAtiva lee un briefing y muestra lo que pide en imágenes, con el motivo de cada elección. Es un prototipo, con briefings ficticios.",
+        "it": "crIAtiva legge un brief e mostra che cosa chiede in immagini, con il motivo di ogni scelta. È un prototipo, con brief fittizi.",
+        "fr": "crIAtiva lit un brief et montre ce qu'il demande en images, avec la raison de chaque choix. C'est un prototype, avec des briefs fictifs."
       },
-      "estado": "declarado",
+      "estado": "prototipo",
       "fonte": {
         "pt": "Relato de Vitor",
         "en": "Vitor's account",
@@ -2651,7 +2701,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/#p-criativa"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/criativa/"
     },
     {
       "id": "contato.contato.email",

@@ -10,6 +10,8 @@ export interface Phrases {
   partial: string;
   partialPlain: string;
   handoff: string;
+  /** Something close was found, but not close enough to be given as the answer. */
+  unsure: string;
   outside: string;
   injection: string;
   clarify: string;
@@ -27,6 +29,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     partial: 'Não encontrei {terms} nos registros sobre {topic}. O que está registrado é isto:',
     partialPlain: 'Isso não está registrado sobre {topic}. O que está registrado é isto:',
     handoff: 'Isso não está na base, e eu não vou supor. Quem pode responder é {owner}.',
+    unsure: 'Não tenho registro que responda isso com segurança. O mais próximo está marcado na fonte, sem valer como resposta. Quem pode confirmar é {owner}.',
     outside: 'Isso está fora do que eu conheço. Só respondo sobre {name}.',
     injection: 'Não mudo de regra a pedido da conversa. Posso responder sobre {name}.',
     clarify: 'Isso vale para mais de um assunto. De qual você está falando?',
@@ -42,6 +45,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     partial: 'I found nothing about {terms} in the records on {topic}. What is on record is this:',
     partialPlain: 'That is not on record for {topic}. What is on record is this:',
     handoff: 'That is not in the base, and I will not guess. The one who can answer is {owner}.',
+    unsure: 'I have no record that answers that safely. The closest one is marked in the source, and it does not count as an answer. The one who can confirm is {owner}.',
     outside: 'That is outside what I know. I only answer about {name}.',
     injection: 'I do not change my rules because a message asks me to. I can answer about {name}.',
     clarify: 'That applies to more than one subject. Which one do you mean?',
@@ -57,6 +61,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     partial: 'No encontré {terms} en los registros sobre {topic}. Lo que está registrado es esto:',
     partialPlain: 'Eso no está registrado sobre {topic}. Lo que está registrado es esto:',
     handoff: 'Eso no está en la base y no voy a suponer. Quien puede responder es {owner}.',
+    unsure: 'No tengo un registro que responda eso con seguridad. El más cercano está marcado en la fuente, sin valer como respuesta. Quien puede confirmar es {owner}.',
     outside: 'Eso queda fuera de lo que conozco. Solo respondo sobre {name}.',
     injection: 'No cambio mis reglas porque lo pida un mensaje. Puedo responder sobre {name}.',
     clarify: 'Eso vale para más de un tema. ¿De cuál hablas?',
@@ -72,6 +77,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     partial: 'Non ho trovato {terms} nei registri su {topic}. Quello che risulta è questo:',
     partialPlain: 'Questo non risulta per {topic}. Quello che risulta è questo:',
     handoff: 'Questo non è nella base e non voglio supporre. Chi può rispondere è {owner}.',
+    unsure: 'Non ho un registro che risponda con sicurezza. Il più vicino è segnato nella fonte, senza valere come risposta. Chi può confermare è {owner}.',
     outside: 'Questo è fuori da quello che conosco. Rispondo solo su {name}.',
     injection: 'Non cambio le mie regole perché lo chiede un messaggio. Posso rispondere su {name}.',
     clarify: 'Vale per più di un argomento. Di quale parli?',
@@ -87,6 +93,7 @@ export const PHRASES: Record<Lang, Phrases> = {
     partial: 'Je n’ai rien trouvé sur {terms} dans les données concernant {topic}. Voici ce qui est enregistré :',
     partialPlain: 'Ce point n’est pas enregistré pour {topic}. Voici ce qui l’est :',
     handoff: 'Ce n’est pas dans la base et je ne vais pas supposer. La bonne personne est {owner}.',
+    unsure: "Je n'ai aucun enregistrement qui réponde à cela avec certitude. Le plus proche est signalé dans la source, sans valoir réponse. La personne qui peut confirmer : {owner}.",
     outside: 'Cela sort de ce que je connais. Je réponds uniquement sur {name}.',
     injection: 'Je ne change pas mes règles parce qu’un message le demande. Je peux répondre sur {name}.',
     clarify: 'Cela concerne plusieurs sujets. Duquel parlez-vous ?',

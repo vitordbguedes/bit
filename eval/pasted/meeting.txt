@@ -1,0 +1,17 @@
+Weekly meeting notes, Atlas project
+
+Launch
+
+The launch moved from March 3 to March 17 because the payment test failed. Marina owns the new schedule.
+
+Budget
+
+We have spent 62% of the budget. The remaining amount covers two more months of hosting. Any new hire has to wait for the next quarter.
+
+Support
+
+Average response time went from 9 hours to 4 hours. The team will try weekend coverage in April. Diego writes the guide for new agents.
+
+Decisions
+
+We keep the free plan as it is. The Android app is postponed until after the launch.

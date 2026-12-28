@@ -648,13 +648,16 @@
           "meu cartão foi bloqueado por atraso",
           "paguei atrasado, quanto cobram?",
           "venceu ontem e não paguei",
-          "quantos dias de atraso até bloquear?"
+          "quantos dias de atraso até bloquear?",
+          "atrasei uns dias, quanto vou pagar a mais?",
+          "quais são os juros por atraso?"
         ],
         "en": [
           "I forgot to pay the bill, what happens?",
           "what is the late fee?",
           "what happens if I pay late?",
-          "my bill was due yesterday"
+          "my bill was due yesterday",
+          "I am late, how much more do I pay?"
         ]
       },
       "state": "ficticio"
@@ -738,7 +741,12 @@
           "tem uma compra que não é minha",
           "que compra é essa?",
           "cobraram algo que eu não comprei",
-          "quero contestar um valor"
+          "quero contestar um valor",
+          "apareceu uma compra que não é minha",
+          "tem um valor estranho na fatura",
+          "que cobrança é essa?",
+          "não fui eu que comprei isso",
+          "como abro uma contestação de compra?"
         ],
         "en": [
           "I don't recognise a purchase",
@@ -746,7 +754,10 @@
           "there is a strange charge on my bill",
           "there is a purchase I did not make",
           "what is this charge?",
-          "how do I dispute a transaction?"
+          "how do I dispute a transaction?",
+          "there is a charge I did not make",
+          "what is this purchase on my bill?",
+          "how do I dispute a charge?"
         ]
       },
       "state": "ficticio"
@@ -800,14 +811,19 @@
           "quanto custa ter o cartão?",
           "pago para usar o cartão?",
           "o primeiro ano é grátis?",
-          "quanto cobram por mês?"
+          "quanto cobram por mês?",
+          "tem custo no primeiro ano?",
+          "quanto pago por ano pelo cartão?",
+          "o cartão é gratuito?"
         ],
         "en": [
           "how much is the annual fee?",
           "is the card free?",
           "what does the card cost?",
           "is there an annual fee?",
-          "is the first year free?"
+          "is the first year free?",
+          "what is the yearly fee?",
+          "does the card cost anything?"
         ]
       },
       "state": "ficticio"
@@ -889,12 +905,17 @@
           "meu cartão foi recusado no exterior",
           "vou para fora do país, preciso liberar o cartão?",
           "quero usar o cartão em Portugal",
-          "como ativo o uso no exterior?"
+          "como ativo o uso no exterior?",
+          "vou viajar, preciso avisar o cartão?",
+          "tenho que desbloquear para usar lá fora?",
+          "o cartão funciona em outro país?"
         ],
         "en": [
           "do I need to tell you I am travelling?",
           "does the card work abroad?",
-          "how do I turn on international use?"
+          "how do I turn on international use?",
+          "I am travelling, do I have to tell you?",
+          "will the card work abroad?"
         ]
       },
       "state": "ficticio"
@@ -1151,13 +1172,16 @@
           "adicional tem custo?",
           "quero um cartão para minha esposa",
           "adolescente pode ter cartão?",
-          "as compras do adicional vêm para mim?"
+          "as compras do adicional vêm para mim?",
+          "o que o meu filho gasta entra na minha conta?",
+          "os gastos do cartão adicional caem em qual fatura?"
         ],
         "en": [
           "can I get a card for my child?",
           "how many additional cards can I have?",
           "can I get a card for my daughter?",
-          "who pays for the additional card?"
+          "who pays for the additional card?",
+          "do the additional card's purchases go on my bill?"
         ]
       },
       "state": "ficticio"
@@ -1214,7 +1238,9 @@
           "quero fazer o cartão",
           "quem pode ter o cartão?",
           "ganho um salário mínimo, consigo?",
-          "meu nome está sujo, dá para pedir?"
+          "meu nome está sujo, dá para pedir?",
+          "minha renda é baixa, dá para pedir?",
+          "quem pode pedir o cartão?"
         ],
         "en": [
           "how do I apply for the card?",
@@ -1223,7 +1249,8 @@
           "how do I apply?",
           "who can have the card?",
           "is there a minimum income?",
-          "how long until I am approved?"
+          "how long until I am approved?",
+          "can I apply with a low salary?"
         ]
       },
       "state": "ficticio"

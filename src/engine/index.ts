@@ -18,6 +18,8 @@ export interface Phrase {
   text: string;
   /** What kind of answer it asks for: a date, an amount, a person. */
   wh: WhClass;
+  /** Every word, little ones included, with all names for the subject written the same way. */
+  wording: string[];
   /** Meaning of the whole phrase: weighted sum of its word vectors, centred on the base. */
   meaning?: Float32Array;
 }
@@ -60,6 +62,8 @@ export interface BaseIndex {
   factById: Map<string, Fact>;
   expired: ReadonlySet<string>;
   aspects: ReadonlySet<Aspect>;
+  /** Share of the facts with each aspect, 0..1. */
+  aspectShare: ReadonlyMap<Aspect, number>;
   vocab: VocabWord[];
   vocabByNorm: Map<string, number>;
   stems: Map<string, number[]>;
@@ -134,6 +138,15 @@ function meanings(phrases: Phrase[], vocab: VocabWord[], rarity: Map<string, num
   return center;
 }
 
+/** Mark that stands for "he", "Vitor" or "my store": who is asked about does not change what is asked. */
+const SUBJECT = '#';
+
+/** The question word by word. "What does he do?" is made of little words alone, and still says something. */
+export function wordsOf(tokens: Token[], subject: ReadonlySet<string>): string[] {
+  const out = tokens.map((t) => (subject.has(t.norm) ? SUBJECT : t.norm));
+  return out.filter((w, i) => w !== SUBJECT || out[i - 1] !== SUBJECT);
+}
+
 const FIELD = { text: 1, say: 0.8, topic: 0.8 };
 
 export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], today = new Date()): BaseIndex {
@@ -156,6 +169,7 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
     return id;
   };
 
+  const subject = new Set((base.subject?.[textLang] ?? []).concat(base.subject?.[lang] ?? []).flatMap((s) => tokenize(s, textLang).map((t) => t.norm)));
   const content = (text: string, l: Lang = textLang): Token[] => tokenize(text, l).filter((t) => !STOP[l].has(t.norm));
   const phrase = (text: string, l: Lang = textLang, given?: ReadonlySet<string>): Phrase => ({
     text,
@@ -164,6 +178,7 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
       .filter((t) => !given?.has(t.norm))
       .map((t) => t.id),
     wh: whClass(text, l),
+    wording: wordsOf(tokenize(text, l), subject),
   });
   /** Examples in the language of the question come first; the ones in the text's language still help. */
   const examples = (asks: LocalizedList | undefined, given?: ReadonlySet<string>): Phrase[] =>
@@ -240,6 +255,7 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
     factById: new Map(base.facts.map((f) => [f.id, f])),
     expired: new Set(facts.filter((f) => f.expired).map((f) => f.fact.id)),
     aspects: new Set(facts.map((f) => f.fact.aspect)),
+    aspectShare: new Map([...new Set(facts.map((f) => f.fact.aspect))].map((a) => [a, facts.filter((f) => f.fact.aspect === a).length / facts.length])),
     vocab,
     vocabByNorm,
     stems,
@@ -247,7 +263,7 @@ export function buildIndex(base: Base, lang: Lang, tables: VectorTable[] = [], t
     idf,
     ...(center ? { center } : {}),
     averageLength: facts.reduce((s, f) => s + f.length, 0) / Math.max(1, facts.length),
-    subject: new Set((base.subject?.[textLang] ?? []).concat(base.subject?.[lang] ?? []).flatMap((s) => tokenize(s, textLang).map((t) => t.norm))),
+    subject,
     tables,
   };
 }

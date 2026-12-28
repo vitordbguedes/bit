@@ -4,7 +4,7 @@ import type { Reading } from './read';
 import { singular, type Token } from './text';
 import type { Aspect, Candidate, Lang, TermLink } from './types';
 
-export const DECISION_FEATURES = ['top', 'margin', 'gap', 'coverage', 'worst', 'topic', 'ask', 'sent', 'lex', 'focus', 'amiss'] as const;
+export const DECISION_FEATURES = ['top', 'margin', 'gap', 'coverage', 'worst', 'topic', 'ask', 'sent', 'literal', 'lex', 'focus', 'amiss'] as const;
 export const POLICY_FEATURES = ['ask', 'sent', 'word', 'factAsk', 'factSent'] as const;
 
 export interface Decision {
@@ -29,6 +29,8 @@ export interface EngineModel {
 }
 
 const MAX_SENTENCES = 4;
+/** Confidence when the question is one of the owner's own examples. */
+const WRITTEN = 0.97;
 
 /**
  * Which facts go into the answer. "What was the result?" asks for a list; "how much did
@@ -107,15 +109,18 @@ export function decide(r: Reading, index: BaseIndex, model: EngineModel): Decisi
     topic: top?.features['topic'] ?? 0,
     ask: top?.features['ask'] ?? 0,
     sent: top?.features['sent'] ?? 0,
+    literal: top?.features['literal'] ?? 0,
     lex: top?.features['lex'] ?? 0,
     focus: wanted && wanted.via !== 'topic' ? 1 - wanted.support : 0,
-    amiss: amiss(r, index, selected) ? 1 : 0,
+    amiss: amiss(r, index, selected, wanted),
   };
+  // Word for word one of the examples the owner wrote for this fact: there is nothing left to guess.
+  const written = features.literal === 1;
   return {
     topic: top?.topic ?? '',
     selected,
     candidates,
-    confidence: selected.length ? score(model.decide, features) : 0,
+    confidence: selected.length ? Math.max(score(model.decide, features), written ? WRITTEN : 0) : 0,
     features,
     terms,
     missing: terms.filter((t) => t.weight >= 0.45 && t.support < 0.4).map((t) => t.term),
@@ -124,10 +129,14 @@ export function decide(r: Reading, index: BaseIndex, model: EngineModel): Decisi
 
 const AMOUNT = /\d|\b(um|uma|dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|one|two|three|four|five|six|seven|eight|nine|ten|dos|cuatro|ocho|diez|due|tre|quattro|otto|deux|trois|quatre|huit|dix|nenhum|no|none|free|gr[aá]tis)\b/i;
 
-/** The question asks how many or how much, and the chosen passage has no amount at all. */
-function amiss(r: Reading, index: BaseIndex, selected: string[]): boolean {
-  if (r.wh !== 'amount') return false;
-  return !index.facts.some((f) => selected.includes(f.fact.id) && AMOUNT.test(f.passage.text));
+/**
+ * 0..1. The question asks how many or how much, and the chosen passage has no amount, or has
+ * an amount of something else: "how many employees?" is not answered by "three accounts".
+ */
+function amiss(r: Reading, index: BaseIndex, selected: string[], wanted: TermLink | undefined): number {
+  if (r.wh !== 'amount') return 0;
+  if (!index.facts.some((f) => selected.includes(f.fact.id) && AMOUNT.test(f.passage.text))) return 1;
+  return wanted && wanted.via !== 'topic' && wanted.support < 0.6 ? 1 - wanted.support : 0;
 }
 
 /** "golpes" is "golpe", but "cobre" (covers) is not "cobraram" (they charged). */

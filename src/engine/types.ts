@@ -153,6 +153,8 @@ export interface Answer {
   evidence: string[];
   confidence: number;
   threshold: number;
+  /** Without an answer, the facts that came closest. They are shown, never given as the answer. */
+  near: string[];
   /** Words of the question the base has nothing about. */
   missing: string[];
   /** Topics to choose from when the question is ambiguous. */

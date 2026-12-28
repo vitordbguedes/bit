@@ -437,12 +437,15 @@
           "o repasse cai em feriado?",
           "vai ter pagamento na semana do feriado?",
           "feriado muda o dia do repasse?",
-          "caiu feriado no dia de receber"
+          "caiu feriado no dia de receber",
+          "feriado atrapalha o pagamento?",
+          "e em semana de feriado, muda?"
         ],
         "en": [
           "what if Wednesday is a holiday?",
           "do I get paid on holidays?",
-          "does a holiday delay the payout?"
+          "does a holiday delay the payout?",
+          "what happens in a holiday week?"
         ]
       },
       "state": "ficticio"
@@ -467,14 +470,19 @@
           "quero trocar o banco onde recebo",
           "a conta precisa estar no nome da empresa?",
           "dá para receber na conta de outra pessoa?",
-          "onde atualizo os dados bancários?"
+          "onde atualizo os dados bancários?",
+          "pode ser a conta do dono em vez da empresa?",
+          "a conta pode estar no nome de outra pessoa?",
+          "quero receber em outro banco"
         ],
         "en": [
           "how do I change my bank account?",
           "can I get paid to a personal account?",
           "how do I update my bank details?",
           "can the payout go to a personal account?",
-          "does the bank account need to be in the company's name?"
+          "does the bank account need to be in the company's name?",
+          "I want my payout in a different bank",
+          "can the account be in my partner's name?"
         ]
       },
       "state": "ficticio"
@@ -563,13 +571,18 @@
           "quanto custa o plano Balcão?",
           "quanto vocês descontam se a entrega é minha?",
           "uso meu próprio entregador, qual é a taxa?",
-          "qual é a porcentagem no plano Balcão?"
+          "qual é a porcentagem no plano Balcão?",
+          "qual é a comissão da plataforma?",
+          "quanto vocês ficam de cada pedido?",
+          "se o motoboy é meu, quanto eu pago?"
         ],
         "en": [
           "what is the commission with my own delivery?",
           "how much is the Balcão plan?",
           "what is the commission if I deliver myself?",
-          "I have my own rider, what do you charge?"
+          "I have my own rider, what do you charge?",
+          "what is the platform's commission?",
+          "how much do you take from each order?"
         ]
       },
       "state": "ficticio"
@@ -593,13 +606,18 @@
           "quanto vocês cobram para entregar?",
           "qual é a porcentagem quando o entregador é de vocês?",
           "quanto fica para vocês quando a Tamarim entrega?",
-          "qual é a taxa do plano Rota?"
+          "qual é a taxa do plano Rota?",
+          "quanto fica a comissão se vocês levarem o pedido?",
+          "com os entregadores de vocês, qual é o percentual?",
+          "vocês fazendo a entrega sai por quanto?"
         ],
         "en": [
           "what is the commission with Tamarim's delivery?",
           "how much is the Rota plan?",
           "what do you charge to deliver for me?",
-          "what is the commission when your rider delivers?"
+          "what is the commission when your rider delivers?",
+          "what is the percentage if you handle delivery?",
+          "how much do you take if you bring the order?"
         ]
       },
       "state": "ficticio"
@@ -654,14 +672,17 @@
           "pagamento na entrega tem taxa?",
           "quanto cobram para processar o cartão?",
           "pagar no aplicativo tem desconto do meu lado?",
-          "e se o cliente paga em dinheiro na entrega?"
+          "e se o cliente paga em dinheiro na entrega?",
+          "quanto perco quando pagam pelo app?",
+          "tem desconto no meu recebimento quando o cliente paga no cartão?"
         ],
         "en": [
           "is there a fee for online payment?",
           "what is the card fee?",
           "what is the card processing fee?",
           "is there a fee when the customer pays in the app?",
-          "what about cash on delivery?"
+          "what about cash on delivery?",
+          "how much do you deduct when the customer pays online?"
         ]
       },
       "state": "ficticio"
@@ -686,7 +707,11 @@
           "existe multa para cancelar o contrato?",
           "como encerro meu contrato?",
           "é de graça para começar?",
-          "estou preso por quanto tempo?"
+          "estou preso por quanto tempo?",
+          "pago multa se desistir da Tamarim?",
+          "quero sair, tem custo?",
+          "tem contrato de quanto tempo?",
+          "posso cancelar minha conta quando quiser?"
         ],
         "en": [
           "do I have to pay to join?",
@@ -694,7 +719,10 @@
           "how do I leave the platform?",
           "is there a penalty to leave?",
           "how do I end the contract?",
-          "does it cost anything to join?"
+          "does it cost anything to join?",
+          "is there a fee to quit?",
+          "how long is the contract?",
+          "can I close my account whenever I want?"
         ]
       },
       "state": "ficticio"
@@ -773,13 +801,16 @@
           "cancelei porque faltou ingrediente, recebo?",
           "eu mesmo cancelei o pedido, recebo?",
           "não tenho como fazer o pedido, o que acontece se eu recusar?",
-          "cancelei porque acabou um produto"
+          "cancelei porque acabou um produto",
+          "faltou produto e cancelei, vocês me pagam?",
+          "se eu cancelar por falta de estoque, recebo o valor?"
         ],
         "en": [
           "what if I need to cancel an order?",
           "I cancelled because I ran out of an ingredient, do I get paid?",
           "I had to cancel an order myself",
-          "what happens if I cancel because something ran out?"
+          "what happens if I cancel because something ran out?",
+          "I ran out and cancelled, will you pay me?"
         ]
       },
       "state": "ficticio"
@@ -924,14 +955,18 @@
           "quero parar os pedidos por uma hora",
           "como tiro a loja do ar agora?",
           "preciso de um intervalo",
-          "muito movimento, quero pausar"
+          "muito movimento, quero pausar",
+          "quero ficar uma hora sem receber pedido",
+          "dá para segurar os pedidos por um tempo?"
         ],
         "en": [
           "how do I pause the store?",
           "I need to stop receiving orders now",
           "how do I stop orders for an hour?",
           "I need a break from orders",
-          "how do I take the store offline for a while?"
+          "how do I take the store offline for a while?",
+          "I want to stop orders for a while",
+          "can I pause for an hour?"
         ]
       },
       "state": "ficticio"
@@ -1018,7 +1053,10 @@
           "minha foto ainda não apareceu",
           "mandei uma imagem e está em análise",
           "que tipo de foto vocês aceitam?",
-          "a foto pode ter o nome da loja?"
+          "a foto pode ter o nome da loja?",
+          "a foto que mandei não aparece no cardápio",
+          "subi uma foto e nada ainda",
+          "em quanto tempo a foto entra no ar?"
         ],
         "en": [
           "how long does photo approval take?",
@@ -1027,7 +1065,9 @@
           "my photo is not showing yet",
           "what photos are accepted?",
           "how long is photo approval?",
-          "can the photo have a logo?"
+          "can the photo have a logo?",
+          "the photo I uploaded is not on the menu",
+          "when will my picture go live?"
         ]
       },
       "state": "ficticio"
@@ -1050,14 +1090,19 @@
           "como marco item esgotado?",
           "acabou o frango, o que eu faço?",
           "como deixo um prato indisponível?",
-          "estou sem um produto hoje"
+          "estou sem um produto hoje",
+          "acabou um prato, como aviso no app?",
+          "não tenho mais um item hoje, onde marco?",
+          "ficou sem estoque, e agora?"
         ],
         "en": [
           "I ran out of an ingredient, how do I remove the dish?",
           "how do I mark an item as sold out?",
           "we ran out of an item",
           "how do I mark a dish as sold out?",
-          "how do I hide an item for today?"
+          "how do I hide an item for today?",
+          "something is out of stock, what do I do in the app?",
+          "a dish is finished for today"
         ]
       },
       "state": "ficticio"
@@ -1227,14 +1272,18 @@
           "como faço uma promoção?",
           "quero dar desconto para os clientes",
           "o cupom sai do meu bolso?",
-          "qual é o maior desconto que posso dar?"
+          "qual é o maior desconto que posso dar?",
+          "quem banca o cupom?",
+          "o desconto do cupom é descontado de mim?",
+          "quem arca com o valor do cupom?"
         ],
         "en": [
           "how do I create a coupon?",
           "who pays for the coupon discount?",
           "how do I offer a discount?",
           "who covers the coupon?",
-          "what is the biggest discount I can give?"
+          "what is the biggest discount I can give?",
+          "who pays when a customer uses my coupon?"
         ]
       },
       "state": "ficticio"
