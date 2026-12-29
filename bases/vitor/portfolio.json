@@ -235,7 +235,7 @@
     "it": "Projeto ANT",
     "fr": "Projeto ANT"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/projeto-ant/"
+   "url": "https://vitordbguedes.github.io/projeto-ant/"
   },
   {
    "id": "pulse",
@@ -259,7 +259,7 @@
     "it": "A mesa compartilhada",
     "fr": "A mesa compartilhada"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
+   "url": "https://vitordbguedes.github.io/mesa-compartilhada/"
   },
   {
    "id": "isca",
@@ -295,7 +295,7 @@
     "it": "FlightS",
     "fr": "FlightS"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/flights/"
+   "url": "https://vitordbguedes.github.io/flights/"
   },
   {
    "id": "bit",
@@ -307,7 +307,7 @@
     "it": "Bit",
     "fr": "Bit"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/bit/"
+   "url": "https://vitordbguedes.github.io/bit/"
   },
   {
    "id": "criativa",
@@ -319,7 +319,7 @@
     "it": "crIAtiva",
     "fr": "crIAtiva"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/criativa/"
+   "url": "https://vitordbguedes.github.io/criativa/"
   }
  ],
  "fatos": [
@@ -2330,11 +2330,11 @@
    "tema": "contraprova",
    "aspecto": "resumo",
    "texto": {
-    "pt": "Contraprova é um produto em n8n, SQL e PostgreSQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar.",
-    "en": "Contraprova is a product built with n8n, SQL and PostgreSQL. When an indicator leaves its expected range, it checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve.",
-    "es": "Contraprova es un producto en n8n, SQL y PostgreSQL. Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe.",
-    "it": "Contraprova è un prodotto in n8n, SQL e PostgreSQL. Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi.",
-    "fr": "Contraprova est un produit construit avec n8n, SQL et PostgreSQL. Quand un indicateur sort de l'attendu, il vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve."
+    "pt": "Contraprova é um produto em n8n, JavaScript, SQL e PostgreSQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar.",
+    "en": "Contraprova is a product built with n8n, JavaScript, SQL and PostgreSQL. When an indicator leaves its expected range, it checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve.",
+    "es": "Contraprova es un producto en n8n, JavaScript, SQL y PostgreSQL. Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe.",
+    "it": "Contraprova è un prodotto in n8n, JavaScript, SQL e PostgreSQL. Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi.",
+    "fr": "Contraprova est un produit construit avec n8n, JavaScript, SQL et PostgreSQL. Quand un indicateur sort de l'attendu, il vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve."
    },
    "estado": "declarado",
    "fonte": {
@@ -2386,7 +2386,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/projeto-ant/"
+   "url": "https://vitordbguedes.github.io/projeto-ant/"
   },
   {
    "id": "projeto-ant.limite.estado",
@@ -2407,7 +2407,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/projeto-ant/"
+   "url": "https://vitordbguedes.github.io/projeto-ant/"
   },
   {
    "id": "pulse.resumo.produto",
@@ -2470,7 +2470,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
+   "url": "https://vitordbguedes.github.io/mesa-compartilhada/"
   },
   {
    "id": "comer-fora-ia.acao.regras",
@@ -2491,7 +2491,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
+   "url": "https://vitordbguedes.github.io/mesa-compartilhada/"
   },
   {
    "id": "comer-fora-ia.limite.independente",
@@ -2512,7 +2512,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
+   "url": "https://vitordbguedes.github.io/mesa-compartilhada/"
   },
   {
    "id": "isca.resumo.produto",
@@ -2596,7 +2596,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/flights/"
+   "url": "https://vitordbguedes.github.io/flights/"
   },
   {
    "id": "flights.contexto.origem",
@@ -2617,7 +2617,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/flights/"
+   "url": "https://vitordbguedes.github.io/flights/"
   },
   {
    "id": "bit.resumo.produto",
@@ -2638,7 +2638,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/bit/"
+   "url": "https://vitordbguedes.github.io/bit/"
   },
   {
    "id": "criativa.resumo.produto",
@@ -2659,7 +2659,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/criativa/"
+   "url": "https://vitordbguedes.github.io/criativa/"
   },
   {
    "id": "contato.contato.email",

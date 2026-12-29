@@ -82,9 +82,12 @@ export class Bit {
     if (move === 'yes' && offered) return this.tell(offered, rest, { ...options, lang, fixedLang: true });
     const turn = this.reply(question, rest, options);
     if (move === 'yes' && this.base.route && memory.shown.length) {
-      // "Go on", with no offer on the table: pick the thread up from where the conversation stopped.
-      const next = this.next(undefined, rest);
-      if (next) return this.tell(next.fact, { ...rest, offered: [...(rest.offered ?? []), next.fact] }, { ...options, lang, fixedLang: true });
+      // "Go on", with no offer on the table: make one, instead of jumping to a subject nobody mentioned.
+      const next = this.next(memory.shown.at(-1), rest);
+      if (next) {
+        const answer: Answer = { ...turn.answer, outcome: 'social', sentences: [{ text: this.invite(next, lang), facts: [] }], evidence: [], near: [], missing: [], options: [], confidence: 0 };
+        return { answer, memory: { ...rest, lead: next.fact, offered: [...(rest.offered ?? []), next.fact] } };
+      }
     }
     if (move) {
       const answer: Answer = { ...turn.answer, outcome: 'social', sentences: [{ text: PHRASES[lang].open, facts: [] }], evidence: [], near: [], missing: [], options: [], confidence: 0 };
@@ -123,7 +126,11 @@ export class Bit {
     if (!leads || quiet || over) return { answer, memory };
     const next = this.next(lost ? undefined : (answer.evidence.at(-1) ?? ''), memory);
     if (!next) return { answer, memory };
-    return { answer: { ...answer, lead: { text: pick(next.text, lang, next.text[lang] ? lang : 'en'), fact: next.fact } }, memory: { ...memory, lead: next.fact, offered: [...(memory.offered ?? []), next.fact] } };
+    return { answer: { ...answer, lead: { text: this.invite(next, lang), fact: next.fact } }, memory: { ...memory, lead: next.fact, offered: [...(memory.offered ?? []), next.fact] } };
+  }
+
+  private invite(lead: Lead, lang: Lang): string {
+    return pick(lead.text, lang, lead.text[lang] ? lang : 'en');
   }
 
   /** The next stop: first the rest of the subject on the table, then, where the owner allows it, a new one. */

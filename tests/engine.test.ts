@@ -69,7 +69,7 @@ describe('base vitor', () => {
 
   it('não escreve número de telefone, só oferece o link do WhatsApp', () => {
     for (const f of base.facts) expect(JSON.stringify([f.text, f.say ?? '', f.asks ?? '']), f.id).not.toMatch(/\+55|\b\d{4,5}-\d{4}\b|\d{10,}/);
-    for (const c of base.channels!) expect(JSON.stringify(c.label)).not.toMatch(/\d{4}/);
+    for (const c of base.channels!) expect(JSON.stringify(c)).not.toMatch(/\d{4}/);
     for (const question of ['Qual é o telefone dele?', 'Me passa o número dele']) {
       const { answer } = vitor.ask(question, emptyMemory(), { lang: 'pt', fixedLang: true });
       expect(answer.evidence).toEqual(['contato.contato.whatsapp']);
@@ -205,6 +205,22 @@ describe('resposta', () => {
     expect(no.memory.lead).toBeUndefined();
     // Changing the subject wins over the invitation on the table.
     expect(say(['ele sabe inglês?']).at(-1)!.answer.evidence).toContain('idiomas.resumo.niveis');
+  });
+
+  it('um "sim" sem convite aberto recebe um convite, e não um assunto que ninguém citou', () => {
+    let memory = emptyMemory();
+    const ask = (q: string) => {
+      const turn = vitor.ask(q, memory, { lang: 'pt', fixedLang: true });
+      memory = turn.memory;
+      return turn.answer;
+    };
+    ask('quem é o vitor?');
+    expect(ask('legal, e o que ele já fez de resultado?').lead).toBeUndefined();
+    const invite = ask('sim');
+    expect(invite.evidence).toEqual([]);
+    expect(invite.sentences[0]!.text).toMatch(/\?$/);
+    const { lead } = memory;
+    expect(ask('sim').evidence).toEqual([lead]);
   });
 
   it('um "sim" sem nada combinado não vira resposta', () => {

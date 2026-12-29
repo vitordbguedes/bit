@@ -39,9 +39,9 @@
         "fact": "contraprova.resumo.produto",
         "bridge": true,
         "text": {
-          "pt": "Se dados te interessam, vale conhecer a Contraprova. Quer que eu fale dela?",
+          "pt": "Se dados te interessam, vale conhecer o Contraprova. Quer que eu fale dele?",
           "en": "If data interests you, Contraprova is worth knowing. Want to hear about it?",
-          "es": "Si te interesan los datos, vale la pena conocer Contraprova. ¿Te hablo de ella?",
+          "es": "Si te interesan los datos, vale la pena conocer Contraprova. ¿Te hablo de él?",
           "it": "Se ti interessano i dati, vale la pena conoscere Contraprova. Te ne parlo?",
           "fr": "Si les données vous intéressent, Contraprova vaut le détour. Je vous en parle ?"
         }
@@ -49,7 +49,7 @@
       {
         "fact": "contraprova.contexto.dados",
         "text": {
-          "pt": "E os dados por trás dela, quer saber de onde vêm?",
+          "pt": "E os dados por trás dele, quer saber de onde vêm?",
           "en": "And the data behind it, want to know where it comes from?",
           "es": "¿Y quieres saber de dónde vienen los datos que usa?",
           "it": "E i dati che usa, vuoi sapere da dove vengono?",

@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 3.1.1 (29/12/2026)
+
+- O link do WhatsApp passa por uma página do portfólio, sem número no endereço.
+- Um "sim" sem convite aberto recebe um convite, em vez de um assunto novo.
+- Fatos do Contraprova atualizados.
+
 ## 3.1.0 (29/12/2026)
 
 - O Bit conversa: abre o papo, termina a resposta com um convite para o próximo assunto e entende "sim", "conta mais" e "agora não", nas cinco línguas.
