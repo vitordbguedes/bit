@@ -43,7 +43,7 @@ export function Product({ bit, lang, single }: Props) {
         <div className="bases" role="group" aria-label={copy.bases}>
           {bit.cards.map((c) => (
             <button key={c.id} type="button" aria-pressed={bit.baseId === c.id} onClick={() => choose(c.id)}>
-              {c.kind === 'real' ? 'Vitor Guedes' : pick(c.name, lang, 'pt')}
+              {c.kind === 'real' ? 'Vitor' : pick(c.name, lang, 'pt')}
               <small>{c.kind === 'real' ? copy.real : copy.fictional}</small>
             </button>
           ))}

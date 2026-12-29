@@ -81,9 +81,9 @@ export class Bit {
     const lang = options.fixedLang || move ? (options.lang ?? this.base.langs[0] ?? 'pt') : detectLang(question, options.lang ?? this.base.langs[0] ?? 'pt').lang;
     if (move === 'yes' && offered) return this.tell(offered, rest, { ...options, lang, fixedLang: true });
     const turn = this.reply(question, rest, options);
-    if (move === 'yes' && this.base.route && memory.shown.length) {
+    if (move === 'yes' && this.base.route && (memory.shown.length || memory.offered?.length)) {
       // "Go on", with no offer on the table: make one, instead of jumping to a subject nobody mentioned.
-      const next = this.next(memory.shown.at(-1), rest);
+      const next = this.next(memory.shown.at(-1) ?? '', rest);
       if (next) {
         const answer: Answer = { ...turn.answer, outcome: 'social', sentences: [{ text: this.invite(next, lang), facts: [] }], evidence: [], near: [], missing: [], options: [], confidence: 0 };
         return { answer, memory: { ...rest, lead: next.fact, offered: [...(rest.offered ?? []), next.fact] } };
@@ -97,11 +97,14 @@ export class Bit {
   }
 
   /** What Bit says before anyone asks: who it is, what this is about, and a way in. */
-  open(lang: Lang): Turn | undefined {
+  open(lang: Lang, brief = false): Turn | undefined {
     if (!this.base.opening) return undefined;
     const say = PHRASES[lang];
     const { answer, memory } = this.tell(this.base.opening, emptyMemory(), { lang, fixedLang: true });
-    const sentences = [{ text: say.intro, facts: [] }, ...answer.sentences.slice(1), ...(answer.lead ? [] : [{ text: say.first, facts: [] }])];
+    const intro = { text: this.base.intro ? pick(this.base.intro, lang, 'en') : say.intro, facts: [] };
+    // Where there is no room for the source, the greeting makes no claim.
+    if (brief && answer.lead) return { answer: { ...answer, outcome: 'social', sentences: [intro], evidence: [], confidence: 0 }, memory: { ...memory, shown: [] } };
+    const sentences = [intro, ...answer.sentences.slice(1), ...(answer.lead ? [] : [{ text: say.first, facts: [] }])];
     return { answer: { ...answer, sentences }, memory };
   }
 

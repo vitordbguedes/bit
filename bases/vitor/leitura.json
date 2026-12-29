@@ -3,11 +3,11 @@
   "topics": {
     "perfil": {
       "name": {
-        "pt": "Vitor Guedes",
-        "en": "Vitor Guedes",
-        "es": "Vitor Guedes",
-        "it": "Vitor Guedes",
-        "fr": "Vitor Guedes"
+        "pt": "Vitor",
+        "en": "Vitor",
+        "es": "Vitor",
+        "it": "Vitor",
+        "fr": "Vitor"
       },
       "aliases": {
         "pt": [
@@ -1201,6 +1201,13 @@
           "présente-moi Vitor",
           "quel est son métier ?"
         ]
+      },
+      "say": {
+        "pt": "Ele é profissional de marketing com foco em digital, tecnologia e produto. Trabalha onde IA, MarTech, negócio e dados se encontram, sem perder de vista o impacto nas pessoas.",
+        "en": "He is a marketing professional focused on digital, technology and product. He works where AI, MarTech, business and data meet, without losing sight of the impact on people.",
+        "es": "Es profesional de marketing con enfoque en digital, tecnología y producto. Trabaja donde se cruzan IA, MarTech, negocio y datos, sin perder de vista el impacto en las personas.",
+        "it": "È un professionista del marketing con focus su digitale, tecnologia e prodotto. Lavora dove si incontrano IA, MarTech, business e dati, senza perdere di vista l'impatto sulle persone.",
+        "fr": "Il est un professionnel du marketing centré sur le digital, la technologie et le produit. Il travaille là où se rencontrent IA, MarTech, business et données, sans perdre de vue l'impact sur les personnes."
       }
     },
     "perfil.resumo.tese": {
@@ -3742,7 +3749,7 @@
     },
     "formacao.resumo.curso": {
       "say": {
-        "pt": "Ele é bacharel em Comunicação Social, Publicidade e Propaganda, pelo Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026."
+        "pt": "Ele é bacharel em Publicidade e Propaganda, pelo Centro Universitário Jorge Amado (UNIJORGE), de 2023 a 2026."
       },
       "asks": {
         "pt": [

@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.1.2 (29/12/2026)
+
+- Abertura "Eu sou o Bit, assistente do Vitor". No robozinho do portfólio, só a saudação e o convite.
+- Nome completo só no rodapé, símbolo novo de autoria e formação corrigida para Publicidade e Propaganda.
+
 ## 3.1.1 (29/12/2026)
 
 - O link do WhatsApp passa por uma página do portfólio, sem número no endereço.

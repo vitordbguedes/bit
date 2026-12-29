@@ -1,7 +1,6 @@
 export const pt = {
   title: 'Bit: cada resposta vem com a prova',
   description: 'Assistente que só responde com o que está na fonte, mostra o trecho ao lado e avisa quando não sabe.',
-  by: 'Projeto de Vitor Guedes',
   home: 'Voltar ao portfólio de Vitor Guedes',
   code: 'Código',
   language: 'Idioma',

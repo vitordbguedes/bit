@@ -50,7 +50,7 @@ const wide = (page) => page.evaluate(() => document.documentElement.scrollWidth 
 await check('o Bit abre a conversa com a fonte ao lado e o campo de pergunta na primeira tela', {}, async (page) => {
   await page.goto(site);
   await page.locator('.passage[data-active] mark').waitFor();
-  assert.match(await page.locator('.said').innerText(), /Eu sou o Bit/);
+  assert.match(await page.locator('.said').innerText(), /Eu sou o Bit, assistente do Vitor/);
   const field = await page.locator('.ask').boundingBox();
   assert.ok(field.y + field.height <= 900, `campo termina em ${field.y + field.height}`);
   assert.ok((await page.locator('.thread path').getAttribute('d')).length > 10, 'linha entre frase e trecho');

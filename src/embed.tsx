@@ -39,8 +39,8 @@ function Panel({ lang }: { lang: Lang }) {
     <div className="bit" lang={lang}>
       <header className="bar">
         <strong>Bit</strong>
-        <a href={portfolio(lang)}>
-          <Symbol size={16} /> {copy.by}
+        <a href={portfolio(lang)} aria-label={copy.home}>
+          <Symbol size={20} />
         </a>
         <button type="button" onClick={() => dialog?.close()}>
           {copy.close}

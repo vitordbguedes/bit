@@ -48,7 +48,7 @@ async function create(wanted: string, saved?: Memory) {
     lang,
     ready,
     /** The greeting, which starts the conversation over. */
-    open: () => line(bit.open(lang)!),
+    open: () => line(bit.open(lang, true)!),
     ask: async (question: string) => {
       await Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]);
       return line(bit.ask(question, memory, { lang, fixedLang: true }));

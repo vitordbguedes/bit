@@ -1,6 +1,6 @@
 import stamp from './seal/selo.svg?raw';
 
-const SYMBOL = 'M25.91 8.48A48 48 0 0 1 74.09 8.48L50.00 67.83ZM18.87 13.47L50.00 90.17L62.98 58.20L97.29 58.20A48 48 0 1 1 18.87 13.47ZM81.13 13.47A48 48 0 0 1 98.00 49.80L66.38 49.80Z';
+const SYMBOL = 'M25.89 8.50A48 48 0 0 1 74.11 8.50L50.00 63.18ZM81.11 13.45A48 48 0 0 1 95.91 36.00H71.17ZM18.89 13.45L50.00 84.00A34 34 0 0 0 82.65 59.50H60.80L66.76 46.00H97.83A48 48 0 1 1 18.89 13.45Z';
 
 /** Author's mark. It always takes the colour of the text around it. */
 export const Symbol = ({ size = 22 }: { size?: number }) => (

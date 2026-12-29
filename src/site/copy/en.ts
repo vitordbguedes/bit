@@ -3,7 +3,6 @@ import type { Copy } from './pt';
 export const en: Copy = {
   title: 'Bit: every answer comes with its proof',
   description: 'An assistant that only answers with what the source says, shows the passage beside it and admits when it does not know.',
-  by: 'A project by Vitor Guedes',
   home: "Back to Vitor Guedes's portfolio",
   code: 'Code',
   language: 'Language',

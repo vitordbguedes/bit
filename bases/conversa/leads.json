@@ -1,5 +1,12 @@
 {
   "vitor": {
+    "intro": {
+      "pt": "Oi! Eu sou o Bit, assistente do Vitor.",
+      "en": "Hi! I'm Bit, Vitor's assistant.",
+      "es": "¡Hola! Soy Bit, asistente de Vitor.",
+      "it": "Ciao! Sono Bit, l'assistente di Vitor.",
+      "fr": "Bonjour ! Je suis Bit, l'assistant de Vitor."
+    },
     "opening": "perfil.resumo.atuacao",
     "route": true,
     "leads": [

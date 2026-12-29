@@ -31,7 +31,7 @@ export function App() {
         <header className="top">
           <p className="who">
             <a href={portfolio(lang)} aria-label={copy.home}>
-              Vitor Guedes
+              <Symbol size={26} />
             </a>
             <span>Bit</span>
           </p>
@@ -65,9 +65,6 @@ export function App() {
             <h1>{copy.headline}</h1>
             <div>
               <p>{copy.sub}</p>
-              <p className="author">
-                <Symbol size={18} /> {copy.by}
-              </p>
             </div>
           </div>
           <div className="bit">

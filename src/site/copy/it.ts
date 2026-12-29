@@ -3,7 +3,6 @@ import type { Copy } from './pt';
 export const it: Copy = {
   title: 'Bit: ogni risposta arriva con la prova',
   description: 'Un assistente che risponde solo con ciò che dice la fonte, mostra il passaggio accanto e avvisa quando non sa.',
-  by: 'Progetto di Vitor Guedes',
   home: 'Torna al portfolio di Vitor Guedes',
   code: 'Codice',
   language: 'Lingua',

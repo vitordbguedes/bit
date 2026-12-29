@@ -112,6 +112,8 @@ export interface Base {
   starters?: LocalizedList;
   /** Where the conversation may go next, in the owner's order. It never shows up as a menu. */
   leads?: Lead[];
+  /** How Bit introduces itself here. */
+  intro?: Localized;
   /** The fact Bit opens the conversation with. */
   opening?: string;
   /** The leads may move on to another subject once the current one is told. */

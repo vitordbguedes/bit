@@ -46,7 +46,8 @@ function vitor(): Base {
     const extra = reading.topics[t.id];
     return {
       id: t.id,
-      name: { ...extra?.name, ...t.nome },
+      // The full name belongs to the footer of the page; everywhere else it is just Vitor.
+      name: Object.fromEntries(Object.entries({ ...extra?.name, ...t.nome }).map(([l, n]) => [l, n.replace('Vitor Guedes', 'Vitor')])),
       ...(extra ? { aliases: extra.aliases, overview: extra.overview } : { overview: portfolio.fatos.filter((f) => f.tema === t.id).slice(0, 3).map((f) => f.id) }),
       ...(THINGS.has(t.tipo) ? { thing: true } : {}),
       ...(t.url ? { url: t.url } : {}),
@@ -74,7 +75,7 @@ function vitor(): Base {
     id: 'vitor',
     kind: 'real',
     version: String(portfolio.versao),
-    name: { pt: 'o trabalho do Vitor Guedes', en: "Vitor Guedes's work", es: 'el trabajo de Vitor Guedes', it: 'il lavoro di Vitor Guedes', fr: 'le travail de Vitor Guedes' },
+    name: { pt: 'o trabalho do Vitor', en: "Vitor's work", es: 'el trabajo de Vitor', it: 'il lavoro di Vitor', fr: 'le travail de Vitor' },
     owner: { pt: 'o próprio Vitor', en: 'Vitor himself', es: 'el propio Vitor', it: 'Vitor in persona', fr: 'Vitor lui-même' },
     about: {
       pt: 'Base real, publicada pelo portfólio. Quem pergunta costuma ser recrutador.',
@@ -99,7 +100,7 @@ function vitor(): Base {
   };
 }
 
-const talk = read<Record<string, Pick<Base, 'leads' | 'route' | 'opening'>>>('bases/conversa/leads.json');
+const talk = read<Record<string, Pick<Base, 'leads' | 'route' | 'opening' | 'intro'>>>('bases/conversa/leads.json');
 const bases = [vitor(), ...readdirSync(join(ROOT, 'bases')).filter((f) => f.endsWith('.json')).sort().map((f) => read<Base>(`bases/${f}`))].map((b): Base => ({ ...b, ...talk[b.id] }));
 mkdirSync(OUT, { recursive: true });
 let errors = 0;
