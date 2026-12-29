@@ -1,7 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Bit } from '../src/engine/engine';
 import { lintBase } from '../src/engine/lint';
-import { baseFromText } from '../src/engine/paste';
 import { emptyMemory } from '../src/engine/types';
 import { verifySentence } from '../src/engine/verify';
 import { BASE_IDS, loadBase, loadTables } from '../scripts/load';

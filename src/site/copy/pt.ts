@@ -1,0 +1,148 @@
+export const pt = {
+  title: 'Bit: cada resposta vem com a prova',
+  description: 'Assistente que só responde com o que está na fonte, mostra o trecho ao lado e avisa quando não sabe.',
+  by: 'Projeto de Vitor Guedes',
+  home: 'Voltar ao portfólio de Vitor Guedes',
+  code: 'Código',
+  language: 'Idioma',
+  nav: { inside: 'Como decide', cost: 'Quanto custa errar', evidence: 'Evidência', sheet: 'Ficha' },
+  headline: 'Cada resposta vem com a prova.',
+  sub: 'O Bit só responde com o que está na fonte. O trecho aparece ao lado, e quando a base não sustenta a resposta, ele diz que não sabe.',
+
+  bases: 'Escolha a base',
+  yourText: 'Seu texto',
+  real: 'base real',
+  fictional: 'empresa fictícia',
+  visitor: 'seu texto, só neste navegador',
+  placeholder: 'Pergunte alguma coisa sobre esta base',
+  send: 'Perguntar',
+  loading: 'Abrindo a base',
+  loadError: 'Não consegui abrir a base. Verifique a conexão e tente de novo.',
+  retry: 'Tentar de novo',
+  close: 'Fechar',
+  conversation: 'Conversa',
+  suggestions: 'Outras perguntas',
+  outcome: { answer: 'Respondida', partial: 'Respondida em parte', clarify: 'Faltou saber sobre o quê', handoff: 'Passada para uma pessoa', decline: 'Fora do assunto', social: 'Conversa' },
+  sure: 'Certeza de {c}. O mínimo para responder é {t}.',
+  rule: 'Regra do dono da base',
+
+  source: 'Fonte',
+  sourceOf: 'Trecho que sustenta a resposta',
+  nearest: 'O mais próximo que encontrei. Não vale como resposta.',
+  nothing: 'Nenhum trecho desta base sustenta uma resposta.',
+  topics: 'O que há nesta base',
+  records: '{n} registros',
+  open: 'Ver na página de origem',
+  state: { medido: 'resultado medido', declarado: 'declarado por Vitor', simulado: 'dado simulado', prototipo: 'protótipo', ficticio: 'fictício' },
+  until: 'válido até {d}',
+  since: 'desde {d}',
+  period: '{a} a {b}',
+
+  pasteLabel: 'Cole um texto: regulamento, política de troca, ata de reunião',
+  pasteNote: 'O texto fica neste navegador e não é enviado a lugar nenhum.',
+  pasteUse: 'Usar este texto',
+  pasteEdit: 'Editar o texto',
+  pasteShort: 'Cole pelo menos uma frase completa.',
+  pasteReady: 'Texto lido: {n} trechos. Pergunte o que quiser sobre ele.',
+  sample: 'Trocas e devoluções\n\nVocê pode trocar o produto em até 30 dias, com a etiqueta e a nota fiscal. A primeira troca é grátis.\n\nHorário\n\nA loja abre de segunda a sábado, das 10h às 20h. Aos domingos, das 14h às 18h.\n\nEstacionamento\n\nO estacionamento custa R$ 12 por até 2 horas.',
+  sampleQuestions: ['Até quando posso trocar?', 'Quanto custa o estacionamento?', 'Vocês entregam em casa?'],
+
+  problem: {
+    title: 'Um assistente que erra com segurança custa mais do que um que não sabe.',
+    body: [
+      'No atendimento, a resposta errada parece igual à certa. A pessoa age com base nela, reclama depois, e a empresa paga duas vezes: o prejuízo e o retrabalho.',
+      'Por isso o Bit nasceu com a regra invertida. Primeiro ele procura a prova. Só depois decide se responde, se responde uma parte, se pergunta de volta ou se passa o caso para uma pessoa.',
+    ],
+  },
+
+  inside: {
+    title: 'Por dentro da resposta',
+    lead: 'A cena abaixo é montada com a conta real da última pergunta feita no painel: “{q}”.',
+    scene: 'Cena em três dimensões com as quatro etapas da resposta',
+    steps: {
+      read: { title: 'Lê a pergunta', body: 'Cada palavra ganha um peso. As que carregam o assunto pesam mais, e as de ligação quase nada.', note: 'Mais pesadas: {w}.' },
+      search: { title: 'Procura a prova', body: 'Compara a pergunta com os {n} registros da base, por palavra, por sentido e por exemplos escritos pelo dono.', note: 'Melhor registro: nota {s} de 100. Segundo colocado: {r}.' },
+      decide: { title: 'Decide se pode responder', body: 'Junta doze sinais em uma certeza e compara com o mínimo. Abaixo dele, a cancela não abre.', yes: 'Certeza de {c}, acima do mínimo de {t}. Passou.', no: 'Certeza de {c}, abaixo do mínimo de {t}. Não passou.', rule: 'O dono da base definiu que este assunto vai para uma pessoa. A cancela nem chega a abrir.' },
+      show: { title: 'Entrega com a prova', body: 'Mostra a frase e marca o trecho na fonte. Sem prova suficiente, o caso segue para uma pessoa.', yes: 'Trechos marcados: {n}. Tempo total: {ms}.', no: 'Nenhuma resposta dada. Tempo total: {ms}.' },
+    },
+    ms: '{n} milissegundos',
+    lessMs: 'menos de 1 milissegundo',
+    policy: 'Nenhum modelo de linguagem participa desta conta. A mesma pergunta dá sempre a mesma resposta, e cada passo pode ser auditado.',
+  },
+
+  cost: {
+    title: 'Quanto custa errar, quanto custa perguntar a alguém',
+    lead: 'O mínimo de certeza é uma decisão de negócio. Se errar custa caro, o Bit deve responder menos. Se o atendente custa caro, pode responder mais. Troque os valores pelos da sua operação.',
+    label: 'Simulação. O comportamento do Bit vem das {n} perguntas simples do teste; volume e custos são hipóteses suas.',
+    volume: 'Perguntas por mês',
+    wrong: 'Custo de uma resposta errada',
+    human: 'Custo de um atendimento por pessoa',
+    best: 'Mínimo de certeza mais barato: {t}',
+    result: 'O Bit responde {a} perguntas sozinho, erra {w} e passa {h} para uma pessoa.',
+    options: { human: 'Tudo com pessoas', always: 'Bit respondendo sempre', best: 'Bit no mínimo mais barato' },
+    perMonth: 'por mês',
+    axis: 'Mínimo de certeza para responder',
+    chart: 'Custo mensal para cada mínimo de certeza',
+    current: 'usado hoje',
+    tip: 'Mínimo de {t}: {c} por mês',
+  },
+
+  evidence: {
+    title: 'A medição',
+    lead: 'São {n} perguntas rotuladas. O motor foi ajustado com {d} delas, e os números abaixo vêm das outras {t}, que ficaram fora do ajuste.',
+    facts: {
+      accuracy: 'decisões certas: respondeu bem, perguntou ou se calou quando devia',
+      risk: 'das respostas dadas estavam erradas',
+      answered: 'das perguntas com resposta na base foram respondidas',
+    },
+    ci: 'intervalo de 95%: {a} a {b}',
+    compare: 'De cada 100 respostas dadas, quantas estavam erradas',
+    compareNote: 'As {n} perguntas simples do teste, iguais para os quatro métodos.',
+    methods: { keywords: 'Busca por palavra-chave', bm25: 'Busca clássica (BM25)', noVectors: 'Bit sem noção de sentido', full: 'Bit completo' },
+    table: { method: 'Método', risk: 'Respostas erradas', answered: 'Perguntas respondidas', accuracy: 'Decisões certas' },
+    asTable: 'Ver em tabela',
+    pasted: { title: 'Em texto que ele nunca viu', body: 'Colei três textos comuns e fiz {n} perguntas. Nas {u} que o texto não respondia, respostas inventadas: {i}. Das {a} respondíveis, acertou {r}, apontou o trecho certo em mais {s} sem afirmar e deixou {m} sem ajuda.' },
+    files: 'Todas as perguntas e resultados estão abertos:',
+    questions: 'perguntas',
+    report: 'relatório',
+  },
+
+  limits: {
+    title: 'Onde ele ainda falha',
+    items: [
+      ['Pergunta reescrita com outras palavras', 'Acerta {p} delas. Nas demais, prefere não responder: é o preço de errar pouco.'],
+      ['Assunto parecido com o da base', 'Quando a pergunta chega perto do que existe e pede outra coisa, ele ainda responde indevidamente em {n} dos casos do teste.'],
+      ['Perguntas escritas para o projeto', 'Os testes não vieram de clientes reais. Em uma operação, o primeiro passo é medir de novo com as perguntas dela.'],
+      ['Só responde o que está escrito', 'Não calcula, não compara documentos e não cruza bases. Tamarim, Casa Murici e Aroeira são empresas fictícias.'],
+    ],
+  },
+
+  next: {
+    title: 'Próximo passo: uma base de atendimento de verdade',
+    body: 'O plano é ligar o Bit a uma central de ajuda, medir uma semana sem responder ao cliente e só então abrir para os assuntos em que o risco fecha a conta.',
+    mail: 'Conversar sobre isso',
+    subject: 'Sobre o Bit',
+  },
+
+  sheet: {
+    title: 'Ficha do projeto',
+    rows: [
+      ['Estado', 'Protótipo funcionando, sem uso por empresas'],
+      ['Período', 'Dezembro de 2026'],
+      ['Meu papel', 'Conceito, regra de negócio, decisão de produto e validação'],
+      ['Stack', 'TypeScript, React, Three.js, Vite, Vitest, Playwright, GitHub Actions'],
+      ['Dados', 'Uma base real, sobre o meu trabalho, e três fictícias'],
+      ['Testes', '{n} perguntas rotuladas e um piso de qualidade que impede publicar uma versão pior'],
+    ],
+    codeRow: 'Código',
+    selection: 'Mantenho 20 projetos próprios. O Bit é um dos nove que selecionei para o portfólio.',
+    others: 'Ver os outros projetos',
+  },
+
+  credit: 'Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas.',
+  rights: '© 2026 Vitor Guedes. Todos os direitos reservados.',
+  vectors: 'Sentido das palavras: ConceptNet Numberbatch 19.08, licença CC BY-SA 4.0.',
+};
+
+type Widen<T> = T extends string ? string : T extends (infer U)[] ? Widen<U>[] : { [K in keyof T]: Widen<T[K]> };
+export type Copy = Widen<typeof pt>;

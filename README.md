@@ -1,49 +1,78 @@
 # Bit
 
-Assistente que responde só com o que está registrado, mostra o trecho ao lado de cada frase e diz quando não sabe.
+Assistente que só responde com o que está na fonte, mostra o trecho ao lado de cada frase e avisa quando não sabe.
 
-[Abrir o Bit](https://vitordbguedes.github.io/bit/)
+![O Bit respondendo, com o trecho da fonte marcado ao lado](docs/tela.webp)
 
-## O que ele faz
+## O problema
 
-- Lê a pergunta em português, inglês ou espanhol. A interface também abre nessas três línguas, com os botões PT, EN e ES no topo.
-- Busca o fato na base, mede a confiança e escolhe uma saída: responde, responde em parte, pergunta de volta, passa para uma pessoa, ou recusa.
-- Cita o trecho publicado. Não escreve frase nova.
-- Nesta versão nenhum modelo de linguagem entra na resposta.
-- No topo, uma maquete da base: cada tema é um quarteirão e cada fato, uma coluna. A cada pergunta, as colunas que o motor considerou sobem até a nota dele, e as que sustentam a resposta acendem na altura da confiança.
+No atendimento, a resposta errada parece igual à certa. A pessoa age com base nela, reclama depois, e a empresa paga duas vezes: o prejuízo e o retrabalho. O Bit inverte a ordem: primeiro procura a prova, só depois decide se responde.
 
-Há quatro bases: o trabalho de Vitor Guedes, tirado do portfólio, e três bases fictícias (Tamarim Entregas, Casa Murici, Cartão Aroeira). Também dá para colar um texto e perguntar sobre ele.
+## O que faz
+
+- Responde em português, inglês, espanhol, italiano e francês, a partir de uma base de fatos com origem.
+- Escolhe uma saída para cada pergunta: responde, responde em parte, pergunta de volta, passa para uma pessoa ou recusa.
+- Sem certeza suficiente, mostra o registro mais próximo e diz que ele não vale como resposta.
+- Lê um texto colado e passa a responder sobre ele, sem enviar nada para fora do navegador.
+- Entra em outro site com um arquivo: `embed.js`.
+
+São quatro bases: uma real, sobre o meu trabalho, publicada pelo meu portfólio, e três de empresas fictícias (Tamarim Entregas, Casa Murici e Cartão Aroeira).
 
 ## Como decide
 
-O motor é determinístico. O limiar de confiança é 0,6, escolhido pelo custo de errar contra o custo de passar a pergunta para uma pessoa.
+O motor é determinístico e nenhum modelo de linguagem participa da resposta. Ele pesa as palavras da pergunta, dá nota a cada registro da base, junta doze sinais em uma certeza e compara com o mínimo de 0,6. O mínimo é uma decisão de negócio: depende de quanto custa errar e de quanto custa um atendimento humano. O site tem um simulador para isso.
 
-Nas 303 perguntas reservadas, que o treino não viu:
+Detalhes em [docs/arquitetura.md](docs/arquitetura.md) e nas [decisões](docs/decisoes/).
 
-| Medida | Resultado |
-| --- | --- |
-| Acerto | 82,5% |
-| Perguntas respondidas quando havia resposta | 78,1% |
-| Risco entre as respostas dadas | 11,6% |
-| Invenção quando não havia o que dizer | 11,9% |
+## Evidência
 
-A busca por palavra-chave, nas perguntas simples, acerta 57,0%. O motor completo acerta 75,5% nesse mesmo recorte, com menos invenção. Os números saem de `eval/report.json`.
+658 perguntas rotuladas. 331 serviram para ajustar o motor. Os números abaixo são das outras 327.
+
+| Medida | Resultado | Intervalo de 95% |
+| --- | --- | --- |
+| Decisões certas | 83,5% | 79,2% a 87,5% |
+| Perguntas com resposta na base que foram respondidas | 80,5% | 74,9% a 85,8% |
+| Respostas dadas que estavam erradas | 7,6% | 4,0% a 11,7% |
+
+Nas 272 perguntas simples, de cada 100 respostas dadas estavam erradas 46 na busca por palavra-chave, 32 na busca clássica (BM25) e 8 no Bit.
+
+Em três textos que ele nunca tinha visto, com 42 perguntas: nenhuma resposta inventada nas 15 sem resposta. Das 27 respondíveis, acertou 12, apontou o trecho certo em mais 10 sem afirmar e deixou 5 sem ajuda.
+
+Tudo sai de `eval/report.json`, gerado por `npm run relatorio`.
+
+## Limites
+
+- Perguntas reescritas com outras palavras: acerta 65%. Nas demais, prefere não responder.
+- Perguntas que chegam perto do que a base tem, mas pedem outra coisa: ainda responde indevidamente em 20% dos casos do teste.
+- As perguntas foram escritas para o projeto e não vieram de clientes. O conjunto de teste ficou fora do ajuste, mas foi medido mais de uma vez durante o desenvolvimento.
+- Não calcula, não compara documentos e não cruza bases.
 
 ## Como rodar
 
-Precisa do Node 22 ou mais novo.
+Node 22 ou mais novo.
 
 ```sh
 npm install
-npm run dev
-npm run check
-npm run avaliar
+npm run dev        # site em modo de desenvolvimento
+npm run check      # lint, tipos, testes, build e testes no navegador
+npm run relatorio  # refaz a medição
 ```
 
-## Tabelas de palavras
+`npm run check` falha se a qualidade cair abaixo do piso definido em `tests/quality.test.ts`.
 
-As tabelas em `public/vectors/` vêm do ConceptNet Numberbatch 19.08, licença CC BY-SA 4.0. A fonte Instrument Serif da assinatura, em `public/fonts/`, tem licença SIL Open Font License 1.1. O código é MIT. Ver [NOTICE](NOTICE).
+## Usar em outro site
+
+```html
+<script src="https://vitordbguedes.github.io/bit/embed.js"></script>
+<button onclick="BitEmbed.open({ lang: 'pt' })">Perguntar ao Bit</button>
+```
+
+A cor de destaque vem de `--bit-accent`, definida na página que recebe a janela.
 
 ## Autoria
 
-Projeto de Vitor Guedes. O motor, a decisão de produto e a validação são dele. Construído com assistência de modelo de linguagem.
+Projeto de Vitor Guedes. Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas.
+
+As tabelas de palavras vêm do ConceptNet Numberbatch 19.08 (CC BY-SA 4.0) e as fontes têm licença SIL OFL 1.1. Ver [NOTICE](NOTICE).
+
+© 2026 Vitor Guedes. Todos os direitos reservados.

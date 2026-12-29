@@ -1,15 +1,16 @@
 Bit
-Copyright (c) 2026 Vitor Guedes
-License: MIT (see LICENSE)
+© 2026 Vitor Guedes. Todos os direitos reservados. Ver LICENSE.
 
-Word tables in public/vectors/
-Derived from ConceptNet Numberbatch 19.08
+Tabelas de palavras, em public/vectors/
+Derivadas do ConceptNet Numberbatch 19.08
 https://github.com/commonsense/conceptnet-numberbatch
-License: Creative Commons Attribution-ShareAlike 4.0
+Licença: Creative Commons Attribution-ShareAlike 4.0
 https://creativecommons.org/licenses/by-sa/4.0/
-These tables are not covered by the MIT license of the code.
+Estas tabelas podem ser usadas nos termos dessa licença, e não na do código.
 
-Font in public/fonts/
-Instrument Serif, from the npm package @fontsource/instrument-serif
-Copyright 2022 The Instrument Serif Project Authors
-License: SIL Open Font License 1.1 (see public/fonts/OFL.txt)
+Fontes, em public/fonts/
+Atkinson Hyperlegible Next, The Atkinson Hyperlegible Next Project Authors
+Literata, The Literata Project Authors
+Licença: SIL Open Font License 1.1 (OFL-atkinson.txt e OFL-literata.txt)
+
+Bibliotecas: React e Three.js, licença MIT.

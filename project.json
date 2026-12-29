@@ -1,0 +1,53 @@
+{
+  "slug": "bit",
+  "nome": "Bit",
+  "estado": "prototipo",
+  "periodo": "2026",
+  "frase": {
+    "pt": "Assistente que só responde com o que está na fonte, mostra o trecho ao lado e avisa quando não sabe.",
+    "en": "An assistant that only answers with what the source says, shows the passage beside it and admits when it does not know.",
+    "es": "Asistente que solo responde con lo que está en la fuente, muestra el pasaje al lado y avisa cuando no sabe.",
+    "it": "Un assistente che risponde solo con ciò che dice la fonte, mostra il passaggio accanto e avvisa quando non sa.",
+    "fr": "Un assistant qui ne répond qu’avec ce que dit la source, montre le passage à côté et prévient quand il ne sait pas."
+  },
+  "site": "https://vitordbguedes.github.io/bit/",
+  "repo": "https://github.com/vitordbguedes/bit",
+  "repo_publico": false,
+  "dados": "reais e ficticios",
+  "numeros": [
+    {
+      "valor": "8 x 46",
+      "rotulo": {
+        "pt": "respostas erradas a cada 100 dadas: Bit contra busca por palavra-chave",
+        "en": "wrong answers per 100 given: Bit against keyword search",
+        "es": "respuestas equivocadas por cada 100 dadas: Bit frente a la búsqueda por palabra clave",
+        "it": "risposte sbagliate ogni 100 date: Bit contro la ricerca per parola chiave",
+        "fr": "réponses fausses sur 100 données : Bit face à la recherche par mot-clé"
+      },
+      "fonte": "eval/report.json, methods.full.risk e methods.keywords.risk, 272 perguntas simples do teste"
+    },
+    {
+      "valor": "83,5%",
+      "rotulo": {
+        "pt": "de decisões certas em 327 perguntas fora do ajuste",
+        "en": "right decisions on 327 questions kept out of the tuning",
+        "es": "de decisiones correctas en 327 preguntas fuera del ajuste",
+        "it": "di decisioni giuste su 327 domande fuori dalla regolazione",
+        "fr": "de bonnes décisions sur 327 questions tenues à l’écart du réglage"
+      },
+      "fonte": "eval/report.json, test.accuracy"
+    },
+    {
+      "valor": "0 de 15",
+      "rotulo": {
+        "pt": "respostas inventadas em textos que ele nunca tinha visto",
+        "en": "made-up answers on texts it had never seen",
+        "es": "respuestas inventadas en textos que nunca había visto",
+        "it": "risposte inventate su testi mai visti",
+        "fr": "réponses inventées sur des textes jamais vus"
+      },
+      "fonte": "eval/report.json, pasted.invented; perguntas sem resposta no texto"
+    }
+  ],
+  "stack": ["TypeScript", "React", "Three.js", "Vite", "Vitest", "Playwright"]
+}

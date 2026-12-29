@@ -1,35 +1,75 @@
-import { StrictMode } from 'react';
+/**
+ * Bit inside another site: one file, `window.BitEmbed.open({ lang })`.
+ * It lives in a shadow root and a native dialog, so the host page keeps its own look, language
+ * and storage, and the browser takes care of Escape, focus and what is behind.
+ */
 import { createRoot, type Root } from 'react-dom/client';
-import { App } from './site/App';
-import './site/styles.css';
+import { COPY } from './site/copy';
+import { portfolio } from './site/config';
+import { langFrom } from './site/prefs';
+import { Product } from './site/Product';
+import { Symbol } from './site/Seal';
+import productCss from './site/styles/product.css?inline';
+import embedCss from './site/styles/embed.css?inline';
+import { useBit } from './site/useBit';
+import type { Lang } from './engine/types';
 
 const script = document.currentScript as HTMLScriptElement | null;
-const base = script?.src ? new URL('.', script.src).href : new URL('.', window.location.href).href;
-(window as Window & { __BIT_BASE__?: string }).__BIT_BASE__ = base;
+const ROOT = new URL('.', script?.src || window.location.href).href;
 
 let root: Root | undefined;
-let host: HTMLDivElement | undefined;
+let dialog: HTMLDialogElement | undefined;
 
-function open(options: { lang?: string; origem?: string } = {}) {
-  if (!host) {
-    host = document.createElement('div');
-    host.id = 'bit-embed-root';
-    // Bit's stylesheet styles html and body, so it stays inside a shadow root and the host page keeps its look.
-    const shadow = host.attachShadow({ mode: 'open' });
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = new URL('bit.css', base).href;
-    const mount = document.createElement('div');
-    shadow.append(link, mount);
-    document.body.append(host);
-    root = createRoot(mount);
+function fonts() {
+  const files = [
+    ['Bit Sans', 'atkinson-next.woff2', '200 800'],
+    ['Bit Text', 'literata.woff2', '200 900'],
+  ] as const;
+  for (const [family, file, weight] of files) {
+    const face = new FontFace(family, `url("${ROOT}fonts/${file}")`, { weight, display: 'swap' });
+    document.fonts.add(face);
+    face.load().catch(() => undefined);
   }
-  host.hidden = false;
-  root?.render(
-    <StrictMode>
-      <App embed langHint={options.lang} origem={options.origem} onClose={() => { if (host) host.hidden = true; }} />
-    </StrictMode>,
+}
+
+function Panel({ lang }: { lang: Lang }) {
+  const copy = COPY[lang];
+  const bit = useBit(ROOT, lang);
+  return (
+    <div className="bit" lang={lang}>
+      <header className="bar">
+        <strong>Bit</strong>
+        <a href={portfolio(lang)}>
+          <Symbol size={16} /> {copy.by}
+        </a>
+        <button type="button" onClick={() => dialog?.close()}>
+          {copy.close}
+        </button>
+      </header>
+      <Product bit={bit} lang={lang} />
+    </div>
   );
 }
 
-(window as Window & { BitEmbed?: { open: typeof open } }).BitEmbed = { open };
+function open(options: { lang?: string; origem?: string } = {}) {
+  const lang = langFrom(options.lang ?? document.documentElement.lang);
+  if (!dialog) {
+    fonts();
+    const host = document.createElement('div');
+    host.id = 'bit-embed';
+    const shadow = host.attachShadow({ mode: 'open' });
+    const style = document.createElement('style');
+    style.textContent = `${productCss}\n${embedCss}`;
+    dialog = document.createElement('dialog');
+    dialog.setAttribute('aria-label', 'Bit');
+    // A click on the backdrop lands on the dialog itself.
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+    shadow.append(style, dialog);
+    document.body.append(host);
+    root = createRoot(dialog);
+  }
+  root?.render(<Panel key={lang} lang={lang} />);
+  if (!dialog.open) dialog.showModal();
+}
+
+(window as Window & { BitEmbed?: { open: typeof open; close: () => void } }).BitEmbed = { open, close: () => dialog?.close() };

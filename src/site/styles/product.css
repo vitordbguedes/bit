@@ -1,0 +1,105 @@
+/* The panel. Used by the page and, inside a shadow root, by other sites. Nothing here may reach outside .bit. */
+.bit {
+  --mark: var(--bit-accent, #ffe433);
+  --ink: #0c0d0a;
+  --panel: #14150f;
+  --raised: #20211a;
+  --line: #34352b;
+  --text: #f4f3ea;
+  --soft: #b4b5a6;
+  --paper: #fdfdfa;
+  --paper-ink: #15160f;
+  --paper-soft: #5b5c50;
+  container: bit / inline-size;
+  color: var(--text);
+  font: 400 1.0625rem/1.5 "Bit Sans", system-ui, sans-serif;
+  text-align: left;
+}
+.bit *, .bit *::before { box-sizing: border-box; }
+.bit h3, .bit h4, .bit p, .bit ul { margin: 0; padding: 0; }
+.bit button, .bit input, .bit textarea { font: inherit; color: inherit; }
+.bit button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+.bit button:disabled { cursor: default; opacity: .5; }
+.bit :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.bit .solid { background: var(--mark); color: #15160f; font-weight: 650; padding: .7rem 1.15rem; border-radius: 10px; transition: background .15s, transform .15s; }
+.bit .solid:hover:not(:disabled) { background: color-mix(in srgb, var(--mark) 82%, #fff); }
+.bit .solid:active { transform: translateY(1px); }
+
+.bit .product { background: var(--panel); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+.bit .bases { display: flex; gap: .25rem; padding: .6rem .6rem 0; background: var(--ink); overflow-x: auto; scrollbar-width: none; flex: none; min-height: 4.1rem; }
+.bit .bases::-webkit-scrollbar { display: none; }
+.bit .bases button { flex: none; padding: .6rem 1rem .65rem; border-radius: 12px 12px 0 0; color: var(--soft); font-weight: 600; line-height: 1.25; transition: background .15s, color .15s; }
+.bit .bases small { display: block; font-size: .8125rem; font-weight: 400; color: var(--soft); }
+.bit .bases button:hover { color: var(--text); background: #181912; }
+.bit .bases button[aria-pressed="true"] { background: var(--panel); color: var(--text); }
+.bit .bases :focus-visible { outline-offset: -3px; }
+.bit .failed { padding: 3rem 1.5rem; display: grid; gap: 1rem; justify-items: start; }
+
+.bit .sides { position: relative; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 0; flex: 1; min-height: 0; }
+.bit .talk { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.bit .log { flex: 1; min-height: 0; overflow-y: auto; padding: 1.5rem 2.6rem 1rem 1.6rem; display: flex; flex-direction: column; gap: 2rem; scrollbar-width: thin; scrollbar-color: var(--line) transparent; position: relative; }
+.bit .waiting { color: var(--soft); }
+.bit .turn h3 { font-size: 1.0625rem; font-weight: 500; line-height: 1.4; color: var(--soft); margin-bottom: .6rem; }
+.bit .turn .said { font-size: 1.3125rem; line-height: 1.5; text-wrap: pretty; }
+.bit .turn:last-child .said { font-size: 1.4375rem; }
+.bit .claim { cursor: pointer; border-radius: 2px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--mark) 55%, transparent); text-decoration-thickness: 2px; text-underline-offset: .28em; transition: text-decoration-color .15s; }
+.bit .claim:hover, .bit .claim[aria-pressed="true"] { text-decoration-color: var(--mark); }
+.bit .verdict { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; font-size: .9375rem; color: var(--soft); }
+.bit .verdict strong { color: var(--text); font-weight: 650; }
+.bit .gauge { position: relative; width: 7rem; height: .5rem; background: linear-gradient(var(--soft), var(--soft)) no-repeat 0 / calc(var(--sure) * 100%) 100%, var(--line); border-radius: 2px; }
+.bit [data-outcome="answer"] .gauge, .bit [data-outcome="partial"] .gauge { background-image: linear-gradient(var(--mark), var(--mark)); }
+.bit .gauge::before { content: ""; position: absolute; left: calc(var(--least) * 100%); top: -4px; bottom: -4px; width: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--panel); }
+.bit .options, .bit .channels { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.bit .options button, .bit .channels a { border: 1px solid var(--line); border-radius: 10px; padding: .5rem .85rem; color: var(--text); text-decoration: none; font-size: 1rem; transition: border-color .15s, background .15s; }
+.bit .options button:hover, .bit .channels a:hover { border-color: var(--mark); background: var(--raised); }
+.bit .more { flex: none; display: grid; padding: .35rem 1.6rem .55rem; }
+.bit .more button { padding: .5rem 0; color: var(--soft); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; line-height: 1.35; font-size: 1rem; transition: color .15s, padding .2s; }
+.bit .more button::after { content: ""; flex: none; align-self: center; width: .5rem; height: .5rem; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); opacity: .5; transition: transform .2s, opacity .2s; }
+.bit .more button:hover, .bit .more button:focus-visible { color: var(--text); padding-left: .35rem; }
+.bit .more button:hover::after { transform: translateX(3px) rotate(45deg); opacity: 1; }
+.bit .ask { flex: none; display: flex; gap: .5rem; margin: 0 1rem 1rem; padding: .4rem; background: var(--raised); border: 1px solid #46473a; border-radius: 14px; transition: border-color .15s; }
+.bit .ask:focus-within { border-color: var(--mark); }
+.bit .ask input { flex: 1; min-width: 0; background: none; border: 0; padding: .5rem .8rem; outline: 0; }
+.bit .ask input::placeholder { color: var(--soft); opacity: 1; }
+
+.bit .paper { position: relative; margin: 1.1rem 1.1rem 1.1rem 0; padding: 1.6rem 2rem 2.2rem; background: var(--paper); color: var(--paper-ink); border-radius: 4px; overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: #c9cabb transparent; box-shadow: 6px 6px 0 -1px #cfd0c2, 11px 11px 0 -2px #8b8c7f; }
+.bit .paper header { padding-bottom: .9rem; margin-bottom: 1.1rem; border-bottom: 2px solid var(--paper-ink); }
+.bit .paper .doc { font-weight: 700; font-size: 1.125rem; }
+.bit .paper .why { color: var(--paper-soft); font-size: .9375rem; }
+.bit .paper section + section { margin-top: 1.6rem; }
+.bit .paper h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+.bit .passage { font: 400 1.0625rem/1.62 "Bit Text", Georgia, serif; padding: .28rem 0; color: #4b4c41; }
+.bit .passage[data-kind="cited"], .bit .passage[data-kind="near"] { color: var(--paper-ink); }
+.bit .passage mark { color: inherit; background: color-mix(in srgb, var(--mark) 48%, #fff); padding: .12em .2em; margin: 0 -.2em; border-radius: .3em .12em .34em .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background .2s; }
+.bit .passage[data-active] mark { background: var(--mark); }
+.bit .passage[data-kind="near"] mark { background: none; text-decoration: underline dashed 2px #8b8c7f; text-underline-offset: .28em; }
+.bit .origin { font: 400 .875rem/1.45 "Bit Sans", system-ui, sans-serif; color: var(--paper-soft); padding: .3rem 0 .45rem; }
+.bit .paper a, .bit .paper .plain { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.bit .paper .plain { margin-top: .4rem; font-size: .9375rem; }
+.bit .paper :focus-visible, .bit .paper:focus-visible { outline-color: #15160f; }
+.bit .contents { list-style: none; columns: 2; column-gap: 1.5rem; font: 400 1.0625rem/1.7 "Bit Text", Georgia, serif; }
+.bit .contents li { break-inside: avoid; }
+.bit .paste { display: flex; flex-direction: column; gap: .7rem; align-items: flex-start; }
+.bit .paste label { font-weight: 700; }
+.bit .paste textarea { flex: 1; width: 100%; min-height: 12rem; resize: none; border: 1px solid #a9aa9e; border-radius: 6px; background: #fff; padding: .9rem 1rem; font: 400 1.0625rem/1.6 "Bit Text", Georgia, serif; }
+.bit .paste .solid { background: #15160f; color: #fdfdfa; }
+.bit .paste .solid:hover { background: #34352b; }
+
+.bit .thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.bit .thread path { fill: none; stroke: var(--mark); stroke-width: 2.5; stroke-linecap: round; }
+
+@container bit (max-width: 760px) {
+  .bit .sides { display: block; }
+  .bit .bases button { padding-inline: .8rem; }
+  .bit .log { padding: 1.15rem 1.1rem .6rem; max-height: 24rem; min-height: 13rem; }
+  .bit .turn .said, .bit .turn:last-child .said { font-size: 1.25rem; line-height: 1.45; }
+  .bit .more { padding-inline: 1.1rem; }
+  .bit .more button:nth-child(n + 3) { display: none; }
+  .bit .ask { margin: 0 .7rem .9rem; }
+  .bit .ask input { padding-inline: .6rem; }
+  .bit .paper { margin: 0 .7rem 1.1rem; padding: 1.2rem 1.15rem 1.5rem; max-height: 26rem; box-shadow: 0 6px 0 -1px #cfd0c2; }
+  .bit .paste textarea { min-height: 14rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bit * { transition: none !important; }
+}

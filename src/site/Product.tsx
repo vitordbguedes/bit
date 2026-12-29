@@ -1,0 +1,380 @@
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { pick } from '../engine/index';
+import type { Answer, Base, Fact, Lang } from '../engine/types';
+import { COPY, percent, put } from './copy';
+import type { Asked, BitState } from './useBit';
+import { VISITOR } from './useBit';
+
+interface Props {
+  bit: BitState;
+  lang: Lang;
+}
+
+const capital = (s: string) => s.replace(/\p{L}/u, (c) => c.toUpperCase());
+
+/** The product: the question on one side, the source on the other, and a line between the sentence and its proof. */
+export function Product({ bit, lang }: Props) {
+  const copy = COPY[lang];
+  const last = bit.turns.at(-1);
+  const [focus, setFocus] = useState<{ turn: number; sentence: number }>();
+  const [editing, setEditing] = useState(false);
+  const active = focus ?? (last ? { turn: last.id, sentence: last.answer.sentences.findIndex((s) => s.facts.length > 0) } : undefined);
+  const shown = bit.turns.find((t) => t.id === active?.turn) ?? last;
+  const facts = shown?.answer.sentences[active?.sentence ?? -1]?.facts ?? [];
+  const panel = useRef<HTMLDivElement>(null);
+  const isVisitor = bit.baseId === VISITOR;
+
+  const ask = (question: string) => {
+    setFocus(undefined);
+    setEditing(false);
+    bit.ask(question);
+  };
+  const choose = (id: string) => {
+    setFocus(undefined);
+    setEditing(id === VISITOR);
+    bit.choose(id);
+  };
+
+  return (
+    <section className="product" ref={panel} aria-label="Bit">
+      <div className="bases" role="group" aria-label={copy.bases}>
+        {bit.cards.map((c) => (
+          <button key={c.id} type="button" aria-pressed={bit.baseId === c.id} onClick={() => choose(c.id)}>
+            {c.kind === 'real' ? 'Vitor Guedes' : pick(c.name, lang, 'pt')}
+            <small>{c.kind === 'real' ? copy.real : copy.fictional}</small>
+          </button>
+        ))}
+        {bit.cards.length > 0 && (
+          <button type="button" aria-pressed={isVisitor} onClick={() => choose(VISITOR)}>
+            {copy.yourText}
+            <small>{copy.visitor.split(',')[1] ?? copy.visitor}</small>
+          </button>
+        )}
+      </div>
+      {bit.failed ? (
+        <div className="failed" role="alert">
+          <p>{copy.loadError}</p>
+          <button type="button" className="solid" onClick={bit.retry}>
+            {copy.retry}
+          </button>
+        </div>
+      ) : (
+        <div className="sides">
+          <Conversation bit={bit} lang={lang} active={active} onFocus={setFocus} onAsk={ask} />
+          {isVisitor && editing ? (
+            <PasteForm lang={lang} onUse={(text) => bit.paste(text) && (setEditing(false), true)} />
+          ) : (
+            <Paper base={bit.base} answer={shown?.answer} active={facts} lang={lang} {...(isVisitor ? { onEdit: () => setEditing(true) } : {})} onPick={(fact) => {
+              const i = shown?.answer.sentences.findIndex((s) => s.facts.includes(fact)) ?? -1;
+              if (shown && i >= 0) setFocus({ turn: shown.id, sentence: i });
+            }} />
+          )}
+          <Thread panel={panel} from={active ? `${active.turn}-${active.sentence}` : undefined} to={facts[0]} />
+        </div>
+      )}
+    </section>
+  );
+}
+
+interface ConversationProps {
+  bit: BitState;
+  lang: Lang;
+  active: { turn: number; sentence: number } | undefined;
+  onFocus: (at: { turn: number; sentence: number }) => void;
+  onAsk: (question: string) => void;
+}
+
+function Conversation({ bit, lang, active, onFocus, onAsk }: ConversationProps) {
+  const copy = COPY[lang];
+  const [draft, setDraft] = useState('');
+  const log = useRef<HTMLDivElement>(null);
+  const last = bit.turns.at(-1);
+  const ideas = bit.baseId === VISITOR && !bit.ownText ? copy.sampleQuestions.filter((q) => q !== last?.question) : (last?.answer.suggestions.map((s) => s.text) ?? []);
+
+  useEffect(() => {
+    const box = log.current;
+    const turn = box?.lastElementChild as HTMLElement | null;
+    if (box && turn) box.scrollTop = turn.offsetTop - box.offsetTop - 16;
+  }, [last?.id]);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!draft.trim() || !bit.base) return;
+    onAsk(draft);
+    setDraft('');
+  };
+
+  return (
+    <div className="talk">
+      <div className="log" ref={log} role="log" aria-label={copy.conversation} aria-live="polite" tabIndex={0}>
+        {!bit.base && <p className="waiting">{copy.loading}</p>}
+        {bit.base && !last && bit.ownText && <p className="waiting">{put(copy.pasteReady, { n: bit.base.facts.length })}</p>}
+        {bit.base && bit.turns.map((t) => <TurnView key={t.id} turn={t} base={bit.base!} lang={lang} active={active?.turn === t.id ? active.sentence : -1} onFocus={(sentence) => onFocus({ turn: t.id, sentence })} onAsk={onAsk} />)}
+      </div>
+      {ideas.length > 0 && (
+        <div className="more" role="group" aria-label={copy.suggestions}>
+          {ideas.map((text) => (
+            <button key={text} type="button" onClick={() => onAsk(text)}>
+              {text}
+            </button>
+          ))}
+        </div>
+      )}
+      <form className="ask" onSubmit={submit}>
+        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={copy.placeholder} aria-label={copy.placeholder} maxLength={600} autoComplete="off" enterKeyHint="send" />
+        <button type="submit" className="solid" disabled={!bit.base}>
+          {copy.send}
+        </button>
+      </form>
+    </div>
+  );
+}
+
+interface TurnProps {
+  turn: Asked;
+  base: Base;
+  lang: Lang;
+  active: number;
+  onFocus: (sentence: number) => void;
+  onAsk: (question: string) => void;
+}
+
+function TurnView({ turn, base, lang, active, onFocus, onAsk }: TurnProps) {
+  const copy = COPY[lang];
+  const { answer } = turn;
+  const judged = !answer.trace.policy && answer.outcome !== 'social' && answer.outcome !== 'clarify';
+  return (
+    <article className="turn" data-outcome={answer.outcome}>
+      <h3>{capital(turn.question)}</h3>
+      <p className="said">
+        {answer.sentences.map((s, i) =>
+          s.facts.length ? (
+            <Fragment key={i}>
+              {/* A real button would not flow with the text around it. */}
+              <span role="button" tabIndex={0} className="claim" data-claim={`${turn.id}-${i}`} aria-pressed={active === i} onClick={() => onFocus(i)} onPointerEnter={() => onFocus(i)} onFocus={() => onFocus(i)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onFocus(i))}>
+                {s.text}
+              </span>{' '}
+            </Fragment>
+          ) : (
+            <span key={i}>{s.text} </span>
+          ),
+        )}
+      </p>
+      {answer.options.length > 0 && (
+        <div className="options">
+          {answer.options.map((id) => {
+            const name = pick(base.topics.find((t) => t.id === id)?.name ?? {}, lang, 'pt');
+            return (
+              <button key={id} type="button" onClick={() => onAsk(name)}>
+                {name}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {answer.outcome === 'handoff' && base.channels && base.kind === 'real' && (
+        <p className="channels">
+          {base.channels.map((c) => (
+            <a key={c.kind} href={c.href} target="_blank" rel="noreferrer">
+              {pick(c.label, lang, 'pt')}
+            </a>
+          ))}
+        </p>
+      )}
+      <div className="verdict">
+        <strong>{copy.outcome[answer.outcome]}</strong>
+        {judged && (
+          <>
+            <span className="gauge" aria-hidden="true" style={{ '--sure': answer.confidence, '--least': answer.threshold } as React.CSSProperties} />
+            <span>{put(copy.sure, { c: percent(answer.confidence, lang, 0), t: percent(answer.threshold, lang, 0) })}</span>
+          </>
+        )}
+      </div>
+    </article>
+  );
+}
+
+interface PaperProps {
+  base: Base | undefined;
+  answer: Answer | undefined;
+  active: string[];
+  lang: Lang;
+  onPick: (fact: string) => void;
+  onEdit?: () => void;
+}
+
+function Paper({ base, answer, active, lang, onPick, onEdit }: PaperProps) {
+  const copy = COPY[lang];
+  const box = useRef<HTMLDivElement>(null);
+  const first = active[0] ?? answer?.near[0];
+
+  useEffect(() => {
+    const mark = box.current?.querySelector<HTMLElement>(first ? `[data-fact="${CSS.escape(first)}"]` : '[data-none]');
+    if (!box.current) return;
+    const top = mark ? mark.offsetTop - box.current.clientHeight / 3 : 0;
+    box.current.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [first, answer]);
+
+  if (!base) return <div className="paper" aria-busy="true" />;
+  const textLang = base.langs.includes(lang) ? lang : (base.langs.find((l) => l === 'en') ?? base.langs[0] ?? 'pt');
+  const cited = answer?.evidence ?? [];
+  const near = answer?.near ?? [];
+  const rule = answer?.trace.policy ? base.policies?.find((p) => p.id === answer.trace.policy) : undefined;
+  const wanted = [...new Set([...cited, ...near].flatMap((id) => base.facts.find((f) => f.id === id)?.topic ?? []))];
+  const whole = base.kind === 'visitante';
+  const topics = whole ? base.topics.map((t) => t.id) : wanted;
+  const document = pick(base.document ?? base.name, lang, textLang);
+  const line = cited.length ? copy.sourceOf : near.length ? copy.nearest : rule ? copy.rule : copy.nothing;
+
+  return (
+    <div className="paper" ref={box} role="region" aria-label={copy.source} tabIndex={0} lang={textLang}>
+      <header>
+        <p className="doc">{capital(whole ? copy.yourText : document)}</p>
+        <p className="why" lang={lang}>
+          {line}
+        </p>
+        {onEdit && (
+          <button type="button" className="plain" onClick={onEdit}>
+            {copy.pasteEdit}
+          </button>
+        )}
+      </header>
+      {rule && !cited.length && (
+        <p className="passage" lang={lang}>
+          {pick(rule.reason, lang, textLang)}
+        </p>
+      )}
+      {topics.map((id) => {
+        const topic = base.topics.find((t) => t.id === id);
+        const facts = base.facts.filter((f) => f.topic === id);
+        return (
+          <section key={id}>
+            {topic && pick(topic.name, textLang, textLang) && <h4>{pick(topic.name, textLang, textLang)}</h4>}
+            {facts.map((f) => (
+              <Passage key={f.id} fact={f} textLang={textLang} lang={lang} kind={cited.includes(f.id) ? 'cited' : near.includes(f.id) ? 'near' : 'rest'} active={active.includes(f.id)} meta={!whole} onPick={() => onPick(f.id)} />
+            ))}
+          </section>
+        );
+      })}
+      {!topics.length && (
+        <section>
+          <h4 lang={lang}>{copy.topics}</h4>
+          <ul className="contents">
+            {base.topics.map((t) => (
+              <li key={t.id}>{pick(t.name, lang, textLang)}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+const day = (iso: string, lang: Lang) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Intl.DateTimeFormat(lang, { year: 'numeric', ...(m ? { month: 'short' } : {}), ...(d ? { day: 'numeric' } : {}), timeZone: 'UTC' }).format(new Date(Date.UTC(y!, (m ?? 1) - 1, d ?? 1)));
+};
+
+function Passage({ fact, textLang, lang, kind, active, meta, onPick }: { fact: Fact; textLang: Lang; lang: Lang; kind: 'cited' | 'near' | 'rest'; active: boolean; meta: boolean; onPick: () => void }) {
+  const copy = COPY[lang];
+  const text = pick(fact.text, textLang, textLang);
+  const when = fact.validUntil
+    ? put(copy.until, { d: day(fact.validUntil, lang) })
+    : fact.period?.inicio && fact.period.fim && fact.period.inicio !== fact.period.fim
+      ? put(copy.period, { a: day(fact.period.inicio, lang), b: day(fact.period.fim, lang) })
+      : fact.period?.inicio
+        ? put(fact.period.fim ? '{d}' : copy.since, { d: day(fact.period.inicio, lang) })
+        : '';
+  return (
+    <div className="passage" data-fact={fact.id} data-kind={kind} data-active={active || undefined} onPointerEnter={kind === 'cited' ? onPick : undefined}>
+      <p>{kind === 'rest' ? text : <mark>{text}</mark>}</p>
+      {meta && kind !== 'rest' && (
+        <p className="origin" lang={lang}>
+          {[copy.state[fact.state], fact.source && pick(fact.source, lang, textLang), when].filter(Boolean).join(' · ')}
+          {fact.url && (
+            <>
+              {' · '}
+              <a href={fact.url} target="_blank" rel="noreferrer">
+                {copy.open}
+              </a>
+            </>
+          )}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function PasteForm({ lang, onUse }: { lang: Lang; onUse: (text: string) => boolean }) {
+  const copy = COPY[lang];
+  const [text, setText] = useState(copy.sample);
+  const [short, setShort] = useState(false);
+  return (
+    <form
+      className="paper paste"
+      onSubmit={(e) => {
+        e.preventDefault();
+        setShort(!onUse(text));
+      }}
+    >
+      <label htmlFor="bit-paste">{copy.pasteLabel}</label>
+      <textarea id="bit-paste" value={text} onChange={(e) => setText(e.target.value)} maxLength={200000} aria-describedby="bit-paste-note" />
+      <p id="bit-paste-note" className="origin" role={short ? 'alert' : undefined}>
+        {short ? copy.pasteShort : copy.pasteNote}
+      </p>
+      <button type="submit" className="solid">
+        {copy.pasteUse}
+      </button>
+    </form>
+  );
+}
+
+/** Draws the line from the sentence to the passage that supports it. Only where both are side by side. */
+function Thread({ panel, from, to }: { panel: React.RefObject<HTMLDivElement | null>; from: string | undefined; to: string | undefined }) {
+  const path = useRef<SVGPathElement>(null);
+  useLayoutEffect(() => {
+    const draw = () => {
+      const line = path.current;
+      const sides = line?.closest('.sides');
+      const claim = from && panel.current?.querySelector(`[data-claim="${from}"]`);
+      const mark = to && panel.current?.querySelector(`[data-fact="${CSS.escape(to)}"] mark`);
+      if (!line || !sides) return;
+      line.setAttribute('d', '');
+      if (!claim || !mark) return;
+      const box = sides.getBoundingClientRect();
+      const log = claim.closest('.log')!.getBoundingClientRect();
+      const paper = mark.closest('.paper')!.getBoundingClientRect();
+      if (paper.left < log.right - 4) return;
+      const lines = claim.getClientRects();
+      const a = lines[lines.length - 1];
+      const b = mark.getClientRects()[0];
+      // A closed window has no geometry.
+      if (!a || !b) return;
+      const ay = a.top + a.height / 2;
+      const by = b.top + b.height / 2;
+      if (ay < log.top || ay > log.bottom || by < paper.top || by > paper.bottom) return;
+      const x1 = a.right - box.left + 4;
+      const x2 = b.left - box.left - 2;
+      const bend = Math.max(24, (x2 - x1) / 2);
+      line.setAttribute('d', `M${x1} ${ay - box.top}C${x1 + bend} ${ay - box.top} ${x2 - bend} ${by - box.top} ${x2} ${by - box.top}`);
+    };
+    draw();
+    const root = panel.current;
+    if (!root) return;
+    const watch = new ResizeObserver(draw);
+    watch.observe(root);
+    root.addEventListener('scroll', draw, true);
+    const late = window.setTimeout(draw, 350);
+    return () => {
+      watch.disconnect();
+      root.removeEventListener('scroll', draw, true);
+      window.clearTimeout(late);
+    };
+  }, [panel, from, to]);
+
+  return (
+    <svg className="thread" aria-hidden="true">
+      <path ref={path} />
+    </svg>
+  );
+}
