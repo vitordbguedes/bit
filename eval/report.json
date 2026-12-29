@@ -268,12 +268,12 @@
    "top1": 0.7463
   },
   "noVectors": {
-   "threshold": 0.39,
-   "accuracy": 0.7794,
-   "answered": 0.7756,
-   "risk": 0.1497,
+   "threshold": 0.378,
+   "accuracy": 0.7831,
+   "answered": 0.7805,
+   "risk": 0.1489,
    "invention": 0.209,
-   "coverage": 0.6875,
+   "coverage": 0.6912,
    "top1": 0.8537
   },
   "full": {
@@ -347,9 +347,9 @@
    "threshold": 0.175,
    "accuracy": 0.7426,
    "answered": 0.8634,
-   "risk": 0.2436,
+   "risk": 0.2468,
    "invention": 0.6269,
-   "coverage": 0.8603
+   "coverage": 0.864
   },
   {
    "threshold": 0.2,
@@ -867,11 +867,11 @@
   },
   {
    "threshold": 0.775,
-   "accuracy": 0.7419,
-   "answered": 0.6887,
-   "risk": 0.0641,
+   "accuracy": 0.7455,
+   "answered": 0.6934,
+   "risk": 0.0637,
    "invention": 0.0896,
-   "coverage": 0.5591
+   "coverage": 0.5627
   },
   {
    "threshold": 0.8,
@@ -975,7 +975,7 @@
    {
     "from": 0.4,
     "n": 15,
-    "confidence": 0.4465,
+    "confidence": 0.4463,
     "right": 0.5333
    },
    {
@@ -1057,7 +1057,7 @@
   "held": 15
  },
  "latency": {
-  "p50": 1.87,
-  "p95": 4.03
+  "p50": 1.31,
+  "p95": 2.84
  }
 }

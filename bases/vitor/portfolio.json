@@ -259,7 +259,7 @@
         "it": "A mesa compartilhada",
         "fr": "A mesa compartilhada"
       },
-      "url": "https://comer-fora-ia.vercel.app"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
     },
     {
       "id": "isca",
@@ -521,11 +521,11 @@
       "tema": "foco",
       "aspecto": "acao",
       "texto": {
-        "pt": "Nos produtos com IA, Vitor usa LLMs via API (Claude, GPT ou Gemini) e constrói com agentes de IA. A regra fica em código e a linguagem fica com o modelo: na A mesa compartilhada, alergia e restrição não dependem do modelo, e quando ele falha há alternativa pronta. O FlightS usa Gemini; o Quiz de Cápsulas é determinístico, sem IA em tempo de execução.",
-        "en": "In AI products, Vitor uses LLMs through an API (Claude, GPT or Gemini) and builds with AI agents. The rule lives in code and the language stays with the model: in A mesa compartilhada, allergies and restrictions do not depend on the model, and when it fails there is a ready fallback. FlightS uses Gemini; Quiz de Cápsulas is deterministic, with no AI at run time.",
-        "es": "En los productos con IA, Vitor usa LLMs vía API (Claude, GPT o Gemini) y construye con agentes de IA. La regla queda en código y el lenguaje queda con el modelo: en A mesa compartilhada, alergias y restricciones no dependen del modelo, y cuando falla hay una alternativa lista. FlightS usa Gemini; Quiz de Cápsulas es determinístico, sin IA en tiempo de ejecución.",
-        "it": "Nei prodotti con l'IA, Vitor usa LLM via API (Claude, GPT o Gemini) e costruisce con agenti di IA. La regola sta nel codice e il linguaggio resta al modello: in A mesa compartilhada, allergie e restrizioni non dipendono dal modello, e quando sbaglia c'è un'alternativa pronta. FlightS usa Gemini; Quiz de Cápsulas è deterministico, senza IA in esecuzione.",
-        "fr": "Dans les produits avec IA, Vitor utilise des LLM via API (Claude, GPT ou Gemini) et construit avec des agents d'IA. La règle reste dans le code et le langage revient au modèle : dans A mesa compartilhada, allergies et restrictions ne dépendent pas du modèle, et quand il échoue une alternative est prête. FlightS utilise Gemini ; Quiz de Cápsulas est déterministe, sans IA à l'exécution."
+        "pt": "Nos produtos com IA, Vitor usa LLMs via API (Claude ou Gemini) e constrói com agentes de IA. A regra fica em código e a linguagem fica com o modelo: na A mesa compartilhada, alergia e restrição não dependem do modelo, e quando ele falha há alternativa pronta. O FlightS usa Gemini; o Quiz de Cápsulas é determinístico, sem IA em tempo de execução.",
+        "en": "In AI products, Vitor uses LLMs through an API (Claude or Gemini) and builds with AI agents. The rule lives in code and the language stays with the model: in A mesa compartilhada, allergies and restrictions do not depend on the model, and when it fails there is a ready fallback. FlightS uses Gemini; Quiz de Cápsulas is deterministic, with no AI at run time.",
+        "es": "En los productos con IA, Vitor usa LLMs vía API (Claude o Gemini) y construye con agentes de IA. La regla queda en código y el lenguaje queda con el modelo: en A mesa compartilhada, alergias y restricciones no dependen del modelo, y cuando falla hay una alternativa lista. FlightS usa Gemini; Quiz de Cápsulas es determinístico, sin IA en tiempo de ejecución.",
+        "it": "Nei prodotti con l'IA, Vitor usa LLM via API (Claude o Gemini) e costruisce con agenti di IA. La regola sta nel codice e il linguaggio resta al modello: in A mesa compartilhada, allergie e restrizioni non dipendono dal modello, e quando sbaglia c'è un'alternativa pronta. FlightS usa Gemini; Quiz de Cápsulas è deterministico, senza IA in esecuzione.",
+        "fr": "Dans les produits avec IA, Vitor utilise des LLM via API (Claude ou Gemini) et construit avec des agents d'IA. La règle reste dans le code et le langage revient au modèle : dans A mesa compartilhada, allergies et restrictions ne dépendent pas du modèle, et quand il échoue une alternative est prête. FlightS utilise Gemini ; Quiz de Cápsulas est déterministe, sans IA à l'exécution."
       },
       "estado": "declarado",
       "fonte": {
@@ -2288,11 +2288,11 @@
       "tema": "competencias",
       "aspecto": "ferramenta",
       "texto": {
-        "pt": "IA e produto: especificação de produto e regra de negócio, construção com agentes de IA, LLMs via API (Claude, GPT e Gemini), automação em n8n, React, APIs REST e GitHub Actions.",
-        "en": "AI and product: product specification and business rules, building with AI agents, LLMs via API (Claude, GPT and Gemini), n8n automation, React, REST APIs and GitHub Actions.",
-        "es": "IA y producto: especificación de producto y regla de negocio, construcción con agentes de IA, LLMs vía API (Claude, GPT y Gemini), automatización en n8n, React, APIs REST y GitHub Actions.",
-        "it": "IA e prodotto: specifica di prodotto e regola di business, costruzione con agenti di IA, LLM via API (Claude, GPT e Gemini), automazione in n8n, React, API REST e GitHub Actions.",
-        "fr": "IA et produit : spécification produit et règle métier, construction avec des agents d'IA, LLM via API (Claude, GPT et Gemini), automatisation dans n8n, React, API REST et GitHub Actions."
+        "pt": "IA e produto: especificação de produto e regra de negócio, construção com agentes de IA, LLMs via API (Claude e Gemini), automação em n8n, React, APIs REST e GitHub Actions.",
+        "en": "AI and product: product specification and business rules, building with AI agents, LLMs via API (Claude and Gemini), n8n automation, React, REST APIs and GitHub Actions.",
+        "es": "IA y producto: especificación de producto y regla de negocio, construcción con agentes de IA, LLMs vía API (Claude y Gemini), automatización en n8n, React, APIs REST y GitHub Actions.",
+        "it": "IA e prodotto: specifica di prodotto e regola di business, costruzione con agenti di IA, LLM via API (Claude e Gemini), automazione in n8n, React, API REST e GitHub Actions.",
+        "fr": "IA et produit : spécification produit et règle métier, construction avec des agents d'IA, LLM via API (Claude et Gemini), automatisation dans n8n, React, API REST et GitHub Actions."
       },
       "estado": "declarado",
       "fonte": {
@@ -2372,11 +2372,11 @@
       "tema": "contraprova",
       "aspecto": "resumo",
       "texto": {
-        "pt": "Contraprova é um produto em n8n, Python e SQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar.",
-        "en": "Contraprova is a product built with n8n, Python and SQL. When an indicator leaves its expected range, it checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve.",
-        "es": "Contraprova es un producto en n8n, Python y SQL. Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe.",
-        "it": "Contraprova è un prodotto in n8n, Python e SQL. Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi.",
-        "fr": "Contraprova est un produit construit avec n8n, Python et SQL. Quand un indicateur sort de l'attendu, il vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve."
+        "pt": "Contraprova é um produto em n8n, SQL e PostgreSQL. Quando um indicador sai do esperado, confere se o dado está inteiro, acha onde mudou, testa a explicação antes de apontar causa e abre a ação para uma pessoa aprovar.",
+        "en": "Contraprova is a product built with n8n, SQL and PostgreSQL. When an indicator leaves its expected range, it checks whether the data is complete, finds where it changed, tests the explanation before naming a cause and opens the action for a person to approve.",
+        "es": "Contraprova es un producto en n8n, SQL y PostgreSQL. Cuando un indicador sale de lo esperado, verifica si el dato está completo, encuentra dónde cambió, prueba la explicación antes de señalar una causa y abre la acción para que una persona la apruebe.",
+        "it": "Contraprova è un prodotto in n8n, SQL e PostgreSQL. Quando un indicatore esce dall'atteso, verifica se il dato è completo, trova dove è cambiato, mette alla prova la spiegazione prima di indicare una causa e apre l'azione perché una persona la approvi.",
+        "fr": "Contraprova est un produit construit avec n8n, SQL et PostgreSQL. Quand un indicateur sort de l'attendu, il vérifie si la donnée est complète, trouve où elle a changé, teste l'explication avant de désigner une cause et ouvre l'action pour qu'une personne l'approuve."
       },
       "estado": "declarado",
       "fonte": {
@@ -2512,7 +2512,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://comer-fora-ia.vercel.app"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
     },
     {
       "id": "comer-fora-ia.acao.regras",
@@ -2533,7 +2533,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://comer-fora-ia.vercel.app"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
     },
     {
       "id": "comer-fora-ia.limite.independente",
@@ -2554,7 +2554,7 @@
         "it": "Racconto di Vitor",
         "fr": "Récit de Vitor"
       },
-      "url": "https://comer-fora-ia.vercel.app"
+      "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/mesa-compartilhada/"
     },
     {
       "id": "isca.resumo.produto",

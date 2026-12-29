@@ -107,7 +107,7 @@ describe('base vitor', () => {
 
   it('não cita ferramenta que ele não usou nem quem construiu o código por marca', () => {
     const all = JSON.stringify(base.facts.map((f) => [f.text, f.say]));
-    expect(all).not.toMatch(/Databricks|Zapier|Replit|FastAPI|Claude Code|\bCursor\b|\bv0\b/);
+    expect(all).not.toMatch(/Databricks|Zapier|Replit|FastAPI|GPT|Claude Code|\bCursor\b|\bv0\b/);
   });
 
   it('conta 20 projetos próprios, com nove no portfólio', () => {
