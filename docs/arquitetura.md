@@ -22,6 +22,7 @@ flowchart LR
 | `src/engine/` | O motor, sem dependência de tela. `read` lê, `rank` dá nota, `decide` calcula a certeza, `engine` escolhe a saída |
 | `src/site/` | A página: painel, cena em 3D, simulador e evidência |
 | `src/embed.tsx` | A janela para outros sites |
+| `src/motor.ts` | A conversa sem tela, para o robozinho do portfólio |
 | `bases/` | Os fatos. `vitor/portfolio.json` vem do portfólio; `vitor/leitura.json` só acrescenta exemplos de pergunta e redação curta |
 | `bases/conversa/` | Por onde a conversa pode seguir, na ordem do dono da base |
 | `eval/` | Perguntas rotuladas, textos colados e o relatório |

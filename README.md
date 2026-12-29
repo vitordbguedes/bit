@@ -68,7 +68,17 @@ npm run relatorio  # refaz a medição
 <button onclick="BitEmbed.open({ lang: 'pt' })">Perguntar ao Bit</button>
 ```
 
-A cor de destaque vem de `--bit-accent`, definida na página que recebe a janela.
+Para uma página que já tem o próprio painel, `motor.js` entrega só a conversa, sem tela:
+
+```js
+const bit = await BitMotor.criar('pt');
+bit.open();             // a abertura
+await bit.ask('sim');   // { text, next, links, sources }
+```
+
+É assim que funciona o robozinho do meu portfólio.
+
+A cor de destaque da janela vem de `--bit-accent`, definida na página que recebe a janela.
 
 ## Autoria
 

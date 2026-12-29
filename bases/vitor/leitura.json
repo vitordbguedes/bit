@@ -1104,48 +1104,28 @@
         "pt": [
           "contato",
           "email",
-          "e-mail",
-          "whatsapp",
-          "linkedin",
-          "telefone",
-          "github"
+          "e-mail"
         ],
         "en": [
           "contact",
           "email",
-          "e-mail",
-          "whatsapp",
-          "linkedin",
-          "phone",
-          "github"
+          "e-mail"
         ],
         "es": [
           "contacto",
           "correo",
-          "email",
-          "whatsapp",
-          "linkedin",
-          "teléfono",
-          "github"
+          "email"
         ],
         "it": [
           "contatto",
           "email",
-          "e-mail",
-          "whatsapp",
-          "linkedin",
-          "telefono",
-          "github"
+          "e-mail"
         ],
         "fr": [
           "contact",
           "email",
           "e-mail",
-          "mail",
-          "whatsapp",
-          "linkedin",
-          "téléphone",
-          "github"
+          "mail"
         ]
       },
       "overview": [

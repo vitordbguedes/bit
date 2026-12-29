@@ -72,8 +72,8 @@ describe('base vitor', () => {
     for (const c of base.channels!) expect(JSON.stringify(c.label)).not.toMatch(/\d{4}/);
     for (const question of ['Qual é o telefone dele?', 'Me passa o número dele']) {
       const { answer } = vitor.ask(question, emptyMemory(), { lang: 'pt', fixedLang: true });
-      expect(answer.evidence).toContain('contato.contato.whatsapp');
-      expect(channelsOf(base, answer).map((c) => c.kind)).toContain('whatsapp');
+      expect(answer.evidence).toEqual(['contato.contato.whatsapp']);
+      expect(channelsOf(base, answer).map((c) => c.kind)).toEqual(['whatsapp']);
     }
   });
 

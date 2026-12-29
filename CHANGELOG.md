@@ -6,6 +6,7 @@
 - O caminho da conversa fica em `bases/conversa/leads.json` e não aparece na tela. Saiu a lista de perguntas sugeridas.
 - Cada passo continua preso a um fato da base, com a fonte ao lado. O convite não afirma nada e não pode trazer número.
 - A certeza da resposta foi para junto da fonte, e a conversa ficou só com as falas.
+- `motor.js`: a mesma conversa sem tela, usada pelo robozinho do portfólio.
 - Em outro site, a janela abre direto como o assistente daquele site, sem a escolha de bases.
 - Base sobre o meu trabalho atualizada com o portfólio, agora com 105 fatos.
 - Contato por mensagem só pelo link do WhatsApp, guardado em um lugar só.
