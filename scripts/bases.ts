@@ -50,6 +50,7 @@ function vitor(): Base {
       name: Object.fromEntries(Object.entries({ ...extra?.name, ...t.nome }).map(([l, n]) => [l, n.replace('Vitor Guedes', 'Vitor')])),
       ...(extra ? { aliases: extra.aliases, overview: extra.overview } : { overview: portfolio.fatos.filter((f) => f.tema === t.id).slice(0, 3).map((f) => f.id) }),
       ...(THINGS.has(t.tipo) ? { thing: true } : {}),
+      ...(t.tipo === 'case' || t.tipo === 'projeto' ? { kind: t.tipo } : {}),
       ...(t.url ? { url: t.url } : {}),
     };
   });
@@ -100,8 +101,19 @@ function vitor(): Base {
   };
 }
 
-const talk = read<Record<string, Pick<Base, 'leads' | 'route' | 'opening' | 'intro'>>>('bases/conversa/leads.json');
-const bases = [vitor(), ...readdirSync(join(ROOT, 'bases')).filter((f) => f.endsWith('.json')).sort().map((f) => read<Base>(`bases/${f}`))].map((b): Base => ({ ...b, ...talk[b.id] }));
+const talk = read<Record<string, Pick<Base, 'leads' | 'route' | 'opening' | 'intro' | 'chips' | 'paths'>>>('bases/conversa/leads.json');
+const bases = [vitor(), ...readdirSync(join(ROOT, 'bases')).filter((f) => f.endsWith('.json')).sort().map((f) => read<Base>(`bases/${f}`))].map((b): Base => {
+  const extra = talk[b.id];
+  // A ready-made question is one more way of asking for its fact.
+  const facts = b.facts.map((f) => {
+    const chip = extra?.chips?.find((c) => c.fact === f.id);
+    if (!chip) return f;
+    const asks = { ...f.asks };
+    for (const l of b.langs) if (chip.text[l]) asks[l] = [...(asks[l] ?? []), chip.text[l]!];
+    return { ...f, asks };
+  });
+  return { ...b, ...extra, facts };
+});
 mkdirSync(OUT, { recursive: true });
 let errors = 0;
 for (const base of bases) {

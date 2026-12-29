@@ -74,13 +74,52 @@ export class Bit {
     return ix;
   }
 
-  /** One turn of the conversation: the answer, and an invitation to what comes next. */
+  /** One turn of the conversation: the answer, an invitation to what comes next, and where to click. */
   ask(question: string, memory: Memory = emptyMemory(), options: AskOptions = {}): Turn {
+    return this.guide(this.converse(question, memory, options), options.lang ?? this.base.langs[0] ?? 'pt');
+  }
+
+  /** The case or project that a fact, or its subject, leads to. */
+  private pathOf(id: string | undefined): string | undefined {
+    const { paths, facts, topics } = this.base;
+    if (!paths || !id) return undefined;
+    const topic = facts.find((f) => f.id === id)?.topic ?? '';
+    return paths[id] ?? (topics.find((t) => t.id === topic)?.kind ? topic : paths[topic]);
+  }
+
+  /** Nobody is left without a next step: questions ready to send and the page that shows the subject best. */
+  private guide({ answer, memory }: Turn, lang: Lang): Turn {
+    const { base } = this;
+    const index = this.index(lang);
+    const say = PHRASES[lang];
+    const last = answer.evidence.at(-1);
+    const target = this.pathOf(last) ?? (last ? undefined : this.pathOf(memory.shown.at(-1)) ?? (answer.outcome === 'social' ? undefined : base.paths?.['*']));
+    const page = base.topics.find((t) => t.id === target);
+    const go = page?.kind && page.url ? { topic: page.id, text: fill(say[page.kind], { name: pick(page.name, lang, index.textLang) }), href: page.url } : undefined;
+
+    const topicOf = (id: string) => index.factById.get(id)?.topic;
+    const here = topicOf(last ?? memory.shown.at(-1) ?? '');
+    const chips = base.chips?.map((c) => ({ fact: c.fact, text: pick(c.text, lang, 'en') })) ?? index.facts.filter((f) => f.fact.topic === here && !f.expired).flatMap((f) => (f.fact.asks?.[lang]?.[0] ? [{ fact: f.fact.id, text: f.fact.asks[lang]![0]! }] : []));
+    const free = chips.filter((c) => !memory.shown.includes(c.fact) && !answer.evidence.includes(c.fact) && c.fact !== memory.lead);
+    // First what continues the subject, then what the page is about, then the rest, one per subject.
+    const near = [free.find((c) => topicOf(c.fact) === here), free.find((c) => topicOf(c.fact) === target)];
+    const rest = free.filter((c, i) => topicOf(c.fact) !== here && topicOf(c.fact) !== target && free.findIndex((o) => topicOf(o.fact) === topicOf(c.fact)) === i);
+    const starters = base.chips ? [] : (base.starters?.[lang] ?? []);
+    const asks = [memory.lead ? say.accept : undefined, ...near.map((c) => c?.text), ...rest.map((c) => c.text), ...free.map((c) => c.text), ...starters]
+      .filter((t): t is string => !!t && t !== answer.asked)
+      .map((t) => t.replace(/\p{L}/u, (c) => c.toUpperCase()));
+    const unique = [...new Set(asks)].slice(0, 3);
+    return { answer: { ...answer, ...(unique.length && base.kind !== 'visitante' ? { asks: unique } : {}), ...(go ? { go } : {}) }, memory };
+  }
+
+  private converse(question: string, memory: Memory, options: AskOptions): Turn {
     const move = memory.pending ? undefined : moveOf(question);
     const { lead: offered, ...rest } = memory;
     const lang = options.fixedLang || move ? (options.lang ?? this.base.langs[0] ?? 'pt') : detectLang(question, options.lang ?? this.base.langs[0] ?? 'pt').lang;
     if (move === 'yes' && offered) return this.tell(offered, rest, { ...options, lang, fixedLang: true });
-    const turn = this.reply(question, rest, options);
+    // "Nice, and what about the results?": the reaction is not part of the question.
+    const [, reaction, after] = question.match(/^([^,.!]{1,24})[,.!]+\s+(.{3,})$/s) ?? [];
+    const turn = this.reply(!move && reaction && after && moveOf(reaction) ? after : question, rest, options);
     if (move === 'yes' && this.base.route && (memory.shown.length || memory.offered?.length)) {
       // "Go on", with no offer on the table: make one, instead of jumping to a subject nobody mentioned.
       const next = this.next(memory.shown.at(-1) ?? '', rest);
@@ -93,7 +132,7 @@ export class Bit {
       const answer: Answer = { ...turn.answer, outcome: 'social', sentences: [{ text: PHRASES[lang].open, facts: [] }], evidence: [], near: [], missing: [], options: [], confidence: 0 };
       return { answer, memory: rest };
     }
-    return this.lead(turn, lang, offered !== undefined && (memory.offered?.length ?? 0) > 1);
+    return this.lead(turn, lang);
   }
 
   /** What Bit says before anyone asks: who it is, what this is about, and a way in. */
@@ -103,9 +142,9 @@ export class Bit {
     const { answer, memory } = this.tell(this.base.opening, emptyMemory(), { lang, fixedLang: true });
     const intro = { text: this.base.intro ? pick(this.base.intro, lang, 'en') : say.intro, facts: [] };
     // Where there is no room for the source, the greeting makes no claim.
-    if (brief && answer.lead) return { answer: { ...answer, outcome: 'social', sentences: [intro], evidence: [], confidence: 0 }, memory: { ...memory, shown: [] } };
+    if (brief && answer.lead) return this.guide({ answer: { ...answer, outcome: 'social', sentences: [intro], evidence: [], confidence: 0 }, memory: { ...memory, shown: [] } }, lang);
     const sentences = [intro, ...answer.sentences.slice(1), ...(answer.lead ? [] : [{ text: say.first, facts: [] }])];
-    return { answer: { ...answer, sentences }, memory };
+    return this.guide({ answer: { ...answer, sentences }, memory }, lang);
   }
 
   /** Tells the fact the person agreed to hear, going through the same reading as if they had asked for it. */
@@ -118,15 +157,15 @@ export class Bit {
     const go = PHRASES[lang].go;
     const sentences = [{ text: go[memory.shown.length % go.length]!, facts: [] }, ...this.compose([id], lang, index)];
     const answer: Answer = { ...turn.answer, outcome: 'answer', sentences, evidence: [id], near: [], missing: [], options: [], asked: asked.replace(/\p{L}/u, (c) => c.toUpperCase()) };
-    return this.lead({ answer, memory: { ...memory, topics: [fact.topic], aspects: [fact.aspect], shown: [...new Set([...memory.shown, id])] } }, lang, false);
+    return this.lead({ answer, memory: { ...memory, topics: [fact.topic], aspects: [fact.aspect], shown: [...new Set([...memory.shown, id])] } }, lang);
   }
 
   /** Chooses where the conversation goes next. The person only hears the invitation, never the plan. */
-  private lead({ answer, memory }: Turn, lang: Lang, quiet: boolean): Turn {
+  private lead({ answer, memory }: Turn, lang: Lang): Turn {
     const { leads, route } = this.base;
     const lost = answer.outcome === 'handoff' || answer.outcome === 'decline';
-    const over = answer.trace.policy || answer.expired || answer.near.length || !(answer.outcome === 'answer' || (lost && route));
-    if (!leads || quiet || over) return { answer, memory };
+    const over = answer.trace.policy || answer.expired || answer.near.length || !(answer.outcome === 'answer' || answer.outcome === 'partial' || (lost && route));
+    if (!leads || over) return { answer, memory };
     const next = this.next(lost ? undefined : (answer.evidence.at(-1) ?? ''), memory);
     if (!next) return { answer, memory };
     return { answer: { ...answer, lead: { text: this.invite(next, lang), fact: next.fact } }, memory: { ...memory, lead: next.fact, offered: [...(memory.offered ?? []), next.fact] } };
@@ -151,7 +190,9 @@ export class Bit {
     const bridges = free.filter((l) => l.bridge && !seen.has(topicOf(l.fact)));
     // After a good stretch of conversation, the useful next step is talking to the person behind the base.
     const contact = memory.shown.length >= 12 ? bridges.find((l) => facts.get(l.fact)?.aspect === 'contato') : undefined;
-    return contact ?? bridges.find((l) => leads.indexOf(l) > after) ?? bridges[0];
+    // The greeting has no subject yet, so it follows the owner's order.
+    const wanted = last === this.base.opening ? undefined : this.pathOf(last || memory.shown.at(-1));
+    return contact ?? bridges.find((l) => topicOf(l.fact) === wanted) ?? bridges.find((l) => leads.indexOf(l) > after) ?? bridges[0];
   }
 
   private reply(question: string, memory: Memory, options: AskOptions): Turn {

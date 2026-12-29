@@ -27,6 +27,11 @@ export function lintBase(base: Base, today = new Date()): Finding[] {
   }
 
   if (base.opening && !facts.has(base.opening)) error(base.opening, 'a conversa abre com um fato que não existe');
+  for (const c of base.chips ?? []) if (!facts.has(c.fact)) error(c.fact, 'uma pergunta pronta aponta para um fato que não existe');
+  for (const [from, to] of Object.entries(base.paths ?? {})) {
+    if (from !== '*' && !topics.has(from) && !facts.has(from)) error(from, 'um caminho parte de um tema que não existe');
+    if (!base.topics.some((t) => t.id === to && t.kind && t.url)) error(from, `o caminho leva a "${to}", que não é case nem projeto com página`);
+  }
   for (const l of base.leads ?? []) {
     if (!facts.has(l.fact)) error(l.fact, 'a conversa convida para um fato que não existe');
     // An invitation is not a claim: a number in it would have no source beside it.

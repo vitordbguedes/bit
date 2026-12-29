@@ -1604,7 +1604,9 @@
           "ele sabe usar inteligência artificial?",
           "que modelos de linguagem ele usa?",
           "ele entende de IA de verdade?",
-          "ele já trabalhou com Claude ou Gemini?"
+          "ele já trabalhou com Claude ou Gemini?",
+          "e com IA?",
+          "o que ele faz com IA?"
         ],
         "en": [
           "what are his AI products like?",
@@ -1614,25 +1616,33 @@
           "what is his experience with AI?",
           "which language models does he use?",
           "does he know artificial intelligence?",
-          "has he worked with Claude or Gemini?"
+          "has he worked with Claude or Gemini?",
+          "and with AI?",
+          "what does he do with AI?"
         ],
         "es": [
           "¿cómo son sus productos con IA?",
           "¿qué pasa cuando el modelo falla?",
           "¿qué experiencia tiene con IA?",
-          "¿qué modelos de lenguaje usa?"
+          "¿qué modelos de lenguaje usa?",
+          "¿y con IA?",
+          "¿qué hace con IA?"
         ],
         "it": [
           "come sono i suoi prodotti con l'IA?",
           "che cosa succede quando il modello sbaglia?",
           "che esperienza ha con l'IA?",
-          "quali modelli linguistici usa?"
+          "quali modelli linguistici usa?",
+          "e con l'IA?",
+          "che cosa fa con l'IA?"
         ],
         "fr": [
           "comment sont ses produits avec IA ?",
           "que se passe-t-il quand le modèle échoue ?",
           "quelle est son expérience avec l'IA ?",
-          "quels modèles de langage utilise-t-il ?"
+          "quels modèles de langage utilise-t-il ?",
+          "et avec l'IA ?",
+          "que fait-il avec l'IA ?"
         ]
       },
       "say": {
@@ -1690,7 +1700,9 @@
           "ele sabe analisar dados?",
           "ele trabalha com análise de dados?",
           "ele serve para uma vaga de dados?",
-          "ele sabe interpretar indicadores?"
+          "ele sabe interpretar indicadores?",
+          "e com dados?",
+          "o que ele faz com dados?"
         ],
         "en": [
           "how does he use data to decide?",
@@ -1700,25 +1712,30 @@
           "what is his experience with data?",
           "can he analyze data?",
           "does he work with data analysis?",
-          "would he fit a data role?"
+          "would he fit a data role?",
+          "and with data?",
+          "what does he do with data?"
         ],
         "es": [
           "¿cómo usa los datos para decidir?",
           "¿decide con base en datos?",
           "¿qué experiencia tiene con datos?",
-          "¿sabe analizar datos?"
+          "¿sabe analizar datos?",
+          "¿y con datos?"
         ],
         "it": [
           "come usa i dati per decidere?",
           "decide in base ai dati?",
           "che esperienza ha con i dati?",
-          "sa analizzare i dati?"
+          "sa analizzare i dati?",
+          "e con i dati?"
         ],
         "fr": [
           "comment utilise-t-il les données pour décider ?",
           "décide-t-il à partir des données ?",
           "quelle est son expérience avec les données ?",
-          "sait-il analyser des données ?"
+          "sait-il analyser des données ?",
+          "et avec les données ?"
         ]
       }
     },
@@ -3542,7 +3559,7 @@
     },
     "elife.contexto.quarta-candidatura": {
       "say": {
-        "pt": "Ele entrou na Elife na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado."
+        "pt": "Ele entrou na Elife na quarta candidatura. As anteriores não tiveram retorno: entre uma e outra, estudou e se aprimorou por conta própria."
       },
       "asks": {
         "pt": [

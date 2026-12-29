@@ -35,7 +35,9 @@ Cada fato tem identificador, assunto, texto publicado, estado (medido, declarado
 
 ## Conversa
 
-Cada base pode ter convites: uma frase curta ligada a um fato que ainda não foi contado. Depois de responder, o motor escolhe o próximo, primeiro dentro do mesmo assunto e depois, se o dono permitir, em um assunto novo. A escolha fica na memória da conversa e não aparece como menu. Se a pessoa aceita, o fato é contado com a fonte, como em qualquer resposta. Se ela muda de assunto, vale o que ela perguntou. Nenhum convite se repete, e o Bit deixa de convidar por uma rodada quando a pessoa segue por outro caminho.
+Cada base pode ter convites: uma frase curta ligada a um fato que ainda não foi contado. Depois de responder, o motor escolhe o próximo, primeiro dentro do mesmo assunto e depois, se o dono permitir, em um assunto novo. A escolha fica na memória da conversa. Se a pessoa aceita, o fato é contado com a fonte, como em qualquer resposta. Se ela muda de assunto, vale o que ela perguntou. Nenhum convite se repete.
+
+Junto de cada resposta vão até três perguntas prontas (`chips`) e a página de um case ou projeto (`paths`), os dois em `bases/conversa/leads.json`. A primeira pergunta aceita o convite; as outras ficam no assunto e na página sugerida, sem repetir o que já foi contado. A página sai do assunto da resposta e, quando o assunto não tem uma, do último que teve. A validação da base recusa pergunta pronta ou página que aponte para um fato ou assunto que não existe, e um teste confere que cada pergunta pronta é respondida com o fato certo em cada língua.
 
 ## Três modelos pequenos
 

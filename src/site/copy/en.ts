@@ -22,7 +22,7 @@ export const en: Copy = {
   retry: 'Try again',
   close: 'Close',
   conversation: 'Conversation',
-  yes: 'Yes',
+  asks: 'Questions to go on with',
   example: 'For example: {q}',
   outcome: { answer: 'Answered', partial: 'Partly answered', clarify: 'Needs to know about what', handoff: 'Passed to a person', decline: 'Off topic', social: 'Conversation' },
   sure: '{c} sure. The minimum to answer is {t}.',

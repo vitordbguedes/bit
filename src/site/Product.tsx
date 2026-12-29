@@ -12,6 +12,9 @@ interface Props {
   single?: boolean;
 }
 
+/** The address of the "your text" tab, the same in every language. */
+const OWN_TEXT = '#seu-texto';
+
 const capital = (s: string) => s.replace(/\p{L}/u, (c) => c.toUpperCase());
 
 /** The product: the question on one side, the source on the other, and a line between the sentence and its proof. */
@@ -36,6 +39,22 @@ export function Product({ bit, lang, single }: Props) {
     setEditing(id === VISITOR);
     bit.choose(id);
   };
+
+  // A link to #seu-texto lands on the form where the person pastes a text of their own.
+  const { choose: setBase } = bit;
+  useEffect(() => {
+    if (single) return;
+    const go = () => {
+      if (location.hash !== OWN_TEXT) return;
+      setFocus(undefined);
+      setEditing(true);
+      setBase(VISITOR);
+      panel.current?.scrollIntoView({ block: 'start' });
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, [single, setBase]);
 
   return (
     <section className="product" ref={panel} aria-label="Bit">
@@ -103,6 +122,9 @@ function Conversation({ bit, lang, active, onFocus, onAsk }: ConversationProps) 
   const starter = bit.baseId === VISITOR ? (bit.ownText ? undefined : copy.sampleQuestions[1]) : (bit.base?.starters?.[lang] ?? bit.base?.starters?.en)?.[0];
   const hint = starter && bit.turns.length < 2 && !last?.answer.lead ? put(copy.example, { q: starter }) : copy.placeholder;
 
+  // What to ask next, one click away. With a text of their own, only the person knows what is in it.
+  const asks = !bit.base ? [] : bit.baseId === VISITOR ? (bit.ownText ? [] : copy.sampleQuestions.filter((q) => !bit.turns.some((t) => t.question === q))) : (last?.answer.asks ?? []);
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!draft.trim() || !bit.base) return;
@@ -115,8 +137,22 @@ function Conversation({ bit, lang, active, onFocus, onAsk }: ConversationProps) 
       <div className="log" ref={log} role="log" aria-label={copy.conversation} aria-live="polite" tabIndex={0}>
         {!bit.base && <p className="waiting">{copy.loading}</p>}
         {bit.base && !last && bit.ownText && <p className="waiting">{put(copy.pasteReady, { n: bit.base.facts.length })}</p>}
-        {bit.base && bit.turns.map((t) => <TurnView key={t.id} turn={t} base={bit.base!} lang={lang} active={active?.turn === t.id ? active.sentence : -1} onFocus={(sentence) => onFocus({ turn: t.id, sentence })} {...(t === last ? { onYes: () => onAsk(copy.yes) } : {})} />)}
+        {bit.base && bit.turns.map((t) => <TurnView key={t.id} turn={t} base={bit.base!} lang={lang} active={active?.turn === t.id ? active.sentence : -1} onFocus={(sentence) => onFocus({ turn: t.id, sentence })} />)}
       </div>
+      {(asks.length > 0 || last?.answer.go) && (
+        <div className="asks" role="group" aria-label={copy.asks}>
+          {last?.answer.go && (
+            <a className="go" href={last.answer.go.href} target="_blank" rel="noreferrer">
+              {last.answer.go.text}
+            </a>
+          )}
+          {asks.map((q) => (
+            <button key={q} type="button" onClick={() => onAsk(q)}>
+              {q}
+            </button>
+          ))}
+        </div>
+      )}
       <form className="ask" onSubmit={submit}>
         <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={hint} aria-label={copy.placeholder} maxLength={600} autoComplete="off" enterKeyHint="send" />
         <button type="submit" className="solid" disabled={!bit.base}>
@@ -133,11 +169,9 @@ interface TurnProps {
   lang: Lang;
   active: number;
   onFocus: (sentence: number) => void;
-  /** Only the latest invitation can still be accepted. */
-  onYes?: () => void;
 }
 
-function TurnView({ turn, base, lang, active, onFocus, onYes }: TurnProps) {
+function TurnView({ turn, base, lang, active, onFocus }: TurnProps) {
   const { answer } = turn;
   return (
     <article className="turn" data-outcome={answer.outcome}>
@@ -155,14 +189,7 @@ function TurnView({ turn, base, lang, active, onFocus, onYes }: TurnProps) {
             <span key={i}>{s.text} </span>
           ),
         )}
-        {answer.lead &&
-          (onYes ? (
-            <span role="button" tabIndex={0} className="lead" onClick={onYes} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onYes())}>
-              {answer.lead.text}
-            </span>
-          ) : (
-            <span className="lead">{answer.lead.text}</span>
-          ))}
+        {answer.lead && <span className="lead">{answer.lead.text}</span>}
       </p>
       {channelsOf(base, answer).length > 0 && (
         <p className="channels">

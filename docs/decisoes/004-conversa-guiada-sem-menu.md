@@ -7,3 +7,5 @@
 **Decisão.** Convites escritos. O motor sabe para onde a conversa vai, e a pessoa só ouve a próxima fala.
 
 **Consequência.** A conversa flui sem abrir espaço para invenção: o convite não afirma nada, e o que vem depois dele é um fato com fonte. O custo é escrever convites para cada base e língua.
+
+**Revisão, versão 3.2 (29/12/2026).** Sem nenhuma sugestão na tela, quem chega não sabe o que perguntar. As perguntas prontas voltaram, agora no máximo três, escolhidas pelo assunto da conversa e acompanhadas do case ou projeto para abrir. Os convites continuam.

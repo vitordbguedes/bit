@@ -115,7 +115,8 @@ export function readQuestion(text: string, lang: Lang, index: BaseIndex, memory:
   const followUp = topics.size === 0 && memory.topics.length > 0 && (FOLLOW[lang].test(text.trim()) || contentCount <= 1 || (contentCount <= 2 && aspects.size > 0));
   const { main } = index.base;
   if (topics.size === 0 && main && contentCount === 0 && !followUp && tokens.some((t) => index.subject.has(t.norm))) topics.set(main, { strength: 1, via: 'alias' });
-  if (topics.size === 0) for (const id of memory.topics) topics.set(id, { strength: followUp ? 0.85 : 0.3, via: 'context' });
+  // Having asked who someone is does not tie the next question to the profile.
+  if (topics.size === 0) for (const id of memory.topics) topics.set(id, { strength: followUp && !(id === main && contentCount > 0) ? 0.85 : 0.3, via: 'context' });
 
   const terms = tokens.map((t, i): QueryTerm => {
     const role: Role = topicTokens.has(i)

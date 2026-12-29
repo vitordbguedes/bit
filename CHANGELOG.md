@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 3.2.0 (29/12/2026)
+
+- Toda resposta sobre o trabalho do Vitor traz até três perguntas prontas, que a pessoa clica e envia, e o botão do case ou projeto que combina com a conversa. Vale nas cinco línguas e no robozinho do portfólio.
+- Entende perguntas curtas na sequência, como "e com IA?" e "e com dados?", e uma reação antes da pergunta, como "legal, e o que ele já fez de resultado?".
+- `#seu-texto` no endereço abre direto a aba em que a pessoa cola um texto próprio.
+- Entrada na Elife corrigida: as candidaturas anteriores não tiveram retorno.
+- Medição refeita: 83,2% de decisões certas (eram 83,5%) e 8,2% de respostas erradas (eram 7,6%). A diferença cabe na margem de erro.
+
 ## 3.1.2 (29/12/2026)
 
 - Abertura "Eu sou o Bit, assistente do Vitor". No robozinho do portfólio, só a saudação e o convite.

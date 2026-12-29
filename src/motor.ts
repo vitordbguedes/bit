@@ -18,6 +18,10 @@ export interface Line {
   /** What Bit says to carry the conversation on, when there is something. */
   next: string;
   links: { text: string; href: string }[];
+  /** Questions ready to send. */
+  asks: string[];
+  /** The case or project this leads to. */
+  go?: { text: string; href: string };
   /** Where the sentences came from. */
   sources: { text: string; href: string }[];
 }
@@ -41,7 +45,9 @@ async function create(wanted: string, saved?: Memory) {
       text: answer.sentences.map((s) => s.text).join(' '),
       next: answer.lead?.text ?? '',
       links: channelsOf(base, answer).flatMap((c) => (c.href ? [{ text: pick(c.label, lang, 'pt'), href: c.href }] : [])),
-      sources: [...pages].slice(0, 2).map(([href, text]) => ({ text, href })),
+      asks: answer.asks ?? [],
+      ...(answer.go ? { go: { text: answer.go.text, href: answer.go.href } } : {}),
+      sources: [...pages].filter(([href]) => href !== answer.go?.href).slice(0, 2).map(([href, text]) => ({ text, href })),
     };
   };
   return {

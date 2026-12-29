@@ -21,6 +21,10 @@ export interface Phrases {
   /** How Bit opens the conversation, and how it hands the first turn over. */
   intro: string;
   first: string;
+  /** The button that accepts what Bit offered. */
+  accept: string;
+  case: string;
+  projeto: string;
   or: string;
   /** Said before telling what was offered. */
   go: string[];
@@ -46,6 +50,9 @@ export const PHRASES: Record<Lang, Phrases> = {
     and: 'e',
     intro: "Oi! Eu sou o Bit.",
     first: "O que você quer saber?",
+    accept: "Sim, me conta",
+    case: "Ver o case: {name}",
+    projeto: "Abrir o projeto: {name}",
     or: "ou",
     go: ["Claro.", "Conto sim.", "Vamos lá."],
     open: "Tranquilo. O que você quer saber?",
@@ -67,6 +74,9 @@ export const PHRASES: Record<Lang, Phrases> = {
     and: 'and',
     intro: "Hi! I'm Bit.",
     first: "What would you like to know?",
+    accept: "Yes, tell me",
+    case: "See the case: {name}",
+    projeto: "Open the project: {name}",
     or: "or",
     go: ["Sure.", "Of course.", "Here it goes."],
     open: "No problem. What would you like to know?",
@@ -88,6 +98,9 @@ export const PHRASES: Record<Lang, Phrases> = {
     and: 'y',
     intro: "¡Hola! Soy Bit.",
     first: "¿Qué quieres saber?",
+    accept: "Sí, cuéntame",
+    case: "Ver el caso: {name}",
+    projeto: "Abrir el proyecto: {name}",
     or: "o",
     go: ["Claro.", "Te cuento.", "Vamos."],
     open: "Tranquilo. ¿Qué quieres saber?",
@@ -109,6 +122,9 @@ export const PHRASES: Record<Lang, Phrases> = {
     and: 'e',
     intro: "Ciao! Sono Bit.",
     first: "Che cosa vuoi sapere?",
+    accept: "Sì, dimmi",
+    case: "Vedi il caso: {name}",
+    projeto: "Apri il progetto: {name}",
     or: "o",
     go: ["Certo.", "Ti racconto.", "Ecco."],
     open: "Va bene. Che cosa vuoi sapere?",
@@ -130,6 +146,9 @@ export const PHRASES: Record<Lang, Phrases> = {
     and: 'et',
     intro: "Bonjour ! Je suis Bit.",
     first: "Que voulez-vous savoir ?",
+    accept: "Oui, dites-moi",
+    case: "Voir le cas : {name}",
+    projeto: "Ouvrir le projet : {name}",
     or: "ou",
     go: ["Bien sûr.", "Je vous raconte.", "Voilà."],
     open: "Pas de souci. Que voulez-vous savoir ?",

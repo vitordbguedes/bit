@@ -271,7 +271,7 @@
     "it": "Isca",
     "fr": "Isca"
    },
-   "url": "https://vitordbguedes.github.io/isca/"
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/isca/"
   },
   {
    "id": "quiz-de-capsulas",
@@ -283,7 +283,7 @@
     "it": "Quiz de Cápsulas",
     "fr": "Quiz de Cápsulas"
    },
-   "url": "https://vitordbguedes.github.io/quiz-de-capsulas/"
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/quiz-de-capsulas/"
   },
   {
    "id": "flights",
@@ -1928,11 +1928,11 @@
    "tema": "elife",
    "aspecto": "contexto",
    "texto": {
-    "pt": "Entrou na Elife na quarta candidatura. Em cada uma, voltou com o feedback da anterior aplicado.",
-    "en": "Vitor joined Elife on the fourth application. Each time, Vitor came back with the previous feedback applied.",
-    "es": "Entró en Elife en la cuarta candidatura. En cada una, volvió con el feedback de la anterior aplicado.",
-    "it": "Vitor ha ottenuto il posto in Elife alla quarta candidatura. Ogni volta si è ripresentato con il feedback precedente applicato.",
-    "fr": "Vitor a obtenu le poste chez Elife à la quatrième candidature, en revenant chaque fois avec le retour précédent appliqué."
+    "pt": "Entrou na Elife na quarta candidatura. As anteriores não tiveram retorno: entre uma e outra, estudou e se aprimorou por conta própria.",
+    "en": "Vitor joined Elife on the fourth application. The earlier ones brought no feedback: between one and the next, Vitor studied and improved independently.",
+    "es": "Entró en Elife en la cuarta candidatura. Las anteriores no tuvieron respuesta: entre una y otra, estudió y mejoró por cuenta propia.",
+    "it": "Vitor ha ottenuto il posto in Elife alla quarta candidatura. Le precedenti non hanno avuto riscontro: tra una e l’altra ha studiato e si è migliorato per conto proprio.",
+    "fr": "Vitor a obtenu le poste chez Elife à la quatrième candidature. Les précédentes étaient restées sans retour : entre-temps, Vitor a étudié et progressé par ses propres moyens."
    },
    "estado": "declarado",
    "fonte": {
@@ -2533,7 +2533,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/isca/"
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/isca/"
   },
   {
    "id": "quiz-de-capsulas.resumo.produto",
@@ -2554,7 +2554,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/quiz-de-capsulas/"
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/quiz-de-capsulas/"
   },
   {
    "id": "quiz-de-capsulas.limite.marca",
@@ -2575,7 +2575,7 @@
     "it": "Racconto di Vitor",
     "fr": "Récit de Vitor"
    },
-   "url": "https://vitordbguedes.github.io/quiz-de-capsulas/"
+   "url": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/quiz-de-capsulas/"
   },
   {
    "id": "flights.resumo.produto",

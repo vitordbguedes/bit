@@ -82,6 +82,35 @@ describe('base vitor', () => {
     }
   });
 
+  it('entende a pergunta curta depois de "quem é"', () => {
+    for (const [question, fact] of [['e com IA?', 'foco.acao.ia'], ['e com dados?', 'foco.acao.dados']] as const) {
+      const { memory } = vitor.ask('quem é o Vitor?', vitor.open('pt', true)!.memory, { lang: 'pt', fixedLang: true });
+      expect(vitor.ask(question, memory, { lang: 'pt', fixedLang: true }).answer.evidence, question).toContain(fact);
+    }
+  });
+
+  it('toda pergunta pronta é respondida pelo fato certo, em cada língua, e leva a um case ou projeto', () => {
+    for (const lang of langs) {
+      for (const c of base.chips!) {
+        for (const memory of [vitor.open(lang, true)!.memory, vitor.ask(base.chips![3]!.text[lang]!, emptyMemory(), { lang, fixedLang: true }).memory]) {
+          const { answer } = vitor.ask(c.text[lang]!, memory, { lang, fixedLang: true });
+          expect(answer.evidence, `${lang} ${c.text[lang]}`).toContain(c.fact);
+          expect(answer.asks!.length, `${lang} ${c.fact}`).toBe(3);
+          expect(answer.asks).not.toContain(c.text[lang]);
+          if (!c.fact.startsWith('contato')) expect(answer.go?.href, `${lang} ${c.fact}`).toMatch(/^https:/);
+        }
+      }
+    }
+  });
+
+  it('o caminho acompanha o assunto da conversa', () => {
+    const go = (q: string) => vitor.ask(q, emptyMemory(), { lang: 'pt', fixedLang: true }).answer.go?.topic;
+    expect(go('Que línguas ele fala?')).toBe('campanha-internacional');
+    expect(go('Como ele usa dados para decidir?')).toBe('contraprova');
+    expect(go('Como surgiu o FlightS?')).toBe('flights');
+    expect(vitor.open('pt', true)!.answer.go).toBeUndefined();
+  });
+
   it('não escreve número de telefone, só oferece o link do WhatsApp', () => {
     for (const f of base.facts) expect(JSON.stringify([f.text, f.say ?? '', f.asks ?? '']), f.id).not.toMatch(/\+55|\b\d{4,5}-\d{4}\b|\d{10,}/);
     for (const c of base.channels!) expect(JSON.stringify(c)).not.toMatch(/\d{4}/);
@@ -230,7 +259,9 @@ describe('resposta', () => {
       return turn.answer;
     };
     ask('quem é o vitor?');
-    expect(ask('legal, e o que ele já fez de resultado?').lead).toBeUndefined();
+    // Results lead to the case behind them, not to a subject nobody mentioned.
+    expect(ask('legal, e o que ele já fez de resultado?').lead?.fact).toBe('smart-fit.contexto.situacao');
+    ask('agora não');
     const invite = ask('sim');
     expect(invite.evidence).toEqual([]);
     expect(invite.sentences[0]!.text).toMatch(/\?$/);

@@ -133,7 +133,7 @@ export const STOP: Record<Lang, Set<string>> = {
   pt: words(`a o as os um uma uns umas de do da dos das em no na nos nas ao aos pra pro pras pros para por pelo pela pelos pelas com sem sob sobre entre ate
     e ou mas nem que se como quando onde quem qual quais quanto quanta quantos quantas porque porques pq oque cade
     eu tu ele ela eles elas nos voce voces vc vcs me te lhe meu minha meus minhas seu sua seus suas dele dela deles delas nele nela esse essa esses essas este esta estes estas isso isto aquele aquela aquilo
-    ser sou e es era eram foi foram fui sera seria sao somos estar estou esta estao estava estavam esteve ter tem tenho tinha teve tido ha havia houve haver vai vou vao ir ia fazer faz faco fez feito fazem pode posso podem poder consigo consegue
+    ser sou e es era eram foi foram fui sera seria sao somos estar estou esta estao estava estavam esteve ter tem tenho tinha teve tido ha havia houve haver vai vou vao ir fazer faz faco fez feito fazem pode posso podem poder consigo consegue
     ja ainda so tambem tb muito muita mais menos bem mal agora aqui ali la hoje sim nao ai entao assim la algum alguma alguns algumas algo nada tudo todo toda todos todas outro outra outros outras mesmo mesma
     me mim favor gostaria queria quero saber dizer diga fala falar conta contar explica explicar mostra`),
   en: words(`a an the of in on at by to for from with without about into over under between until

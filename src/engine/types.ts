@@ -57,6 +57,8 @@ export interface Topic {
    * the table. False for subjects such as billing or refunds.
    */
   thing?: boolean;
+  /** Has a page worth sending someone to. */
+  kind?: 'case' | 'projeto';
   /** Facts that answer "tell me about this", in reading order. */
   overview?: string[];
   url?: string;
@@ -112,6 +114,10 @@ export interface Base {
   starters?: LocalizedList;
   /** Where the conversation may go next, in the owner's order. It never shows up as a menu. */
   leads?: Lead[];
+  /** Questions ready to send, in the owner's order. */
+  chips?: Lead[];
+  /** From a subject, or one of its facts, to the case or project that shows it best. */
+  paths?: Record<string, string>;
   /** How Bit introduces itself here. */
   intro?: Localized;
   /** The fact Bit opens the conversation with. */
@@ -177,6 +183,10 @@ export interface Answer {
   options: string[];
   /** How the reply hands the turn back. Not evidence, and never a claim. */
   lead?: { text: string; fact: string };
+  /** Questions the person can send with one click. */
+  asks?: string[];
+  /** The case or project this conversation leads to. */
+  go?: { topic: string; text: string; href: string };
   /** The question this reply answers, when the person only said "yes" or "go on". */
   asked?: string;
   urgent?: boolean;

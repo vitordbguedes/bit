@@ -20,7 +20,7 @@ export const pt = {
   retry: 'Tentar de novo',
   close: 'Fechar',
   conversation: 'Conversa',
-  yes: 'Sim',
+  asks: 'Perguntas para continuar',
   example: 'Por exemplo: {q}',
   outcome: { answer: 'Respondida', partial: 'Respondida em parte', clarify: 'Faltou saber sobre o quê', handoff: 'Passada para uma pessoa', decline: 'Fora do assunto', social: 'Conversa' },
   sure: 'Certeza de {c}. O mínimo para responder é {t}.',

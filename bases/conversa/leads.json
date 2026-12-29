@@ -198,6 +198,94 @@
         }
       },
       {
+        "fact": "pulse.resumo.produto",
+        "bridge": true,
+        "text": {
+          "pt": "O Pulse nasceu para resolver um trabalho bem chato, o relatório de toda semana. Quer ver?",
+          "en": "Pulse takes on a tedious job, the weekly report. Want to see it?",
+          "es": "Pulse resuelve una tarea bien pesada, el informe de cada semana. ¿Quieres verlo?",
+          "it": "Pulse si occupa di un lavoro noioso, il report di ogni settimana. Vuoi vederlo?",
+          "fr": "Pulse s'occupe d'une tâche pénible, le rapport de chaque semaine. Vous voulez voir ?"
+        }
+      },
+      {
+        "fact": "projeto-ant.resumo.produto",
+        "bridge": true,
+        "text": {
+          "pt": "Um dos cases dele virou projeto, o ANT. Quer saber no que deu?",
+          "en": "One of his cases became a project, ANT. Want to know what came out of it?",
+          "es": "Uno de sus casos se convirtió en proyecto, ANT. ¿Quieres saber en qué terminó?",
+          "it": "Uno dei suoi casi è diventato un progetto, ANT. Vuoi sapere che cosa ne è uscito?",
+          "fr": "Un de ses cas est devenu un projet, ANT. Vous voulez savoir ce que ça a donné ?"
+        }
+      },
+      {
+        "fact": "isca.resumo.produto",
+        "bridge": true,
+        "text": {
+          "pt": "Já recebeu mensagem com cara de golpe? Ele fez um projeto sobre isso. Te conto?",
+          "en": "Ever got a message that looked like a scam? He built a project about that. Shall I tell you?",
+          "es": "¿Alguna vez recibiste un mensaje con cara de estafa? Hizo un proyecto sobre eso. ¿Te cuento?",
+          "it": "Hai mai ricevuto un messaggio che sembrava una truffa? Ha fatto un progetto su questo. Te lo racconto?",
+          "fr": "Vous avez déjà reçu un message qui sentait l'arnaque ? Il a fait un projet là-dessus. Je vous raconte ?"
+        }
+      },
+      {
+        "fact": "campanha-internacional.contexto.idioma",
+        "bridge": true,
+        "text": {
+          "pt": "Teve um dia em que o inglês dele salvou uma campanha. Quer saber como foi?",
+          "en": "One day his English saved a campaign. Want to know how?",
+          "es": "Un día su inglés salvó una campaña. ¿Quieres saber cómo fue?",
+          "it": "Un giorno il suo inglese ha salvato una campagna. Vuoi sapere com'è andata?",
+          "fr": "Un jour, son anglais a sauvé une campagne. Vous voulez savoir comment ?"
+        }
+      },
+      {
+        "fact": "mcdonalds-grammys.contexto.janela",
+        "bridge": true,
+        "text": {
+          "pt": "Tem um case com McDonald's e Sabrina Carpenter que foi pura leitura de momento. Te conto?",
+          "en": "There is a case with McDonald's and Sabrina Carpenter that was all about timing. Shall I tell you?",
+          "es": "Hay un caso con McDonald's y Sabrina Carpenter que fue pura lectura del momento. ¿Te cuento?",
+          "it": "C'è un caso con McDonald's e Sabrina Carpenter tutto giocato sul tempismo. Te lo racconto?",
+          "fr": "Il y a un cas avec McDonald's et Sabrina Carpenter où tout s'est joué sur le bon moment. Je vous raconte ?"
+        }
+      },
+      {
+        "fact": "premio-prisma.contexto.primeira-edicao",
+        "bridge": true,
+        "text": {
+          "pt": "Ele também ajudou a tirar do papel um prêmio universitário. Quer saber qual?",
+          "en": "He also helped get a university award off the ground. Want to know which one?",
+          "es": "También ayudó a poner en marcha un premio universitario. ¿Quieres saber cuál?",
+          "it": "Ha anche aiutato a far nascere un premio universitario. Vuoi sapere quale?",
+          "fr": "Il a aussi aidé à lancer un prix universitaire. Vous voulez savoir lequel ?"
+        }
+      },
+      {
+        "fact": "quiz-de-capsulas.resumo.produto",
+        "bridge": true,
+        "text": {
+          "pt": "Tem um projeto dele que ajuda a escolher café. Quer ver como funciona?",
+          "en": "One of his projects helps people choose coffee. Want to see how it works?",
+          "es": "Uno de sus proyectos ayuda a elegir café. ¿Quieres ver cómo funciona?",
+          "it": "Uno dei suoi progetti aiuta a scegliere il caffè. Vuoi vedere come funziona?",
+          "fr": "Un de ses projets aide à choisir son café. Vous voulez voir comment ça marche ?"
+        }
+      },
+      {
+        "fact": "criativa.resumo.produto",
+        "bridge": true,
+        "text": {
+          "pt": "Se criação te interessa, tem a crIAtiva, que lê briefing. Quer conhecer?",
+          "en": "If creative work interests you, there is crIAtiva, which reads briefs. Want to know it?",
+          "es": "Si te interesa la creación, está crIAtiva, que lee briefings. ¿Quieres conocerla?",
+          "it": "Se ti interessa la creatività, c'è crIAtiva, che legge i brief. Vuoi conoscerla?",
+          "fr": "Si la création vous intéresse, il y a crIAtiva, qui lit les briefs. Vous voulez la découvrir ?"
+        }
+      },
+      {
         "fact": "metodo.resumo.habitos",
         "bridge": true,
         "text": {
@@ -229,7 +317,316 @@
           "fr": "Vous préférez l'e-mail ? Je l'ai aussi."
         }
       }
-    ]
+    ],
+    "chips": [
+      {
+        "fact": "perfil.resultado.destaques",
+        "text": {
+          "pt": "Quais foram os maiores resultados dele?",
+          "en": "What are his biggest results?",
+          "es": "¿Cuáles son sus mayores resultados?",
+          "it": "Quali sono i suoi risultati più importanti?",
+          "fr": "Quels sont ses plus grands résultats ?"
+        }
+      },
+      {
+        "fact": "perfil.contexto.projetos",
+        "text": {
+          "pt": "Que projetos ele já criou?",
+          "en": "Which projects has he created?",
+          "es": "¿Qué proyectos ha creado?",
+          "it": "Quali progetti ha creato?",
+          "fr": "Quels projets a-t-il créés ?"
+        }
+      },
+      {
+        "fact": "foco.acao.ia",
+        "text": {
+          "pt": "Como ele usa IA nos produtos?",
+          "en": "How does he use AI in his products?",
+          "es": "¿Cómo usa la IA en sus productos?",
+          "it": "Come usa l'IA nei suoi prodotti?",
+          "fr": "Comment utilise-t-il l'IA dans ses produits ?"
+        }
+      },
+      {
+        "fact": "smart-fit.resultado.detracao",
+        "text": {
+          "pt": "Qual foi o resultado do case Smart Fit?",
+          "en": "What was the result of the Smart Fit case?",
+          "es": "¿Cuál fue el resultado del caso Smart Fit?",
+          "it": "Qual è stato il risultato del caso Smart Fit?",
+          "fr": "Quel a été le résultat du cas Smart Fit ?"
+        }
+      },
+      {
+        "fact": "smart-fit.contexto.causa",
+        "text": {
+          "pt": "Por que os alunos da Smart Fit reclamavam?",
+          "en": "Why were Smart Fit members complaining?",
+          "es": "¿Por qué se quejaban los alumnos de Smart Fit?",
+          "it": "Perché gli iscritti di Smart Fit si lamentavano?",
+          "fr": "Pourquoi les adhérents de Smart Fit se plaignaient-ils ?"
+        }
+      },
+      {
+        "fact": "smart-fit.acao.etapas",
+        "text": {
+          "pt": "Como ele convenceu a Smart Fit?",
+          "en": "How did he convince Smart Fit?",
+          "es": "¿Cómo convenció a Smart Fit?",
+          "it": "Come ha convinto Smart Fit?",
+          "fr": "Comment a-t-il convaincu Smart Fit ?"
+        }
+      },
+      {
+        "fact": "contraprova.resumo.produto",
+        "text": {
+          "pt": "O que é o Contraprova?",
+          "en": "What is Contraprova?",
+          "es": "¿Qué es Contraprova?",
+          "it": "Che cos'è Contraprova?",
+          "fr": "Qu'est-ce que Contraprova ?"
+        }
+      },
+      {
+        "fact": "contraprova.contexto.dados",
+        "text": {
+          "pt": "Que dados o Contraprova usa?",
+          "en": "What data does Contraprova use?",
+          "es": "¿Qué datos usa Contraprova?",
+          "it": "Quali dati usa Contraprova?",
+          "fr": "Quelles données utilise Contraprova ?"
+        }
+      },
+      {
+        "fact": "comer-fora-ia.resumo.produto",
+        "text": {
+          "pt": "O que é A mesa compartilhada?",
+          "en": "What is A mesa compartilhada?",
+          "es": "¿Qué es A mesa compartilhada?",
+          "it": "Che cos'è A mesa compartilhada?",
+          "fr": "Qu'est-ce que A mesa compartilhada ?"
+        }
+      },
+      {
+        "fact": "comer-fora-ia.acao.regras",
+        "text": {
+          "pt": "Como A mesa compartilhada cuida das alergias?",
+          "en": "How does A mesa compartilhada handle allergies?",
+          "es": "¿Cómo maneja A mesa compartilhada las alergias?",
+          "it": "Come gestisce le allergie A mesa compartilhada?",
+          "fr": "Comment A mesa compartilhada gère-t-elle les allergies ?"
+        }
+      },
+      {
+        "fact": "refresh-de-marca.contexto.causa",
+        "text": {
+          "pt": "Como ele descobriu por que o alcance caiu?",
+          "en": "How did he find out why reach dropped?",
+          "es": "¿Cómo descubrió por qué cayó el alcance?",
+          "it": "Come ha scoperto perché la copertura era calata?",
+          "fr": "Comment a-t-il découvert pourquoi la portée a baissé ?"
+        }
+      },
+      {
+        "fact": "refresh-de-marca.resultado.alcance",
+        "text": {
+          "pt": "Quanto o alcance da conta cresceu?",
+          "en": "How much did the account's reach grow?",
+          "es": "¿Cuánto creció el alcance de la cuenta?",
+          "it": "Quanto è cresciuta la copertura dell'account?",
+          "fr": "De combien la portée du compte a-t-elle augmenté ?"
+        }
+      },
+      {
+        "fact": "foco.acao.dados",
+        "text": {
+          "pt": "Como ele usa dados para decidir?",
+          "en": "How does he use data to decide?",
+          "es": "¿Cómo usa los datos para decidir?",
+          "it": "Come usa i dati per decidere?",
+          "fr": "Comment utilise-t-il les données pour décider ?"
+        }
+      },
+      {
+        "fact": "pulse.resumo.produto",
+        "text": {
+          "pt": "O que é o Pulse?",
+          "en": "What is Pulse?",
+          "es": "¿Qué es Pulse?",
+          "it": "Che cos'è Pulse?",
+          "fr": "Qu'est-ce que Pulse ?"
+        }
+      },
+      {
+        "fact": "farol.papel.lideranca",
+        "text": {
+          "pt": "Ele já liderou uma equipe?",
+          "en": "Has he ever led a team?",
+          "es": "¿Ha liderado un equipo?",
+          "it": "Ha mai guidato un team?",
+          "fr": "A-t-il déjà dirigé une équipe ?"
+        }
+      },
+      {
+        "fact": "flights.resumo.produto",
+        "text": {
+          "pt": "O que é o FlightS?",
+          "en": "What is FlightS?",
+          "es": "¿Qué es FlightS?",
+          "it": "Che cos'è FlightS?",
+          "fr": "Qu'est-ce que FlightS ?"
+        }
+      },
+      {
+        "fact": "flights.contexto.origem",
+        "text": {
+          "pt": "Como surgiu o FlightS?",
+          "en": "How did FlightS come about?",
+          "es": "¿Cómo surgió FlightS?",
+          "it": "Com'è nato FlightS?",
+          "fr": "Comment FlightS est-il né ?"
+        }
+      },
+      {
+        "fact": "projeto-ant.resumo.produto",
+        "text": {
+          "pt": "O que é o Projeto ANT?",
+          "en": "What is Projeto ANT?",
+          "es": "¿Qué es Projeto ANT?",
+          "it": "Che cos'è Projeto ANT?",
+          "fr": "Qu'est-ce que Projeto ANT ?"
+        }
+      },
+      {
+        "fact": "isca.resumo.produto",
+        "text": {
+          "pt": "O que é a Isca?",
+          "en": "What is Isca?",
+          "es": "¿Qué es Isca?",
+          "it": "Che cos'è Isca?",
+          "fr": "Qu'est-ce que Isca ?"
+        }
+      },
+      {
+        "fact": "mcdonalds-grammys.acao.tres-caminhos",
+        "text": {
+          "pt": "O que ele propôs para o McDonald's?",
+          "en": "What did he propose to McDonald's?",
+          "es": "¿Qué propuso para McDonald's?",
+          "it": "Che cosa ha proposto a McDonald's?",
+          "fr": "Qu'a-t-il proposé à McDonald's ?"
+        }
+      },
+      {
+        "fact": "campanha-internacional.acao.adaptacao",
+        "text": {
+          "pt": "O que ele fez na campanha internacional?",
+          "en": "What did he do in the international campaign?",
+          "es": "¿Qué hizo en la campaña internacional?",
+          "it": "Che cosa ha fatto nella campagna internazionale?",
+          "fr": "Qu'a-t-il fait dans la campagne internationale ?"
+        }
+      },
+      {
+        "fact": "premio-prisma.papel.convidados",
+        "text": {
+          "pt": "O que ele fez no Prêmio Prisma?",
+          "en": "What did he do at Prêmio Prisma?",
+          "es": "¿Qué hizo en Prêmio Prisma?",
+          "it": "Che cosa ha fatto al Prêmio Prisma?",
+          "fr": "Qu'a-t-il fait au Prêmio Prisma ?"
+        }
+      },
+      {
+        "fact": "quiz-de-capsulas.resumo.produto",
+        "text": {
+          "pt": "O que é o Quiz de Cápsulas?",
+          "en": "What is Quiz de Cápsulas?",
+          "es": "¿Qué es Quiz de Cápsulas?",
+          "it": "Che cos'è Quiz de Cápsulas?",
+          "fr": "Qu'est-ce que Quiz de Cápsulas ?"
+        }
+      },
+      {
+        "fact": "criativa.resumo.produto",
+        "text": {
+          "pt": "O que é a crIAtiva?",
+          "en": "What is crIAtiva?",
+          "es": "¿Qué es crIAtiva?",
+          "it": "Che cos'è crIAtiva?",
+          "fr": "Qu'est-ce que crIAtiva ?"
+        }
+      },
+      {
+        "fact": "metodo.resumo.habitos",
+        "text": {
+          "pt": "Como ele trabalha?",
+          "en": "What is his way of working?",
+          "es": "¿Cómo trabaja?",
+          "it": "Come lavora?",
+          "fr": "Comment travaille-t-il ?"
+        }
+      },
+      {
+        "fact": "formacao.resumo.curso",
+        "text": {
+          "pt": "Em que ele é formado?",
+          "en": "What did he study?",
+          "es": "¿Qué estudió?",
+          "it": "Che cosa ha studiato?",
+          "fr": "Qu'a-t-il étudié ?"
+        }
+      },
+      {
+        "fact": "idiomas.resumo.niveis",
+        "text": {
+          "pt": "Que línguas ele fala?",
+          "en": "What languages does he speak?",
+          "es": "¿Qué idiomas habla?",
+          "it": "Che lingue parla?",
+          "fr": "Quelles langues parle-t-il ?"
+        }
+      },
+      {
+        "fact": "contato.contato.whatsapp",
+        "text": {
+          "pt": "Qual é o WhatsApp dele?",
+          "en": "What is his WhatsApp?",
+          "es": "¿Cuál es su WhatsApp?",
+          "it": "Qual è il suo WhatsApp?",
+          "fr": "Quel est son WhatsApp ?"
+        }
+      }
+    ],
+    "paths": {
+      "*": "smart-fit",
+      "perfil": "smart-fit",
+      "perfil.contexto.projetos": "contraprova",
+      "perfil.papel.construcao": "comer-fora-ia",
+      "perfil.contexto.hoje": "refresh-de-marca",
+      "perfil.contexto.interesses": "flights",
+      "foco": "contraprova",
+      "foco.acao.produto": "comer-fora-ia",
+      "foco.acao.ia": "comer-fora-ia",
+      "foco.ferramenta.martech": "pulse",
+      "foco.acao.negocio": "smart-fit",
+      "foco.resultado.pessoas": "smart-fit",
+      "camila": "refresh-de-marca",
+      "elife": "smart-fit",
+      "hoom": "campanha-internacional",
+      "farol": "premio-prisma",
+      "galaxia": "premio-prisma",
+      "formacao": "premio-prisma",
+      "idiomas": "campanha-internacional",
+      "competencias": "contraprova",
+      "competencias.resumo.estrategia": "refresh-de-marca",
+      "competencias.ferramenta.ia": "comer-fora-ia",
+      "competencias.resumo.operacoes": "smart-fit",
+      "metodo": "smart-fit",
+      "metodo.resumo.ia": "comer-fora-ia"
+    }
   },
   "tamarim": {
     "opening": "sobre.resumo.o-que-e",

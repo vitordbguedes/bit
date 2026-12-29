@@ -14,6 +14,7 @@ No atendimento, a resposta errada parece igual à certa. A pessoa age com base n
 - Escolhe uma saída para cada pergunta: responde, responde em parte, pergunta de volta, passa para uma pessoa ou recusa.
 - Conversa: puxa o próximo assunto no fim da resposta e entende respostas curtas, como "sim", "conta mais" e "agora não".
 - Sem certeza suficiente, mostra o registro mais próximo e diz que ele não vale como resposta.
+- Sugere até três perguntas prontas e o case ou projeto que combina com a conversa.
 - Lê um texto colado e passa a responder sobre ele, sem enviar nada para fora do navegador.
 - Entra em outro site com um arquivo: `embed.js`.
 
@@ -31,9 +32,9 @@ Detalhes em [docs/arquitetura.md](docs/arquitetura.md) e nas [decisões](docs/de
 
 | Medida | Resultado | Intervalo de 95% |
 | --- | --- | --- |
-| Decisões certas | 83,5% | 79,2% a 87,5% |
-| Perguntas com resposta na base que foram respondidas | 80,5% | 74,9% a 85,8% |
-| Respostas dadas que estavam erradas | 7,6% | 4,0% a 11,7% |
+| Decisões certas | 83,2% | 78,9% a 87,5% |
+| Perguntas com resposta na base que foram respondidas | 80,1% | 74,4% a 85,5% |
+| Respostas dadas que estavam erradas | 8,2% | 4,4% a 12,3% |
 
 Nas 272 perguntas simples, de cada 100 respostas dadas estavam erradas 46 na busca por palavra-chave, 32 na busca clássica (BM25) e 8 no Bit.
 

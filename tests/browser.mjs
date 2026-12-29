@@ -67,16 +67,31 @@ await check('responde, marca a fonte e diz quando não sabe', {}, async (page) =
   await page.locator('.turn').nth(2).waitFor();
   assert.equal(await page.locator('.passage[data-kind="cited"]').count(), 0);
 });
-await check('a conversa segue só com "sim", sem lista de caminhos na tela', {}, async (page) => {
+await check('toda resposta traz perguntas para clicar e um case ou projeto para abrir', {}, async (page) => {
   await page.goto(site);
   await page.waitForLoadState('networkidle');
   await ask(page, 'sim');
   await page.locator('.turn').nth(1).waitFor();
   assert.equal(await page.locator('.passage[data-active] mark').count(), 1);
-  await page.locator('.lead[role="button"]').click();
-  await page.locator('.turn').nth(2).waitFor();
-  assert.ok((await page.locator('.passage[data-active] mark').count()) > 0);
-  assert.equal(await page.locator('.talk button').count(), 1, 'só o botão de enviar');
+  for (let n = 2; n < 6; n++) {
+    assert.equal(await page.locator('.asks button').count(), 3);
+    assert.match(await page.locator('.asks .go').getAttribute('href'), /^https:\/\/vitordbguedes\.github\.io\/.+/);
+    const question = await page.locator('.asks button').nth(1).innerText();
+    await page.locator('.asks button').nth(1).click();
+    await page.locator('.turn').nth(n).waitFor();
+    assert.equal(await page.locator('.turn').nth(n).locator('h3').innerText(), question);
+    assert.equal(await page.locator('.turn').nth(n).getAttribute('data-outcome'), 'answer', question);
+  }
+});
+await check('o endereço #seu-texto abre a aba com o campo de colar', {}, async (page) => {
+  await page.goto(`${site}#seu-texto`);
+  await page.locator('#bit-paste').waitFor();
+  await page.locator('.asks button').first().click();
+  await page.locator('.turn').nth(1).waitFor();
+  await page.goto(site);
+  await page.locator('.said').first().waitFor();
+  await page.evaluate(() => { location.hash = '#seu-texto'; });
+  await page.locator('#bit-paste').waitFor();
 });
 await check('troca de base e lê um texto colado', {}, async (page) => {
   await page.goto(site);
