@@ -4313,6 +4313,13 @@
           "qu'est-ce que A mesa compartilhada ?",
           "qu'a-t-il fait pour iFood ?"
         ]
+      },
+      "say": {
+        "pt": "A mesa compartilhada é uma IA anfitriã para pedidos em grupo no restaurante, um conceito de Vitor pensado para o iFood. É um protótipo independente e não oficial.",
+        "en": "A mesa compartilhada (the shared table) is an AI host for group orders at restaurants, a concept Vitor designed for iFood. It is an independent, unofficial prototype.",
+        "es": "A mesa compartilhada (la mesa compartida) es una IA anfitriona para pedidos en grupo en el restaurante, un concepto de Vitor pensado para iFood. Es un prototipo independiente y no oficial.",
+        "it": "A mesa compartilhada (la tavola condivisa) è un'IA che fa da padrona di casa per gli ordini di gruppo al ristorante, un concept di Vitor pensato per iFood. È un prototipo indipendente e non ufficiale.",
+        "fr": "A mesa compartilhada (la table partagée) est une IA qui reçoit les commandes de groupe au restaurant, un concept de Vitor pensé pour iFood. C'est un prototype indépendant et non officiel."
       }
     },
     "comer-fora-ia.acao.regras": {

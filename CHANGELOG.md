@@ -5,6 +5,7 @@
 - O link do WhatsApp passa por uma página do portfólio, sem número no endereço.
 - Um "sim" sem convite aberto recebe um convite, em vez de um assunto novo.
 - Fatos do Contraprova atualizados.
+- Ao apresentar A mesa compartilhada, o Bit diz na mesma resposta que ela é independente e não oficial.
 
 ## 3.1.0 (29/12/2026)
 

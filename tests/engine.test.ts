@@ -67,6 +67,10 @@ describe('base vitor', () => {
     }
   });
 
+  it('ao falar do iFood, diz na mesma resposta que o projeto não é oficial', () => {
+    for (const lang of langs) expect(wording('comer-fora-ia.resumo.produto', lang), lang).toMatch(/não oficial|unofficial|no oficial|non ufficiale|non officiel/);
+  });
+
   it('não escreve número de telefone, só oferece o link do WhatsApp', () => {
     for (const f of base.facts) expect(JSON.stringify([f.text, f.say ?? '', f.asks ?? '']), f.id).not.toMatch(/\+55|\b\d{4,5}-\d{4}\b|\d{10,}/);
     for (const c of base.channels!) expect(JSON.stringify(c)).not.toMatch(/\d{4}/);
