@@ -1,6 +1,6 @@
 import { whClass, type WhClass } from './aspects';
 import { STOP, tokenize, type Token } from './text';
-import type { Aspect, Base, Fact, Lang, Localized, LocalizedList, Policy, Topic } from './types';
+import type { Answer, Aspect, Base, Channel, Fact, Lang, Localized, LocalizedList, Policy, Topic } from './types';
 import { addVec, findWord, unit, type Vec, type VectorTable } from './vectors';
 
 /** Word of the base's own vocabulary. Facts and examples point to it by position. */
@@ -81,6 +81,10 @@ export interface BaseIndex {
 export function wording(fact: Fact, lang: Lang, textLang: Lang): string {
   return fact.say?.[lang] ?? fact.text[lang] ?? fact.say?.[textLang] ?? pick(fact.text, textLang);
 }
+
+/** The ways to reach a person that belong under an answer: all of them on a handoff, one when it was the subject. */
+export const channelsOf = (base: Base, answer: Answer): Channel[] =>
+  base.kind !== 'real' ? [] : (base.channels ?? []).filter((c) => answer.outcome === 'handoff' || answer.evidence.some((id) => id.endsWith(`.contato.${c.kind}`)));
 
 export function pick(text: Localized | undefined, lang: Lang, textLang?: Lang): string {
   if (!text) return '';

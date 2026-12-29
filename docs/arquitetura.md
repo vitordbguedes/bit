@@ -23,6 +23,7 @@ flowchart LR
 | `src/site/` | A página: painel, cena em 3D, simulador e evidência |
 | `src/embed.tsx` | A janela para outros sites |
 | `bases/` | Os fatos. `vitor/portfolio.json` vem do portfólio; `vitor/leitura.json` só acrescenta exemplos de pergunta e redação curta |
+| `bases/conversa/` | Por onde a conversa pode seguir, na ordem do dono da base |
 | `eval/` | Perguntas rotuladas, textos colados e o relatório |
 | `scripts/` | Compila bases, ajusta pesos e mede |
 | `semantic/` | Como as tabelas de palavras foram geradas |
@@ -30,6 +31,10 @@ flowchart LR
 ## Um fato
 
 Cada fato tem identificador, assunto, texto publicado, estado (medido, declarado, simulado, protótipo ou fictício), origem, período e, se for o caso, data de validade. Um fato vencido não entra em resposta.
+
+## Conversa
+
+Cada base pode ter convites: uma frase curta ligada a um fato que ainda não foi contado. Depois de responder, o motor escolhe o próximo, primeiro dentro do mesmo assunto e depois, se o dono permitir, em um assunto novo. A escolha fica na memória da conversa e não aparece como menu. Se a pessoa aceita, o fato é contado com a fonte, como em qualquer resposta. Se ela muda de assunto, vale o que ela perguntou. Nenhum convite se repete, e o Bit deixa de convidar por uma rodada quando a pessoa segue por outro caminho.
 
 ## Três modelos pequenos
 

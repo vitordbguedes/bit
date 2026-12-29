@@ -1,10 +1,10 @@
 import { decide, domainFit, matchPolicy, type Decision, type EngineModel } from './decide';
 import { buildIndex, pick, wording, type BaseIndex } from './index';
 import { MODEL, PASTED, WORDS_ONLY } from './model';
-import { PHRASES, fill, looksLikeInjection, socialAct } from './phrases';
+import { PHRASES, fill, looksLikeInjection, moveOf, socialAct } from './phrases';
 import { readQuestion, type Reading } from './read';
 import { detectLang, fold } from './text';
-import { emptyMemory, type Answer, type Aspect, type Base, type Lang, type Memory, type Outcome, type Policy, type Sentence, type Trace } from './types';
+import { emptyMemory, type Answer, type Aspect, type Base, type Lang, type Lead, type Memory, type Outcome, type Policy, type Sentence, type Trace } from './types';
 import type { VectorTable } from './vectors';
 
 export interface BitOptions {
@@ -74,7 +74,77 @@ export class Bit {
     return ix;
   }
 
+  /** One turn of the conversation: the answer, and an invitation to what comes next. */
   ask(question: string, memory: Memory = emptyMemory(), options: AskOptions = {}): Turn {
+    const move = memory.pending ? undefined : moveOf(question);
+    const { lead: offered, ...rest } = memory;
+    const lang = options.fixedLang || move ? (options.lang ?? this.base.langs[0] ?? 'pt') : detectLang(question, options.lang ?? this.base.langs[0] ?? 'pt').lang;
+    if (move === 'yes' && offered) return this.tell(offered, rest, { ...options, lang, fixedLang: true });
+    const turn = this.reply(question, rest, options);
+    if (move === 'yes' && this.base.route && memory.shown.length) {
+      // "Go on", with no offer on the table: pick the thread up from where the conversation stopped.
+      const next = this.next(undefined, rest);
+      if (next) return this.tell(next.fact, { ...rest, offered: [...(rest.offered ?? []), next.fact] }, { ...options, lang, fixedLang: true });
+    }
+    if (move) {
+      const answer: Answer = { ...turn.answer, outcome: 'social', sentences: [{ text: PHRASES[lang].open, facts: [] }], evidence: [], near: [], missing: [], options: [], confidence: 0 };
+      return { answer, memory: rest };
+    }
+    return this.lead(turn, lang, offered !== undefined && (memory.offered?.length ?? 0) > 1);
+  }
+
+  /** What Bit says before anyone asks: who it is, what this is about, and a way in. */
+  open(lang: Lang): Turn | undefined {
+    if (!this.base.opening) return undefined;
+    const say = PHRASES[lang];
+    const { answer, memory } = this.tell(this.base.opening, emptyMemory(), { lang, fixedLang: true });
+    const sentences = [{ text: say.intro, facts: [] }, ...answer.sentences.slice(1), ...(answer.lead ? [] : [{ text: say.first, facts: [] }])];
+    return { answer: { ...answer, sentences }, memory };
+  }
+
+  /** Tells the fact the person agreed to hear, going through the same reading as if they had asked for it. */
+  private tell(id: string, memory: Memory, options: AskOptions & { lang: Lang }): Turn {
+    const { lang } = options;
+    const index = this.index(lang);
+    const fact = index.factById.get(id)!;
+    const asked = fact.asks?.[lang]?.[0] ?? fact.asks?.[index.textLang]?.[0] ?? pick(fact.text, lang, index.textLang);
+    const turn = this.reply(asked, { ...memory, topics: [fact.topic] }, options);
+    const go = PHRASES[lang].go;
+    const sentences = [{ text: go[memory.shown.length % go.length]!, facts: [] }, ...this.compose([id], lang, index)];
+    const answer: Answer = { ...turn.answer, outcome: 'answer', sentences, evidence: [id], near: [], missing: [], options: [], asked: asked.replace(/\p{L}/u, (c) => c.toUpperCase()) };
+    return this.lead({ answer, memory: { ...memory, topics: [fact.topic], aspects: [fact.aspect], shown: [...new Set([...memory.shown, id])] } }, lang, false);
+  }
+
+  /** Chooses where the conversation goes next. The person only hears the invitation, never the plan. */
+  private lead({ answer, memory }: Turn, lang: Lang, quiet: boolean): Turn {
+    const { leads, route } = this.base;
+    const lost = answer.outcome === 'handoff' || answer.outcome === 'decline';
+    const over = answer.trace.policy || answer.expired || answer.near.length || !(answer.outcome === 'answer' || (lost && route));
+    if (!leads || quiet || over) return { answer, memory };
+    const next = this.next(lost ? undefined : (answer.evidence.at(-1) ?? ''), memory);
+    if (!next) return { answer, memory };
+    return { answer: { ...answer, lead: { text: pick(next.text, lang, next.text[lang] ? lang : 'en'), fact: next.fact } }, memory: { ...memory, lead: next.fact, offered: [...(memory.offered ?? []), next.fact] } };
+  }
+
+  /** The next stop: first the rest of the subject on the table, then, where the owner allows it, a new one. */
+  private next(last: string | undefined, memory: Memory): Lead | undefined {
+    const { leads = [], route } = this.base;
+    const facts = new Map(this.base.facts.map((f) => [f.id, f]));
+    const topicOf = (id: string) => facts.get(id)?.topic;
+    const day = this.today.toISOString().slice(0, 10);
+    const free = leads.filter((l) => !memory.offered?.includes(l.fact) && !memory.shown.includes(l.fact) && !((facts.get(l.fact)?.validUntil ?? day) < day));
+    const here = last === undefined ? undefined : topicOf(last);
+    const same = here && free.find((l) => !l.bridge && topicOf(l.fact) === here);
+    if (same || !route) return same || undefined;
+    const seen = new Set(memory.shown.map(topicOf));
+    const after = leads.findLastIndex((l) => topicOf(l.fact) === topicOf(last ?? memory.shown.at(-1) ?? ''));
+    const bridges = free.filter((l) => l.bridge && !seen.has(topicOf(l.fact)));
+    // After a good stretch of conversation, the useful next step is talking to the person behind the base.
+    const contact = memory.shown.length >= 12 ? bridges.find((l) => facts.get(l.fact)?.aspect === 'contato') : undefined;
+    return contact ?? bridges.find((l) => leads.indexOf(l) > after) ?? bridges[0];
+  }
+
+  private reply(question: string, memory: Memory, options: AskOptions): Turn {
     const text = question.trim().slice(0, 600);
     const steps: Trace['steps'] = [];
     let clock = now();
@@ -115,7 +185,6 @@ export class Bit {
       near: [],
       missing: [],
       options: [],
-      suggestions: this.suggest(index, lang, memory, [], undefined, text),
       trace: trace(),
       ...extra,
     });
@@ -160,9 +229,8 @@ export class Bit {
         answer: reply(rule.outcome, [{ text: pick(rule.say, lang, index.textLang), facts: [] }], {
           trace: tracing(decision, { policy: rule.id }),
           ...(rule.urgent ? { urgent: true } : {}),
-          suggestions: [],
         }),
-        memory: { ...emptyMemory(), topics: state.topics },
+        memory: { ...emptyMemory(), topics: state.topics, shown: state.shown, ...(state.offered ? { offered: state.offered } : {}) },
       };
     }
 
@@ -184,7 +252,7 @@ export class Bit {
     const clarify = decisions.length === 1 && decision.confidence >= threshold * 0.6 ? this.ambiguity(reading, decision, index) : [];
     if (clarify.length > 1) {
       return {
-        answer: reply('clarify', [plain(say.clarify)], { options: clarify, confidence: decision.confidence, trace: tracing(decision), suggestions: [] }),
+        answer: reply('clarify', [plain(say.clarify, { options: this.names(clarify, lang, index) })], { options: clarify, confidence: decision.confidence, trace: tracing(decision) }),
         memory: { ...state, pending: { question: asked, options: clarify } },
       };
     }
@@ -198,7 +266,6 @@ export class Bit {
         confidence: Math.min(...good.map((d) => d.confidence)),
         missing,
         trace: tracing(good[0]!),
-        suggestions: this.suggest(index, lang, state, selected, good[0]!.topic, text),
       });
       return { answer, memory: this.remember(state, good.map((d) => d.topic), reading.aspects, selected) };
     }
@@ -216,7 +283,6 @@ export class Bit {
           confidence: decision.confidence,
           missing: decision.missing,
           trace: tracing(decision),
-          suggestions: this.suggest(index, lang, state, facts, topic.id, text),
         }),
         memory: this.remember(state, [topic.id], reading.aspects, facts),
       };
@@ -251,8 +317,13 @@ export class Bit {
     return out;
   }
 
+  private names(ids: string[], lang: Lang, index: BaseIndex): string {
+    const list = ids.map((id) => pick(index.topicById.get(id)?.name ?? {}, lang, index.textLang));
+    return list.length > 1 ? `${list.slice(0, -1).join(', ')} ${PHRASES[lang].or} ${list.at(-1)}` : (list[0] ?? '');
+  }
+
   private remember(memory: Memory, topics: string[], aspects: Map<Aspect, number>, shown: string[]): Memory {
-    return { topics: [...new Set(topics)].slice(0, 2), aspects: [...aspects.keys()], shown: [...new Set([...memory.shown, ...shown])] };
+    return { topics: [...new Set(topics)].slice(0, 2), aspects: [...aspects.keys()], shown: [...new Set([...memory.shown, ...shown])], ...(memory.offered ? { offered: memory.offered } : {}) };
   }
 
   /** Two questions in one sentence are answered separately when each has its own subject. */
@@ -295,20 +366,6 @@ export class Bit {
     }
     const r = readQuestion(text, lang, index, emptyMemory());
     return pending.options.find((id) => r.topics.get(id)?.via === 'alias');
-  }
-
-  /** Follow-up questions the base can answer, starting with what was just discussed. */
-  private suggest(index: BaseIndex, lang: Lang, memory: Memory, used: string[], topic?: string, asked = ''): Answer['suggestions'] {
-    const seen = new Set([...memory.shown, ...used]);
-    const asksOf = (id: string) => index.factById.get(id)?.asks?.[lang]?.[0];
-    const near = index.facts.filter((f) => f.fact.topic === topic && !f.expired && !seen.has(f.fact.id)).flatMap((f) => (asksOf(f.fact.id) ? [{ text: asksOf(f.fact.id)!, fact: f.fact.id }] : []));
-    const starters = (this.base.starters?.[lang] ?? []).map((text) => ({ text }));
-    const same = (a: string, b: string) => fold(a).replace(/[^a-z0-9]/g, '') === fold(b).replace(/[^a-z0-9]/g, '');
-    const upper = (s: string) => s.replace(/\p{L}/u, (c) => c.toUpperCase());
-    return [...near.slice(0, 2), ...starters]
-      .filter((s, i, all) => !same(s.text, asked) && all.findIndex((o) => same(o.text, s.text)) === i)
-      .slice(0, 3)
-      .map((s) => ({ ...s, text: upper(s.text) }));
   }
 
   policy(id: string): Policy | undefined {

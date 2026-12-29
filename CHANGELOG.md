@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## 3.1.0 (29/12/2026)
+
+- O Bit conversa: abre o papo, termina a resposta com um convite para o próximo assunto e entende "sim", "conta mais" e "agora não", nas cinco línguas.
+- O caminho da conversa fica em `bases/conversa/leads.json` e não aparece na tela. Saiu a lista de perguntas sugeridas.
+- Cada passo continua preso a um fato da base, com a fonte ao lado. O convite não afirma nada e não pode trazer número.
+- A certeza da resposta foi para junto da fonte, e a conversa ficou só com as falas.
+- Em outro site, a janela abre direto como o assistente daquele site, sem a escolha de bases.
+- Base sobre o meu trabalho atualizada com o portfólio, agora com 105 fatos.
+- Contato por mensagem só pelo link do WhatsApp, guardado em um lugar só.
+- Repositório público: o link do código aparece na página.
+- A decisão de responder não mudou, e a medição ficou igual: 83,5% de decisões certas.
+
 ## 3.0.0 (29/12/2026)
 
 - Site novo: a pergunta e a fonte ficam lado a lado na primeira tela, em cinco línguas.

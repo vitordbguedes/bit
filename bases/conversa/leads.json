@@ -1,0 +1,424 @@
+{
+  "vitor": {
+    "opening": "perfil.resumo.atuacao",
+    "route": true,
+    "leads": [
+      {
+        "fact": "foco.acao.ia",
+        "bridge": true,
+        "text": {
+          "pt": "Quer ver como a IA entra no que ele constrói?",
+          "en": "Want to see how AI fits into what he builds?",
+          "es": "¿Quieres ver cómo entra la IA en lo que construye?",
+          "it": "Vuoi vedere come entra l'IA in quello che costruisce?",
+          "fr": "Vous voulez voir comment l'IA entre dans ce qu'il construit ?"
+        }
+      },
+      {
+        "fact": "comer-fora-ia.resumo.produto",
+        "bridge": true,
+        "text": {
+          "pt": "Tem um projeto que mostra bem isso, a mesa compartilhada. Te conto?",
+          "en": "There is a project that shows this well, A mesa compartilhada. Shall I tell you about it?",
+          "es": "Hay un proyecto que lo muestra bien, A mesa compartilhada. ¿Te cuento?",
+          "it": "C'è un progetto che lo mostra bene, A mesa compartilhada. Te lo racconto?",
+          "fr": "Un projet le montre bien, A mesa compartilhada. Je vous raconte ?"
+        }
+      },
+      {
+        "fact": "comer-fora-ia.acao.regras",
+        "text": {
+          "pt": "Sabe o que segura a parte delicada, a das alergias? Posso te contar.",
+          "en": "Do you know what handles the delicate part, the allergies? I can tell you.",
+          "es": "¿Sabes qué cuida la parte delicada, la de las alergias? Te lo puedo contar.",
+          "it": "Sai che cosa regge la parte delicata, quella delle allergie? Posso dirtelo.",
+          "fr": "Vous savez ce qui gère la partie délicate, les allergies ? Je peux vous le dire."
+        }
+      },
+      {
+        "fact": "contraprova.resumo.produto",
+        "bridge": true,
+        "text": {
+          "pt": "Se dados te interessam, vale conhecer a Contraprova. Quer que eu fale dela?",
+          "en": "If data interests you, Contraprova is worth knowing. Want to hear about it?",
+          "es": "Si te interesan los datos, vale la pena conocer Contraprova. ¿Te hablo de ella?",
+          "it": "Se ti interessano i dati, vale la pena conoscere Contraprova. Te ne parlo?",
+          "fr": "Si les données vous intéressent, Contraprova vaut le détour. Je vous en parle ?"
+        }
+      },
+      {
+        "fact": "contraprova.contexto.dados",
+        "text": {
+          "pt": "E os dados por trás dela, quer saber de onde vêm?",
+          "en": "And the data behind it, want to know where it comes from?",
+          "es": "¿Y quieres saber de dónde vienen los datos que usa?",
+          "it": "E i dati che usa, vuoi sapere da dove vengono?",
+          "fr": "Et les données derrière, vous voulez savoir d'où elles viennent ?"
+        }
+      },
+      {
+        "fact": "smart-fit.contexto.situacao",
+        "bridge": true,
+        "text": {
+          "pt": "Teve um momento bem tenso com a Smart Fit que ele ajudou a virar. Te conto como começou?",
+          "en": "There was a tense moment with Smart Fit that he helped turn around. Shall I tell you how it started?",
+          "es": "Hubo un momento tenso con Smart Fit que ayudó a dar vuelta. ¿Te cuento cómo empezó?",
+          "it": "C'è stato un momento teso con Smart Fit che ha aiutato a ribaltare. Ti racconto com'è iniziato?",
+          "fr": "Il y a eu un moment tendu avec Smart Fit qu'il a aidé à renverser. Je vous raconte le début ?"
+        }
+      },
+      {
+        "fact": "smart-fit.contexto.causa",
+        "text": {
+          "pt": "O curioso é o motivo das reclamações. Quer saber qual era?",
+          "en": "The curious part is why people were complaining. Want to know?",
+          "es": "Lo curioso es el motivo de las quejas. ¿Quieres saber cuál era?",
+          "it": "La cosa curiosa è il motivo delle lamentele. Vuoi sapere qual era?",
+          "fr": "Le plus curieux, c'est la raison des plaintes. Vous voulez la connaître ?"
+        }
+      },
+      {
+        "fact": "smart-fit.acao.primeira-proposta",
+        "text": {
+          "pt": "A primeira ideia dele não passou. Quer saber o que aconteceu?",
+          "en": "His first idea did not go through. Want to know what happened?",
+          "es": "Su primera idea no fue aprobada. ¿Quieres saber qué pasó?",
+          "it": "La sua prima idea non è passata. Vuoi sapere che cosa è successo?",
+          "fr": "Sa première idée n'est pas passée. Vous voulez savoir ce qui s'est passé ?"
+        }
+      },
+      {
+        "fact": "smart-fit.acao.quatro-frentes",
+        "text": {
+          "pt": "E a proposta que deu certo, quer ver qual foi?",
+          "en": "And the proposal that worked, want to see it?",
+          "es": "¿Y la propuesta que funcionó, quieres ver cuál fue?",
+          "it": "E la proposta che ha funzionato, vuoi vedere qual è stata?",
+          "fr": "Et la proposition qui a marché, vous voulez la voir ?"
+        }
+      },
+      {
+        "fact": "smart-fit.resultado.detracao",
+        "text": {
+          "pt": "Quer saber no que isso deu?",
+          "en": "Want to know how it turned out?",
+          "es": "¿Quieres saber en qué terminó?",
+          "it": "Vuoi sapere com'è andata a finire?",
+          "fr": "Vous voulez savoir ce que ça a donné ?"
+        }
+      },
+      {
+        "fact": "refresh-de-marca.contexto.queda",
+        "bridge": true,
+        "text": {
+          "pt": "Outro caso bom é o de uma marca que estava perdendo alcance. Te conto?",
+          "en": "Another good case is a brand that was losing reach. Shall I tell you?",
+          "es": "Otro buen caso es el de una marca que perdía alcance. ¿Te cuento?",
+          "it": "Un altro bel caso è quello di un marchio che perdeva copertura. Te lo racconto?",
+          "fr": "Un autre bon cas : une marque qui perdait de la portée. Je vous raconte ?"
+        }
+      },
+      {
+        "fact": "refresh-de-marca.contexto.causa",
+        "text": {
+          "pt": "Quer saber o que ele descobriu nos dados?",
+          "en": "Want to know what he found in the data?",
+          "es": "¿Quieres saber qué descubrió en los datos?",
+          "it": "Vuoi sapere che cosa ha scoperto nei dati?",
+          "fr": "Vous voulez savoir ce qu'il a découvert dans les données ?"
+        }
+      },
+      {
+        "fact": "refresh-de-marca.acao.expressao-visual",
+        "text": {
+          "pt": "E o que ele mudou, quer ver?",
+          "en": "And what he changed, want to see?",
+          "es": "¿Y qué cambió, quieres verlo?",
+          "it": "E che cosa ha cambiato, vuoi vederlo?",
+          "fr": "Et ce qu'il a changé, vous voulez le voir ?"
+        }
+      },
+      {
+        "fact": "refresh-de-marca.resultado.alcance",
+        "text": {
+          "pt": "Quer ver o que aconteceu com o alcance depois?",
+          "en": "Want to see what happened to the reach afterwards?",
+          "es": "¿Quieres ver qué pasó después con el alcance?",
+          "it": "Vuoi vedere che cosa è successo poi alla copertura?",
+          "fr": "Vous voulez voir ce qu'est devenue la portée ensuite ?"
+        }
+      },
+      {
+        "fact": "farol.papel.lideranca",
+        "bridge": true,
+        "text": {
+          "pt": "Ele também já criou uma agência com colegas de faculdade. Quer saber dessa história?",
+          "en": "He also started an agency with university classmates. Want to hear that story?",
+          "es": "También creó una agencia con compañeros de la universidad. ¿Quieres conocer esa historia?",
+          "it": "Ha anche creato un'agenzia con compagni di università. Vuoi conoscere questa storia?",
+          "fr": "Il a aussi créé une agence avec des camarades d'université. Vous voulez connaître cette histoire ?"
+        }
+      },
+      {
+        "fact": "farol.resultado.clientes",
+        "text": {
+          "pt": "Quer saber até onde ela chegou?",
+          "en": "Want to know how far it got?",
+          "es": "¿Quieres saber hasta dónde llegó?",
+          "it": "Vuoi sapere fin dove è arrivata?",
+          "fr": "Vous voulez savoir jusqu'où elle est allée ?"
+        }
+      },
+      {
+        "fact": "flights.resumo.produto",
+        "bridge": true,
+        "text": {
+          "pt": "Tem um projeto que nasceu de uma necessidade dele mesmo, o FlightS. Quer conhecer?",
+          "en": "One project came out of a need of his own, FlightS. Want to know it?",
+          "es": "Hay un proyecto que nació de una necesidad propia, FlightS. ¿Quieres conocerlo?",
+          "it": "Un progetto è nato da un suo bisogno, FlightS. Vuoi conoscerlo?",
+          "fr": "Un projet est né d'un besoin à lui, FlightS. Vous voulez le découvrir ?"
+        }
+      },
+      {
+        "fact": "flights.contexto.origem",
+        "text": {
+          "pt": "Quer saber como ele surgiu?",
+          "en": "Want to know how it came about?",
+          "es": "¿Quieres saber cómo surgió?",
+          "it": "Vuoi sapere com'è nato?",
+          "fr": "Vous voulez savoir comment il est né ?"
+        }
+      },
+      {
+        "fact": "metodo.resumo.habitos",
+        "bridge": true,
+        "text": {
+          "pt": "E o jeito dele de trabalhar, te interessa?",
+          "en": "And the way he works, does that interest you?",
+          "es": "¿Y su forma de trabajar, te interesa?",
+          "it": "E il suo modo di lavorare, ti interessa?",
+          "fr": "Et sa façon de travailler, ça vous intéresse ?"
+        }
+      },
+      {
+        "fact": "contato.contato.whatsapp",
+        "bridge": true,
+        "text": {
+          "pt": "Se quiser continuar esse papo com ele, te passo o WhatsApp. Quer?",
+          "en": "If you would like to carry on this chat with him, I can give you his WhatsApp. Want it?",
+          "es": "Si quieres seguir la charla con él, te paso su WhatsApp. ¿Lo quieres?",
+          "it": "Se vuoi continuare la chiacchierata con lui, ti do il suo WhatsApp. Lo vuoi?",
+          "fr": "Si vous voulez poursuivre avec lui, je peux vous donner son WhatsApp. Vous le voulez ?"
+        }
+      },
+      {
+        "fact": "contato.contato.email",
+        "text": {
+          "pt": "Prefere e-mail? Também tenho.",
+          "en": "Prefer email? I have that too.",
+          "es": "¿Prefieres el correo? También lo tengo.",
+          "it": "Preferisci l'e-mail? Ho anche quella.",
+          "fr": "Vous préférez l'e-mail ? Je l'ai aussi."
+        }
+      }
+    ]
+  },
+  "tamarim": {
+    "opening": "sobre.resumo.o-que-e",
+    "leads": [
+      {
+        "fact": "repasse.prazo.atraso-repasse",
+        "text": {
+          "pt": "E se atrasar, quer saber o que fazer?",
+          "en": "And if it is late, want to know what to do?"
+        }
+      },
+      {
+        "fact": "repasse.valor.antecipacao",
+        "text": {
+          "pt": "Se precisar do dinheiro antes, dá para antecipar. Quer que eu explique?",
+          "en": "If you need the money sooner, there is a way. Want me to explain?"
+        }
+      },
+      {
+        "fact": "taxas.valor.mensalidade",
+        "text": {
+          "pt": "Tem também a mensalidade. Quer saber quando ela é cobrada?",
+          "en": "There is also the monthly fee. Want to know when it is charged?"
+        }
+      },
+      {
+        "fact": "cancelamento.prazo.contestar",
+        "text": {
+          "pt": "Se não concordar com um cancelamento, você pode contestar. Quer saber como?",
+          "en": "If you disagree with a cancellation, you can dispute it. Want to know how?"
+        }
+      },
+      {
+        "fact": "cancelamento.limite.indice",
+        "text": {
+          "pt": "Quer saber quando os cancelamentos começam a pesar para a loja?",
+          "en": "Want to know when cancellations start to count against the store?"
+        }
+      },
+      {
+        "fact": "avaliacoes.prazo.responder",
+        "text": {
+          "pt": "Mas dá para responder o cliente. Quer saber até quando?",
+          "en": "You can reply to the customer, though. Want to know until when?"
+        }
+      },
+      {
+        "fact": "pausa.caminho.pausa-longa",
+        "text": {
+          "pt": "Precisa fechar por mais tempo que isso?",
+          "en": "Do you need to close for longer than that?"
+        }
+      },
+      {
+        "fact": "cardapio.prazo.foto",
+        "text": {
+          "pt": "Vai trocar foto também? Te conto como funciona a aprovação.",
+          "en": "Changing photos too? I can tell you how approval works."
+        }
+      }
+    ]
+  },
+  "casa-murici": {
+    "opening": "sobre.resumo.o-que-e",
+    "leads": [
+      {
+        "fact": "troca.prazo.reembolso",
+        "text": {
+          "pt": "Quer saber quando o dinheiro volta?",
+          "en": "Want to know when the money comes back?"
+        }
+      },
+      {
+        "fact": "troca.regra.embalagem",
+        "text": {
+          "pt": "E sobre a embalagem, ficou alguma dúvida? Te explico.",
+          "en": "Any doubt about the packaging? I can explain."
+        }
+      },
+      {
+        "fact": "entrega.valor.frete-gratis",
+        "text": {
+          "pt": "Quer ver se o seu frete sai de graça?",
+          "en": "Want to see whether your shipping is free?"
+        }
+      },
+      {
+        "fact": "entrega.caminho.rastreio",
+        "text": {
+          "pt": "Quer saber como acompanhar a entrega?",
+          "en": "Want to know how to track the delivery?"
+        }
+      },
+      {
+        "fact": "sofa-jucara.regra.sofa-material",
+        "text": {
+          "pt": "Quer saber do que ele é feito?",
+          "en": "Want to know what it is made of?"
+        }
+      },
+      {
+        "fact": "sofa-jucara.valor.sofa-preco",
+        "text": {
+          "pt": "Quer que eu te diga o preço?",
+          "en": "Shall I tell you the price?"
+        }
+      },
+      {
+        "fact": "mesa-caraiba.valor.mesa-preco",
+        "text": {
+          "pt": "Quer que eu te diga o preço?",
+          "en": "Shall I tell you the price?"
+        }
+      },
+      {
+        "fact": "estante-umburana.valor.estante-preco",
+        "text": {
+          "pt": "Quer que eu te diga o preço?",
+          "en": "Shall I tell you the price?"
+        }
+      },
+      {
+        "fact": "pagamento.regra.cartao",
+        "text": {
+          "pt": "Se preferir cartão, quer ver como fica?",
+          "en": "If you prefer a card, want to see how it works?"
+        }
+      },
+      {
+        "fact": "garantia.excecao.nao-cobre",
+        "text": {
+          "pt": "Quer saber o que fica de fora dela?",
+          "en": "Want to know what it leaves out?"
+        }
+      }
+    ]
+  },
+  "aroeira": {
+    "opening": "sobre.resumo.o-que-e",
+    "leads": [
+      {
+        "fact": "limite.caminho.aumento",
+        "text": {
+          "pt": "Está precisando de mais limite? Te mostro como pedir.",
+          "en": "Need a higher limit? I can show you how to ask."
+        }
+      },
+      {
+        "fact": "bloqueio.prazo.segunda-via",
+        "text": {
+          "pt": "Quer saber quando chega o cartão novo?",
+          "en": "Want to know when the new card arrives?"
+        }
+      },
+      {
+        "fact": "fatura.valor.parcelar",
+        "text": {
+          "pt": "Se o total apertar, dá para parcelar. Quer ver como?",
+          "en": "If the total is tight, you can pay in instalments. Want to see how?"
+        }
+      },
+      {
+        "fact": "fatura.valor.atraso-fatura",
+        "text": {
+          "pt": "Quer saber o que acontece se atrasar?",
+          "en": "Want to know what happens if it is late?"
+        }
+      },
+      {
+        "fact": "contestacao.prazo.analise",
+        "text": {
+          "pt": "Quer saber quanto tempo leva a análise?",
+          "en": "Want to know how long the review takes?"
+        }
+      },
+      {
+        "fact": "anuidade.regra.isencao",
+        "text": {
+          "pt": "Dá para não pagar nada. Quer saber como?",
+          "en": "You can avoid paying it. Want to know how?"
+        }
+      },
+      {
+        "fact": "pontos.valor.resgate",
+        "text": {
+          "pt": "Quer saber quanto eles valem?",
+          "en": "Want to know what they are worth?"
+        }
+      },
+      {
+        "fact": "virtual.regra.cvv",
+        "text": {
+          "pt": "Quer saber o que muda nele a cada compra?",
+          "en": "Want to know what changes on it after each purchase?"
+        }
+      }
+    ]
+  }
+}

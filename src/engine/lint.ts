@@ -26,6 +26,13 @@ export function lintBase(base: Base, today = new Date()): Finding[] {
     for (const id of t.overview ?? []) if (!facts.has(id)) error(t.id, `o resumo cita "${id}", que não existe`);
   }
 
+  if (base.opening && !facts.has(base.opening)) error(base.opening, 'a conversa abre com um fato que não existe');
+  for (const l of base.leads ?? []) {
+    if (!facts.has(l.fact)) error(l.fact, 'a conversa convida para um fato que não existe');
+    // An invitation is not a claim: a number in it would have no source beside it.
+    for (const [lang, text] of entries(l.text)) if (/\d/.test(text)) error(l.fact, `o convite em ${lang} traz um número`);
+  }
+
   const day = today.toISOString().slice(0, 10);
   const owner = new Map<string, string>();
   for (const f of base.facts) {

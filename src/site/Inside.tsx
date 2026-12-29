@@ -103,7 +103,7 @@ export function Inside({ turn, base, lang }: { turn: Asked | undefined; base: Ba
     <section className="inside" id="inside" data-plain={plain || undefined}>
       <header className="wide">
         <h2>{copy.title}</h2>
-        <p className="lead">{put(copy.lead, { q: turn?.question ?? '' })}</p>
+        <p className="lead">{put(copy.lead, { q: turn?.read ?? '' })}</p>
       </header>
       <div className="walk">
         <div className="stage" ref={stage} role="img" aria-label={copy.scene} data-ready={ready || undefined} />

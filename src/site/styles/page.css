@@ -154,7 +154,8 @@ footer .wide { display: grid; grid-template-columns: auto 1.6fr 1fr; gap: 1.2rem
 @media (max-width: 860px) {
   .wide, .top, .claimline, .opening .bit { width: calc(100% - 2rem); }
   .problem .wide, .desk, .compare, .limits .wide, .next .wide, .sheet .wide, footer .wide { grid-template-columns: minmax(0, 1fr); }
-  .top { padding: .8rem 0; }
+  .top { padding: .8rem 0; gap: .75rem; font-size: 1rem; }
+  .top .tools { gap: .75rem; }
   .claimline { margin-top: .4rem; }
   .claimline > div { display: block; }
   .claimline > div > p:first-child { font-size: 1.0625rem; }

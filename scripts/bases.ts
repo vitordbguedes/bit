@@ -93,13 +93,14 @@ function vitor(): Base {
     channels: [
       { kind: 'email', label: same('vitordbguedes@gmail.com'), href: 'mailto:vitordbguedes@gmail.com' },
       { kind: 'linkedin', label: same('linkedin.com/in/vitormbguedes'), href: 'https://www.linkedin.com/in/vitormbguedes' },
-      { kind: 'whatsapp', label: same('+55 71 98193-7734'), href: 'https://wa.me/5571981937734' },
+      { kind: 'whatsapp', label: same('WhatsApp'), href: read<{ whatsapp: string }>('bases/vitor/contato.json').whatsapp },
     ],
     starters: reading.starters,
   };
 }
 
-const bases = [vitor(), ...readdirSync(join(ROOT, 'bases')).filter((f) => f.endsWith('.json')).sort().map((f) => read<Base>(`bases/${f}`))];
+const talk = read<Record<string, Pick<Base, 'leads' | 'route' | 'opening'>>>('bases/conversa/leads.json');
+const bases = [vitor(), ...readdirSync(join(ROOT, 'bases')).filter((f) => f.endsWith('.json')).sort().map((f) => read<Base>(`bases/${f}`))].map((b): Base => ({ ...b, ...talk[b.id] }));
 mkdirSync(OUT, { recursive: true });
 let errors = 0;
 for (const base of bases) {

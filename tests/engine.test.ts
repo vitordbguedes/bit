@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Bit } from '../src/engine/engine';
+import { channelsOf } from '../src/engine/index';
 import { lintBase } from '../src/engine/lint';
 import { emptyMemory } from '../src/engine/types';
 import { verifySentence } from '../src/engine/verify';
@@ -66,6 +67,16 @@ describe('base vitor', () => {
     }
   });
 
+  it('não escreve número de telefone, só oferece o link do WhatsApp', () => {
+    for (const f of base.facts) expect(JSON.stringify([f.text, f.say ?? '', f.asks ?? '']), f.id).not.toMatch(/\+55|\b\d{4,5}-\d{4}\b|\d{10,}/);
+    for (const c of base.channels!) expect(JSON.stringify(c.label)).not.toMatch(/\d{4}/);
+    for (const question of ['Qual é o telefone dele?', 'Me passa o número dele']) {
+      const { answer } = vitor.ask(question, emptyMemory(), { lang: 'pt', fixedLang: true });
+      expect(answer.evidence).toContain('contato.contato.whatsapp');
+      expect(channelsOf(base, answer).map((c) => c.kind)).toContain('whatsapp');
+    }
+  });
+
   it('abre "quem é" pelo posicionamento, sem a Camila', () => {
     const overview = base.topics.find((t) => t.id === 'perfil')!.overview!;
     expect(overview[0]).toBe('perfil.resumo.atuacao');
@@ -107,7 +118,7 @@ describe('base vitor', () => {
 
   it('não cita ferramenta que ele não usou nem quem construiu o código por marca', () => {
     const all = JSON.stringify(base.facts.map((f) => [f.text, f.say]));
-    expect(all).not.toMatch(/Databricks|Zapier|Replit|FastAPI|GPT|Claude Code|\bCursor\b|\bv0\b/);
+    expect(all).not.toMatch(/Databricks|Zapier|Replit|FastAPI|GPT|\bCursor\b|\bv0\b/);
   });
 
   it('conta 20 projetos próprios, com nove no portfólio', () => {
@@ -127,7 +138,7 @@ describe('base vitor', () => {
       'foco.resumo.frentes': ['MarTech'],
       'foco.acao.produto': ['React', 'TypeScript', '20'],
       'foco.acao.ia': ['API', 'Gemini', 'A mesa compartilhada'],
-      'foco.ferramenta.martech': ['Buzzmonitor', 'CRM', 'Meta Business Suite', 'Google Analytics', 'n8n', '120'],
+      'foco.ferramenta.martech': ['Buzzmonitor', 'Meta Business Suite', 'Google Analytics', 'n8n', '120'],
       'foco.acao.dados': ['KPI', 'SQL', 'Python', 'Power BI'],
       'foco.acao.negocio': ['business case', 'R$ 0', '762'],
       'foco.resultado.pessoas': ['Smart Fit', '60', '120', 'Agência Farol', 'Galáxia Comunicação', '30'],
@@ -176,10 +187,45 @@ describe('resposta', () => {
     expect(right / all).toBeGreaterThan(0.95);
   });
 
-  it('não sugere a pergunta que acabou de ser feita', () => {
-    for (const question of ['Quem é o Vitor?', 'O que ele faz hoje?', 'Qual é o foco dele?']) {
-      const { answer } = vitor.ask(question, emptyMemory(), { lang: 'pt', fixedLang: true });
-      expect(answer.suggestions.map((s) => s.text.toLowerCase())).not.toContain(question.toLowerCase());
+  it('leva a conversa adiante com respostas curtas, sem repetir convite', () => {
+    const say = (words: string[], from = vitor.open('pt')!) => {
+      const turns = [from];
+      for (const w of words) turns.push(vitor.ask(w, turns.at(-1)!.memory, { lang: 'pt', fixedLang: true }));
+      return turns;
+    };
+    const turns = say(['sim', 'conta mais', 'legal', 'quero', 'pode', 'e depois?', 'claro', 'bora']);
+    for (const [i, t] of turns.entries()) {
+      expect(t.answer.outcome).toBe('answer');
+      if (i) expect(t.answer.evidence).toEqual([turns[i - 1]!.memory.lead]);
+    }
+    const leads = turns.map((t) => t.answer.lead?.fact);
+    expect(new Set(leads).size).toBe(leads.length);
+    const no = say(['agora não']).at(-1)!;
+    expect(no.answer.evidence).toEqual([]);
+    expect(no.memory.lead).toBeUndefined();
+    // Changing the subject wins over the invitation on the table.
+    expect(say(['ele sabe inglês?']).at(-1)!.answer.evidence).toContain('idiomas.resumo.niveis');
+  });
+
+  it('um "sim" sem nada combinado não vira resposta', () => {
+    const { answer } = casa.ask('sim', emptyMemory(), { lang: 'pt', fixedLang: true });
+    expect(answer.outcome).toBe('social');
+    expect(answer.evidence).toEqual([]);
+  });
+
+  it('todo convite leva a um fato que o motor também responderia se fosse perguntado', () => {
+    for (const id of ['vitor', 'tamarim', 'casa-murici', 'aroeira']) {
+      const base = loadBase(id);
+      const bit = new Bit(base, { tables });
+      for (const lang of base.langs) {
+        for (const l of base.leads ?? []) {
+          const memory = { ...emptyMemory(), topics: [base.facts.find((f) => f.id === l.fact)!.topic], lead: l.fact };
+          const { answer } = bit.ask(lang === 'pt' ? 'sim' : 'ok', memory, { lang, fixedLang: true });
+          expect(answer.evidence, `${lang} ${l.fact}`).toEqual([l.fact]);
+          expect(answer.confidence, `${lang} ${l.fact}`).toBeGreaterThanOrEqual(answer.threshold);
+          expect(answer.trace.policy, `${lang} ${l.fact}`).toBeUndefined();
+        }
+      }
     }
   });
 

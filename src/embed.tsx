@@ -46,7 +46,7 @@ function Panel({ lang }: { lang: Lang }) {
           {copy.close}
         </button>
       </header>
-      <Product bit={bit} lang={lang} />
+      <Product bit={bit} lang={lang} single />
     </div>
   );
 }

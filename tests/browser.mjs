@@ -47,10 +47,10 @@ const ask = async (page, q) => {
 };
 const wide = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-await check('abre com um exemplo respondido e o campo de pergunta na primeira tela', {}, async (page) => {
+await check('o Bit abre a conversa com a fonte ao lado e o campo de pergunta na primeira tela', {}, async (page) => {
   await page.goto(site);
   await page.locator('.passage[data-active] mark').waitFor();
-  assert.match(await page.locator('.said').innerText(), /60 pontos percentuais/);
+  assert.match(await page.locator('.said').innerText(), /Eu sou o Bit/);
   const field = await page.locator('.ask').boundingBox();
   assert.ok(field.y + field.height <= 900, `campo termina em ${field.y + field.height}`);
   assert.ok((await page.locator('.thread path').getAttribute('d')).length > 10, 'linha entre frase e trecho');
@@ -66,6 +66,17 @@ await check('responde, marca a fonte e diz quando não sabe', {}, async (page) =
   await ask(page, 'Qual a capital da França?');
   await page.locator('.turn').nth(2).waitFor();
   assert.equal(await page.locator('.passage[data-kind="cited"]').count(), 0);
+});
+await check('a conversa segue só com "sim", sem lista de caminhos na tela', {}, async (page) => {
+  await page.goto(site);
+  await page.waitForLoadState('networkidle');
+  await ask(page, 'sim');
+  await page.locator('.turn').nth(1).waitFor();
+  assert.equal(await page.locator('.passage[data-active] mark').count(), 1);
+  await page.locator('.lead[role="button"]').click();
+  await page.locator('.turn').nth(2).waitFor();
+  assert.ok((await page.locator('.passage[data-active] mark').count()) > 0);
+  assert.equal(await page.locator('.talk button').count(), 1, 'só o botão de enviar');
 });
 await check('troca de base e lê um texto colado', {}, async (page) => {
   await page.goto(site);

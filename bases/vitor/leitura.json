@@ -1366,12 +1366,6 @@
       }
     },
     "perfil.papel.construcao": {
-      "say": {
-        "en": "In the AI projects, the business rule, the product decision and the validation are Vitor's. The code is built with AI agents.",
-        "es": "En los proyectos de IA, la regla de negocio, la decisión de producto y la validación son de Vitor. El código se construye con agentes de IA.",
-        "it": "Nei progetti di IA, la regola di business, la decisione di prodotto e la validazione sono di Vitor. Il codice è costruito con agenti di IA.",
-        "fr": "Dans les projets d'IA, la règle métier, la décision produit et la validation sont de Vitor. Le code est construit avec des agents d'IA."
-      },
       "asks": {
         "pt": [
           "ele é programador?",
@@ -1472,6 +1466,13 @@
           "quelles sont ses plus grandes réussites ?",
           "qu'a-t-il accompli ?"
         ]
+      },
+      "say": {
+        "pt": "Três resultados resumem o trabalho de Vitor: 60 pontos percentuais a menos de detração na Smart Fit, alcance mensal de 3,1 mil para 9,7 mil contas em uma conta que ele atende e TCC com nota 10 e distinção.",
+        "en": "Three results sum up Vitor's work: a 60 percentage point drop in detraction at Smart Fit, monthly reach from 3.1K to 9.7K accounts on an account he handles, and a capstone project graded 10 with distinction.",
+        "es": "Tres resultados resumen el trabajo de Vitor: 60 puntos porcentuales menos de detracción en Smart Fit, alcance mensual de 3,1 mil a 9,7 mil cuentas en una cuenta que atiende y un trabajo final con nota 10 y distinción.",
+        "it": "Tre risultati riassumono il lavoro di Vitor: 60 punti percentuali in meno di detrazione in Smart Fit, copertura mensile da 3,1 mila a 9,7 mila account per un cliente che segue e una tesi con voto 10 e distinzione.",
+        "fr": "Trois résultats résument le travail de Vitor : 60 points de pourcentage de détraction en moins chez Smart Fit, une couverture mensuelle de 3,1 k à 9,7 k comptes sur un compte qu'il suit et un mémoire noté 10 avec distinction."
       }
     },
     "perfil.contexto.interesses": {
@@ -1646,6 +1647,9 @@
           "quelle est son expérience avec l'IA ?",
           "quels modèles de langage utilise-t-il ?"
         ]
+      },
+      "say": {
+        "pt": "Nos produtos com IA, Vitor usa LLMs via API (Claude ou Gemini). A regra fica em código e a linguagem fica com o modelo. No projeto A mesa compartilhada, por exemplo, alergia e restrição não dependem do modelo."
       }
     },
     "foco.ferramenta.martech": {
@@ -3205,20 +3209,30 @@
       "asks": {
         "pt": [
           "do que se trata o Prisma?",
-          "era a primeira edição do prêmio?"
+          "era a primeira edição do prêmio?",
+          "quando foi o Prêmio Prisma?",
+          "em que ano ele fez o Prêmio Prisma?",
+          "quanto tempo ele trabalhou no Prisma?",
+          "em que meses foi o Prisma?"
         ],
         "en": [
           "what is the Prisma Award?",
-          "was it the first edition?"
+          "was it the first edition?",
+          "when was Prêmio Prisma?",
+          "what year was the Prisma award?",
+          "how long did he work on Prisma?"
         ],
         "es": [
-          "¿qué es el Premio Prisma?"
+          "¿qué es el Premio Prisma?",
+          "¿cuándo fue Prêmio Prisma?"
         ],
         "it": [
-          "che cos'è il Premio Prisma?"
+          "che cos'è il Premio Prisma?",
+          "quando si è svolto il Prêmio Prisma?"
         ],
         "fr": [
-          "qu'est-ce que le Prix Prisma ?"
+          "qu'est-ce que le Prix Prisma ?",
+          "quand a eu lieu le Prêmio Prisma ?"
         ]
       }
     },
@@ -3645,7 +3659,13 @@
           "ele sabe liderar pessoas?",
           "ele já foi líder?",
           "ele já fundou alguma coisa?",
-          "ele já teve um negócio próprio?"
+          "ele já teve um negócio próprio?",
+          "quando a Farol começou?",
+          "a Farol ainda existe?",
+          "quanto tempo durou a Farol?",
+          "até quando ele ficou na Farol?",
+          "de quando a quando foi a Agência Farol?",
+          "a Farol ainda funciona?"
         ],
         "en": [
           "what is Farol?",
@@ -3653,23 +3673,33 @@
           "has he founded anything?",
           "does he have leadership experience?",
           "did he found an agency?",
-          "can he lead people?"
+          "can he lead people?",
+          "when did Farol start?",
+          "is Farol still running?",
+          "how long did Farol last?",
+          "when did Farol close?"
         ],
         "es": [
           "¿qué es la Agencia Farol?",
           "¿ha liderado equipos?",
-          "¿ha emprendido?"
+          "¿ha emprendido?",
+          "¿cuándo empezó Farol?",
+          "¿Farol sigue activa?"
         ],
         "it": [
           "che cos'è l'Agenzia Farol?",
           "ha guidato un team?",
-          "ha fondato qualcosa?"
+          "ha fondato qualcosa?",
+          "quando è iniziata Farol?",
+          "Farol è ancora attiva?"
         ],
         "fr": [
           "qu'est-ce que l'Agence Farol ?",
           "a-t-il dirigé une équipe ?",
           "a-t-il entrepris ?",
-          "a-t-il fondé quelque chose ?"
+          "a-t-il fondé quelque chose ?",
+          "quand Farol a-t-elle commencé ?",
+          "l'agence Farol existe-t-elle encore ?"
         ]
       }
     },
@@ -4681,59 +4711,6 @@
         "fr": [
           "quel est son LinkedIn ?",
           "a-t-il GitHub ?"
-        ]
-      }
-    },
-    "farol.periodo.duracao": {
-      "asks": {
-        "pt": [
-          "quando a Farol começou?",
-          "a Farol ainda existe?",
-          "quanto tempo durou a Farol?",
-          "até quando ele ficou na Farol?",
-          "de quando a quando foi a Agência Farol?"
-        ],
-        "en": [
-          "when did Farol start?",
-          "is Farol still running?",
-          "how long did Farol last?",
-          "when did Farol close?"
-        ],
-        "es": [
-          "¿cuándo empezó Farol?",
-          "¿Farol sigue activa?"
-        ],
-        "it": [
-          "quando è iniziata Farol?",
-          "Farol è ancora attiva?"
-        ],
-        "fr": [
-          "quand Farol a-t-elle commencé ?",
-          "l'agence Farol existe-t-elle encore ?"
-        ]
-      }
-    },
-    "premio-prisma.periodo.edicao": {
-      "asks": {
-        "pt": [
-          "quando foi o Prêmio Prisma?",
-          "em que ano ele fez o Prêmio Prisma?",
-          "quanto tempo ele trabalhou no Prisma?",
-          "em que meses foi o Prisma?"
-        ],
-        "en": [
-          "when was Prêmio Prisma?",
-          "what year was the Prisma award?",
-          "how long did he work on Prisma?"
-        ],
-        "es": [
-          "¿cuándo fue Prêmio Prisma?"
-        ],
-        "it": [
-          "quando si è svolto il Prêmio Prisma?"
-        ],
-        "fr": [
-          "quand a eu lieu le Prêmio Prisma ?"
         ]
       }
     }

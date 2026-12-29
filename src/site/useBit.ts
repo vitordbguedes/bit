@@ -10,7 +10,10 @@ export const VISITOR = 'visitante';
 
 export interface Asked {
   id: number;
+  /** What the person wrote. Empty when Bit speaks first. */
   question: string;
+  /** The question the engine worked on, which a plain "yes" does not show. */
+  read: string;
   answer: Answer;
 }
 
@@ -27,13 +30,6 @@ export interface BitState {
   /** The person replaced the sample with a text of their own. */
   ownText: boolean;
 }
-
-/** The example each base opens with, so that nobody meets an empty panel. */
-const opening = (base: Base, lang: Lang, ownText: boolean): string | undefined => {
-  if (base.kind === 'visitante') return ownText ? undefined : COPY[lang].sampleQuestions[0];
-  const list = base.starters?.[lang] ?? base.starters?.en;
-  return base.id === 'vitor' ? list?.[1] : list?.[0];
-};
 
 export function useBit(root: string, lang: Lang): BitState {
   const [cards, setCards] = useState<BaseCard[]>([]);
@@ -52,14 +48,13 @@ export function useBit(root: string, lang: Lang): BitState {
     const turn = bit.ask(question, memory.current, { lang: l, fixedLang: true });
     memory.current = turn.memory;
     count.current += 1;
-    return { id: count.current, question, answer: turn.answer };
+    return { id: count.current, question, read: turn.answer.asked ?? question, answer: turn.answer };
   }, []);
 
   useEffect(() => {
     let live = true;
     const start = (next: Base, tables: Partial<Record<Lang, VectorTable>>, fresh: boolean) => {
       engine.current = new Bit(next, { tables });
-      const first = opening(next, lang, pasted !== undefined);
       if (fresh) {
         setBase(next);
         asked.current = false;
@@ -67,7 +62,12 @@ export function useBit(root: string, lang: Lang): BitState {
       // Once the word tables arrive the opening example is worked out again; what the person asked stays as it was.
       if (asked.current) return;
       memory.current = emptyMemory();
-      setTurns(first ? [answerWith(engine.current, first, lang)] : []);
+      const hello = engine.current.open(lang);
+      if (hello) {
+        memory.current = hello.memory;
+        count.current += 1;
+        setTurns([{ id: count.current, question: '', read: hello.answer.asked ?? '', answer: hello.answer }]);
+      } else setTurns(pasted === undefined ? [answerWith(engine.current, COPY[lang].sampleQuestions[0]!, lang)] : []);
     };
     (async () => {
       try {

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
-import { pick } from '../engine/index';
+import { channelsOf, pick } from '../engine/index';
 import type { Answer, Base, Fact, Lang } from '../engine/types';
 import { COPY, percent, put } from './copy';
 import type { Asked, BitState } from './useBit';
@@ -8,12 +8,14 @@ import { VISITOR } from './useBit';
 interface Props {
   bit: BitState;
   lang: Lang;
+  /** On another site Bit is that site's assistant, so there is no choice of base. */
+  single?: boolean;
 }
 
 const capital = (s: string) => s.replace(/\p{L}/u, (c) => c.toUpperCase());
 
 /** The product: the question on one side, the source on the other, and a line between the sentence and its proof. */
-export function Product({ bit, lang }: Props) {
+export function Product({ bit, lang, single }: Props) {
   const copy = COPY[lang];
   const last = bit.turns.at(-1);
   const [focus, setFocus] = useState<{ turn: number; sentence: number }>();
@@ -37,20 +39,22 @@ export function Product({ bit, lang }: Props) {
 
   return (
     <section className="product" ref={panel} aria-label="Bit">
-      <div className="bases" role="group" aria-label={copy.bases}>
-        {bit.cards.map((c) => (
-          <button key={c.id} type="button" aria-pressed={bit.baseId === c.id} onClick={() => choose(c.id)}>
-            {c.kind === 'real' ? 'Vitor Guedes' : pick(c.name, lang, 'pt')}
-            <small>{c.kind === 'real' ? copy.real : copy.fictional}</small>
-          </button>
-        ))}
-        {bit.cards.length > 0 && (
-          <button type="button" aria-pressed={isVisitor} onClick={() => choose(VISITOR)}>
-            {copy.yourText}
-            <small>{copy.visitor.split(',')[1] ?? copy.visitor}</small>
-          </button>
-        )}
-      </div>
+      {!single && (
+        <div className="bases" role="group" aria-label={copy.bases}>
+          {bit.cards.map((c) => (
+            <button key={c.id} type="button" aria-pressed={bit.baseId === c.id} onClick={() => choose(c.id)}>
+              {c.kind === 'real' ? 'Vitor Guedes' : pick(c.name, lang, 'pt')}
+              <small>{c.kind === 'real' ? copy.real : copy.fictional}</small>
+            </button>
+          ))}
+          {bit.cards.length > 0 && (
+            <button type="button" aria-pressed={isVisitor} onClick={() => choose(VISITOR)}>
+              {copy.yourText}
+              <small>{copy.visitor.split(',')[1] ?? copy.visitor}</small>
+            </button>
+          )}
+        </div>
+      )}
       {bit.failed ? (
         <div className="failed" role="alert">
           <p>{copy.loadError}</p>
@@ -89,13 +93,15 @@ function Conversation({ bit, lang, active, onFocus, onAsk }: ConversationProps) 
   const [draft, setDraft] = useState('');
   const log = useRef<HTMLDivElement>(null);
   const last = bit.turns.at(-1);
-  const ideas = bit.baseId === VISITOR && !bit.ownText ? copy.sampleQuestions.filter((q) => q !== last?.question) : (last?.answer.suggestions.map((s) => s.text) ?? []);
-
   useEffect(() => {
     const box = log.current;
     const turn = box?.lastElementChild as HTMLElement | null;
     if (box && turn) box.scrollTop = turn.offsetTop - box.offsetTop - 16;
   }, [last?.id]);
+
+  // One example, in the empty field, until the person writes something.
+  const starter = bit.baseId === VISITOR ? (bit.ownText ? undefined : copy.sampleQuestions[1]) : (bit.base?.starters?.[lang] ?? bit.base?.starters?.en)?.[0];
+  const hint = starter && bit.turns.length < 2 && !last?.answer.lead ? put(copy.example, { q: starter }) : copy.placeholder;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -109,19 +115,10 @@ function Conversation({ bit, lang, active, onFocus, onAsk }: ConversationProps) 
       <div className="log" ref={log} role="log" aria-label={copy.conversation} aria-live="polite" tabIndex={0}>
         {!bit.base && <p className="waiting">{copy.loading}</p>}
         {bit.base && !last && bit.ownText && <p className="waiting">{put(copy.pasteReady, { n: bit.base.facts.length })}</p>}
-        {bit.base && bit.turns.map((t) => <TurnView key={t.id} turn={t} base={bit.base!} lang={lang} active={active?.turn === t.id ? active.sentence : -1} onFocus={(sentence) => onFocus({ turn: t.id, sentence })} onAsk={onAsk} />)}
+        {bit.base && bit.turns.map((t) => <TurnView key={t.id} turn={t} base={bit.base!} lang={lang} active={active?.turn === t.id ? active.sentence : -1} onFocus={(sentence) => onFocus({ turn: t.id, sentence })} {...(t === last ? { onYes: () => onAsk(copy.yes) } : {})} />)}
       </div>
-      {ideas.length > 0 && (
-        <div className="more" role="group" aria-label={copy.suggestions}>
-          {ideas.map((text) => (
-            <button key={text} type="button" onClick={() => onAsk(text)}>
-              {text}
-            </button>
-          ))}
-        </div>
-      )}
       <form className="ask" onSubmit={submit}>
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={copy.placeholder} aria-label={copy.placeholder} maxLength={600} autoComplete="off" enterKeyHint="send" />
+        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={hint} aria-label={copy.placeholder} maxLength={600} autoComplete="off" enterKeyHint="send" />
         <button type="submit" className="solid" disabled={!bit.base}>
           {copy.send}
         </button>
@@ -136,16 +133,15 @@ interface TurnProps {
   lang: Lang;
   active: number;
   onFocus: (sentence: number) => void;
-  onAsk: (question: string) => void;
+  /** Only the latest invitation can still be accepted. */
+  onYes?: () => void;
 }
 
-function TurnView({ turn, base, lang, active, onFocus, onAsk }: TurnProps) {
-  const copy = COPY[lang];
+function TurnView({ turn, base, lang, active, onFocus, onYes }: TurnProps) {
   const { answer } = turn;
-  const judged = !answer.trace.policy && answer.outcome !== 'social' && answer.outcome !== 'clarify';
   return (
     <article className="turn" data-outcome={answer.outcome}>
-      <h3>{capital(turn.question)}</h3>
+      {turn.question && <h3>{capital(turn.question)}</h3>}
       <p className="said">
         {answer.sentences.map((s, i) =>
           s.facts.length ? (
@@ -159,37 +155,24 @@ function TurnView({ turn, base, lang, active, onFocus, onAsk }: TurnProps) {
             <span key={i}>{s.text} </span>
           ),
         )}
+        {answer.lead &&
+          (onYes ? (
+            <span role="button" tabIndex={0} className="lead" onClick={onYes} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onYes())}>
+              {answer.lead.text}
+            </span>
+          ) : (
+            <span className="lead">{answer.lead.text}</span>
+          ))}
       </p>
-      {answer.options.length > 0 && (
-        <div className="options">
-          {answer.options.map((id) => {
-            const name = pick(base.topics.find((t) => t.id === id)?.name ?? {}, lang, 'pt');
-            return (
-              <button key={id} type="button" onClick={() => onAsk(name)}>
-                {name}
-              </button>
-            );
-          })}
-        </div>
-      )}
-      {answer.outcome === 'handoff' && base.channels && base.kind === 'real' && (
+      {channelsOf(base, answer).length > 0 && (
         <p className="channels">
-          {base.channels.map((c) => (
+          {channelsOf(base, answer).map((c) => (
             <a key={c.kind} href={c.href} target="_blank" rel="noreferrer">
               {pick(c.label, lang, 'pt')}
             </a>
           ))}
         </p>
       )}
-      <div className="verdict">
-        <strong>{copy.outcome[answer.outcome]}</strong>
-        {judged && (
-          <>
-            <span className="gauge" aria-hidden="true" style={{ '--sure': answer.confidence, '--least': answer.threshold } as React.CSSProperties} />
-            <span>{put(copy.sure, { c: percent(answer.confidence, lang, 0), t: percent(answer.threshold, lang, 0) })}</span>
-          </>
-        )}
-      </div>
     </article>
   );
 }
@@ -224,6 +207,7 @@ function Paper({ base, answer, active, lang, onPick, onEdit }: PaperProps) {
   const whole = base.kind === 'visitante';
   const topics = whole ? base.topics.map((t) => t.id) : wanted;
   const document = pick(base.document ?? base.name, lang, textLang);
+  const judged = answer && !answer.trace.policy && answer.outcome !== 'social' && answer.outcome !== 'clarify';
   const line = cited.length ? copy.sourceOf : near.length ? copy.nearest : rule ? copy.rule : copy.nothing;
 
   return (
@@ -233,6 +217,13 @@ function Paper({ base, answer, active, lang, onPick, onEdit }: PaperProps) {
         <p className="why" lang={lang}>
           {line}
         </p>
+        {judged && (
+          <div className="verdict" lang={lang} data-sure={cited.length > 0 || undefined}>
+            <strong>{copy.outcome[answer.outcome]}</strong>
+            <span className="gauge" aria-hidden="true" style={{ '--sure': answer.confidence, '--least': answer.threshold } as React.CSSProperties} />
+            <span>{put(copy.sure, { c: percent(answer.confidence, lang, 0), t: percent(answer.threshold, lang, 0) })}</span>
+          </div>
+        )}
         {onEdit && (
           <button type="button" className="plain" onClick={onEdit}>
             {copy.pasteEdit}

@@ -75,6 +75,14 @@ export interface Policy {
   reason: Localized;
 }
 
+/** An invitation to one more fact, said at the end of a reply the way a person would. */
+export interface Lead {
+  fact: string;
+  text: Localized;
+  /** Opens a new subject. The others only make sense while their subject is on the table. */
+  bridge?: boolean;
+}
+
 export interface Channel {
   kind: 'email' | 'phone' | 'whatsapp' | 'linkedin' | 'chat' | 'app';
   label: Localized;
@@ -102,6 +110,12 @@ export interface Base {
   policies?: Policy[];
   channels?: Channel[];
   starters?: LocalizedList;
+  /** Where the conversation may go next, in the owner's order. It never shows up as a menu. */
+  leads?: Lead[];
+  /** The fact Bit opens the conversation with. */
+  opening?: string;
+  /** The leads may move on to another subject once the current one is told. */
+  route?: boolean;
 }
 
 export type Outcome = 'answer' | 'partial' | 'clarify' | 'handoff' | 'decline' | 'social';
@@ -159,7 +173,10 @@ export interface Answer {
   missing: string[];
   /** Topics to choose from when the question is ambiguous. */
   options: string[];
-  suggestions: { text: string; fact?: string }[];
+  /** How the reply hands the turn back. Not evidence, and never a claim. */
+  lead?: { text: string; fact: string };
+  /** The question this reply answers, when the person only said "yes" or "go on". */
+  asked?: string;
   urgent?: boolean;
   /** Set when the only record on the subject is past its date. */
   expired?: { fact: string; date: string };
@@ -173,6 +190,10 @@ export interface Memory {
   shown: string[];
   /** Set after a "which one do you mean?" so a one-word reply can be resolved. */
   pending?: { question: string; options: string[] };
+  /** The fact Bit just offered to tell. */
+  lead?: string;
+  /** Everything already offered, so that no invitation comes twice. */
+  offered?: string[];
 }
 
 export const emptyMemory = (): Memory => ({ topics: [], aspects: [], shown: [] });

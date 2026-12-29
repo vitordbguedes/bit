@@ -8,7 +8,7 @@ import type { Work } from './Line';
 export function workOf(turn: Asked, base: Base, lang: Lang): Work {
   const { answer } = turn;
   const terms = new Map(answer.trace.terms.map((t) => [t.start, t.weight]));
-  const words = [...turn.question.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)].map((m) => ({ text: m[0], weight: terms.get(m.index) ?? 0 }));
+  const words = [...turn.read.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)].map((m) => ({ text: m[0], weight: terms.get(m.index) ?? 0 }));
   const text = (id: string) => {
     const f = base.facts.find((x) => x.id === id);
     return f ? pick(f.text, lang, base.langs[0] ?? 'pt') : '';
@@ -26,7 +26,7 @@ export function workOf(turn: Asked, base: Base, lang: Lang): Work {
     passes,
     // Without an answer, what leaves the line is the note for the person who takes over.
     sheet: !passes
-      ? { title: COPY[lang].outcome[answer.outcome], passages: [turn.question, ...answer.sentences.map((s) => s.text)].map((t) => ({ text: t, cited: false })) }
+      ? { title: COPY[lang].outcome[answer.outcome], passages: [turn.read, ...answer.sentences.map((s) => s.text)].map((t) => ({ text: t, cited: false })) }
       : {
       title: pick(base.topics.find((t) => t.id === topic)?.name ?? base.name, lang, base.langs[0] ?? 'pt'),
       passages: [...cited, ...rest].slice(0, 7).map((f) => ({ text: text(f.id), cited: answer.evidence.includes(f.id) })),

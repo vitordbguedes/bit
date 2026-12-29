@@ -12,6 +12,7 @@ No atendimento, a resposta errada parece igual à certa. A pessoa age com base n
 
 - Responde em português, inglês, espanhol, italiano e francês, a partir de uma base de fatos com origem.
 - Escolhe uma saída para cada pergunta: responde, responde em parte, pergunta de volta, passa para uma pessoa ou recusa.
+- Conversa: puxa o próximo assunto no fim da resposta e entende respostas curtas, como "sim", "conta mais" e "agora não".
 - Sem certeza suficiente, mostra o registro mais próximo e diz que ele não vale como resposta.
 - Lê um texto colado e passa a responder sobre ele, sem enviar nada para fora do navegador.
 - Entra em outro site com um arquivo: `embed.js`.
