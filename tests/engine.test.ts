@@ -269,6 +269,14 @@ describe('resposta', () => {
     expect(ask('sim').evidence).toEqual([lead]);
   });
 
+  it('sem resposta, o botão acompanha o convite, e pergunta que vai para uma pessoa não leva a projeto', () => {
+    const { answer } = vitor.ask('receita de bolo', vitor.ask('o que é a mesa compartilhada?', emptyMemory(), { lang: 'pt', fixedLang: true }).memory, { lang: 'pt', fixedLang: true });
+    expect(answer.lead!.fact.startsWith(answer.go!.topic)).toBe(true);
+    const pay = vitor.ask('quanto ele ganha?', emptyMemory(), { lang: 'pt', fixedLang: true }).answer;
+    expect(pay.go).toBeUndefined();
+    expect(pay.asks).toHaveLength(3);
+  });
+
   it('um "sim" sem nada combinado não vira resposta', () => {
     const { answer } = casa.ask('sim', emptyMemory(), { lang: 'pt', fixedLang: true });
     expect(answer.outcome).toBe('social');

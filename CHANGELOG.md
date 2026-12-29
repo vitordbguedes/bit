@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.2.1 (29/12/2026)
+
+- Quando o Bit não sabe a resposta, o botão abre o mesmo projeto de que o convite fala.
+- Pergunta que vai para uma pessoa, como a de salário, traz só o contato e as perguntas prontas.
+
 ## 3.2.0 (29/12/2026)
 
 - Toda resposta sobre o trabalho do Vitor traz até três perguntas prontas, que a pessoa clica e envia, e o botão do case ou projeto que combina com a conversa. Vale nas cinco línguas e no robozinho do portfólio.

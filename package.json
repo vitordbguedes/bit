@@ -1,6 +1,6 @@
 {
   "name": "bit",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "private": true,
   "type": "module",
   "description": "Assistente que responde com a fonte ao lado e diz quando não sabe.",

@@ -93,9 +93,12 @@ export class Bit {
     const index = this.index(lang);
     const say = PHRASES[lang];
     const last = answer.evidence.at(-1);
-    const target = this.pathOf(last) ?? (last ? undefined : this.pathOf(memory.shown.at(-1)) ?? (answer.outcome === 'social' ? undefined : base.paths?.['*']));
+    // With nothing to answer, the page is the one the invitation is about, not whatever came up before.
+    const spoken = this.pathOf(memory.shown.at(-1));
+    const target = last ? this.pathOf(last) : answer.outcome === 'social' ? spoken : (this.pathOf(memory.lead) ?? spoken ?? base.paths?.['*']);
     const page = base.topics.find((t) => t.id === target);
-    const go = page?.kind && page.url ? { topic: page.id, text: fill(say[page.kind], { name: pick(page.name, lang, index.textLang) }), href: page.url } : undefined;
+    // A question that goes to a person, like pay, points to that person and to no project.
+    const go = page?.kind && page.url && !answer.trace.policy ? { topic: page.id, text: fill(say[page.kind], { name: pick(page.name, lang, index.textLang) }), href: page.url } : undefined;
 
     const topicOf = (id: string) => index.factById.get(id)?.topic;
     const here = topicOf(last ?? memory.shown.at(-1) ?? '');
