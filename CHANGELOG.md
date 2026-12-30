@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.2.2 (29/12/2026)
+
+- Símbolo de autoria novo no topo, no rodapé, no selo e no ícone da guia.
+- Imagem de compartilhamento para o link do site.
+
 ## 3.2.1 (29/12/2026)
 
 - Quando o Bit não sabe a resposta, o botão abre o mesmo projeto de que o convite fala.
