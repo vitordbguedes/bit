@@ -7,10 +7,11 @@ dialog::backdrop { background: rgb(8 9 6 / .72); }
 .bit .bar { flex: none; display: flex; align-items: center; gap: 1rem; padding: .7rem 1rem .3rem 1.4rem; font-size: 1rem; }
 .bit .bar strong { font-size: 1.125rem; }
 .bit .bar a { display: inline-flex; align-items: center; gap: .4rem; color: var(--soft); text-decoration: none; }
-.bit .bar a:hover { color: var(--text); }
+@media (hover: hover) { .bit .bar a:hover { color: var(--text); } }
 .bit .bar button { margin-left: auto; padding: .4rem .8rem; border-radius: 8px; font-weight: 600; }
-.bit .bar button:hover { background: var(--raised); }
-@media (max-width: 760px) {
+@media (hover: hover) { .bit .bar button:hover { background: var(--raised); } }
+@media (max-width: 760px), (max-height: 500px) {
   dialog { width: 100vw; height: 100vh; height: 100dvh; margin: 0; border-radius: 0; }
+  .bit { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   .bit .sides { overflow-y: auto; }
 }

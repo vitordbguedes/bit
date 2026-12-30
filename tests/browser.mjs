@@ -93,6 +93,28 @@ await check('o endereço #seu-texto abre a aba com o campo de colar', {}, async 
   await page.evaluate(() => { location.hash = '#seu-texto'; });
   await page.locator('#bit-paste').waitFor();
 });
+for (const [name, width, height] of [['iPhone em pé', 390, 844], ['iPhone deitado', 844, 390], ['Android em pé', 360, 740], ['Android deitado', 740, 360], ['iPhone pequeno', 320, 568], ['tablet em pé', 820, 1180]]) {
+  await check(`${name}: a conversa cabe na tela e a fonte está à mão`, { viewport: { width, height }, hasTouch: true, isMobile: true }, async (page) => {
+    await page.goto(site);
+    await page.waitForLoadState('networkidle');
+    await page.locator('.asks button').nth(1).tap();
+    await page.locator('.turn').nth(1).waitFor();
+    await page.waitForTimeout(700);
+    const box = (s) => page.locator(s).first().evaluate((e) => e.getBoundingClientRect().toJSON());
+    const [log, field, paper] = [await box('.log'), await box('.ask'), await box('.paper')];
+    assert.ok(log.top >= 0 && field.bottom <= height, `conversa de ${log.top} a ${field.bottom} em ${height}`);
+    assert.ok((await wide(page)) <= 0, `sobra ${await wide(page)} px`);
+    if (width > height) assert.ok(paper.left >= log.right - 30, 'deitado, a fonte fica ao lado');
+    await page.locator('.turn').nth(1).locator('.claim').first().tap();
+    await page.waitForTimeout(700);
+    assert.ok((await box('.passage[data-active] mark')).top < height, 'o toque leva até a prova');
+    await page.goto(`${site}#seu-texto`);
+    await page.reload();
+    await page.locator('#bit-paste').waitFor();
+    const tab = await page.getByRole('button', { name: /Seu texto/ }).evaluate((e) => e.getBoundingClientRect().toJSON());
+    assert.ok(tab.left >= 0 && tab.right <= width, 'a aba escolhida aparece inteira');
+  });
+}
 await check('troca de base e lê um texto colado', {}, async (page) => {
   await page.goto(site);
   await page.getByRole('button', { name: /Casa Murici/ }).click();

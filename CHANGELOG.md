@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 3.3.0 (30/12/2026)
+
+- Celular em pé: a conversa inteira cabe na tela, e tocar em uma frase leva até o trecho que a sustenta.
+- Celular deitado: a conversa e a fonte ficam lado a lado, e a cena em 3D também fica ao lado do texto.
+- Os atalhos do topo aparecem também no celular, e a aba escolhida fica sempre à vista.
+- Botões com área de toque maior, respeito ao recorte da tela do iPhone e nada preso em destaque depois do toque.
+- Testes em seis tamanhos de celular e tablet.
+
 ## 3.2.2 (29/12/2026)
 
 - Símbolo de autoria novo no topo, no rodapé, no selo e no ícone da guia.

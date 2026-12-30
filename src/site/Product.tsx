@@ -29,6 +29,15 @@ export function Product({ bit, lang, single }: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const isVisitor = bit.baseId === VISITOR;
 
+  // On a phone the tabs go past the edge: the chosen one comes into view, without moving the page.
+  const tabs = useRef<HTMLDivElement>(null);
+  const ready = bit.cards.length > 0;
+  useEffect(() => {
+    const bar = tabs.current;
+    const tab = bar?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (bar && tab) bar.scrollLeft = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+  }, [bit.baseId, ready]);
+
   const ask = (question: string) => {
     setFocus(undefined);
     setEditing(false);
@@ -59,7 +68,7 @@ export function Product({ bit, lang, single }: Props) {
   return (
     <section className="product" ref={panel} aria-label="Bit">
       {!single && (
-        <div className="bases" role="group" aria-label={copy.bases}>
+        <div className="bases" ref={tabs} role="group" aria-label={copy.bases}>
           {bit.cards.map((c) => (
             <button key={c.id} type="button" aria-pressed={bit.baseId === c.id} onClick={() => choose(c.id)}>
               {c.kind === 'real' ? 'Vitor' : pick(c.name, lang, 'pt')}
@@ -111,11 +120,18 @@ function Conversation({ bit, lang, active, onFocus, onAsk }: ConversationProps) 
   const copy = COPY[lang];
   const [draft, setDraft] = useState('');
   const log = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLInputElement>(null);
+  const asked = useRef(false);
   const last = bit.turns.at(-1);
   useEffect(() => {
     const box = log.current;
     const turn = box?.lastElementChild as HTMLElement | null;
     if (box && turn) box.scrollTop = turn.offsetTop - box.offsetTop - 16;
+    // On a phone the conversation grows with the answer: keep it whole on the screen, but never move the page on arrival.
+    if (!asked.current) return;
+    const talk = box?.closest('.talk');
+    // Lying down, the panel itself is what fills the screen.
+    (talk?.getClientRects().length ? talk : box?.closest('.product'))?.scrollIntoView({ block: 'nearest' });
   }, [last?.id]);
 
   // One example, in the empty field, until the person writes something.
@@ -128,8 +144,11 @@ function Conversation({ bit, lang, active, onFocus, onAsk }: ConversationProps) 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!draft.trim() || !bit.base) return;
+    asked.current = true;
     onAsk(draft);
     setDraft('');
+    // The keyboard would cover the answer.
+    if (window.matchMedia('(hover: none)').matches) field.current?.blur();
   };
 
   return (
@@ -140,27 +159,33 @@ function Conversation({ bit, lang, active, onFocus, onAsk }: ConversationProps) 
         {bit.base && bit.turns.map((t) => <TurnView key={t.id} turn={t} base={bit.base!} lang={lang} active={active?.turn === t.id ? active.sentence : -1} onFocus={(sentence) => onFocus({ turn: t.id, sentence })} />)}
       </div>
       {(asks.length > 0 || last?.answer.go) && (
-        <div className="asks" role="group" aria-label={copy.asks}>
+        <div className="asks" key={last?.id} role="group" aria-label={copy.asks}>
           {last?.answer.go && (
             <a className="go" href={last.answer.go.href} target="_blank" rel="noreferrer">
               {last.answer.go.text}
             </a>
           )}
           {asks.map((q) => (
-            <button key={q} type="button" onClick={() => onAsk(q)}>
+            <button key={q} type="button" onClick={() => ((asked.current = true), onAsk(q))}>
               {q}
             </button>
           ))}
         </div>
       )}
       <form className="ask" onSubmit={submit}>
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={hint} aria-label={copy.placeholder} maxLength={600} autoComplete="off" enterKeyHint="send" />
+        <input ref={field} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={hint} aria-label={copy.placeholder} maxLength={600} autoComplete="off" enterKeyHint="send" />
         <button type="submit" className="solid" disabled={!bit.base}>
           {copy.send}
         </button>
       </form>
     </div>
   );
+}
+
+/** With the source under the conversation, a tap on the sentence takes the person to the proof. */
+function showSource(claim: HTMLElement) {
+  const paper = claim.closest('.sides')?.querySelector('.paper');
+  if (paper && paper.getBoundingClientRect().top >= claim.closest('.talk')!.getBoundingClientRect().bottom - 1) paper.scrollIntoView({ block: 'nearest' });
 }
 
 interface TurnProps {
@@ -181,7 +206,7 @@ function TurnView({ turn, base, lang, active, onFocus }: TurnProps) {
           s.facts.length ? (
             <Fragment key={i}>
               {/* A real button would not flow with the text around it. */}
-              <span role="button" tabIndex={0} className="claim" data-claim={`${turn.id}-${i}`} aria-pressed={active === i} onClick={() => onFocus(i)} onPointerEnter={() => onFocus(i)} onFocus={() => onFocus(i)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onFocus(i))}>
+              <span role="button" tabIndex={0} className="claim" data-claim={`${turn.id}-${i}`} aria-pressed={active === i} onClick={(e) => (onFocus(i), showSource(e.currentTarget))} onPointerEnter={() => onFocus(i)} onFocus={() => onFocus(i)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onFocus(i))}>
                 {s.text}
               </span>{' '}
             </Fragment>
